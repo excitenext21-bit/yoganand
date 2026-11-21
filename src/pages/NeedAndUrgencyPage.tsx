@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  ArrowUpRight,
   HeartPulse,
   ShieldAlert,
   Stethoscope,
@@ -9,7 +10,6 @@ import {
   Users,
   BarChart3,
 } from 'lucide-react';
-import { InnerPageHero } from '../components/InnerPageHero';
 
 interface NeedAndUrgencyPageProps {
   onOpenDonate: (portalType: 'indian' | 'foreign', programName?: string) => void;
@@ -41,22 +41,91 @@ const HEALTHCARE_GAPS = [
 export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDonate }) => {
   return (
     <div className="bg-white min-h-screen text-[#18181b]">
-      {/* 1. Hero Section — 50% Viewport Height, Left-Aligned, Light Theme with Transparent Heading Logo */}
-      <InnerPageHero
-        showLogo={false}
-        imageSrc="/images/threat-of-begging.jpg"
-        imageAlt="Destitute elderly mothers in Vrindavan needing urgent medical care and shelter"
-        imagePosition="object-[center_35%]"
-        theme="light"
-        align="left"
-        minHeightClass="min-h-[50vh]"
-        titlePrefix="Why Vrindavan’s"
-        titleHighlight="abandoned elderly Matas"
-        titleSuffix="need urgent care today"
-        description="Across India, millions of elderly citizens and widows live without income, healthcare, or shelter. In Vrindavan and Radhakund, thousands survive on meager alms—your compassion is their only lifeline."
-        donateButtonText="Donate Now (80G)"
-        onDonate={() => onOpenDonate('indian', 'Urgent Matri Seva Relief')}
-      />
+      {/* 1. Hero Section — Framed Editorial Rounded Card (Matching Reference Layout) */}
+      <section className="bg-[#FAF7F0] pt-24 sm:pt-28 pb-6 sm:pb-10 px-3 sm:px-6 lg:px-8 select-none border-b border-black/5">
+        <div className="max-w-7xl mx-auto">
+          <div className="relative rounded-[28px] sm:rounded-[36px] lg:rounded-[40px] overflow-hidden min-h-[580px] sm:min-h-[640px] lg:h-[78vh] lg:min-h-[590px] lg:max-h-[700px] flex flex-col justify-between shadow-[0_20px_50px_-15px_rgba(33,58,82,0.25)] bg-[#213a52]">
+            
+            {/* Background Photograph (Right Side) */}
+            <img
+              src="/images/threat-of-begging.jpg"
+              alt="Destitute elderly mothers in Vrindavan needing urgent medical care and shelter"
+              className="absolute right-0 top-0 bottom-0 w-full md:w-[68%] lg:w-[60%] h-full object-cover object-[75%_25%] pointer-events-none select-none"
+            />
+
+            {/* Seamless Atmospheric Gradient Overlays */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-[#213a52] via-[#213a52]/95 sm:via-[#213a52]/85 md:via-[#213a52]/65 to-transparent pointer-events-none z-0"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#213a52] via-transparent to-[#213a52]/35 pointer-events-none z-0"
+            />
+
+            {/* Distinct Inner Hairline Border Frame (Signature Reference Detail) */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-3 sm:inset-4 lg:inset-5 rounded-[20px] sm:rounded-[26px] lg:rounded-[30px] border border-white/25 pointer-events-none z-10"
+            />
+
+            {/* Top-Right 2x2 Diagonal Arrow Cluster (Signature Reference Iconography) */}
+            <div
+              aria-hidden="true"
+              className="absolute top-6 right-6 sm:top-8 sm:right-8 lg:top-10 lg:right-10 z-20 grid grid-cols-2 gap-2 sm:gap-2.5 text-[#E4FA75] pointer-events-none select-none opacity-90"
+            >
+              <ArrowUpRight className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.8]" />
+              <ArrowUpRight className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.8]" />
+              <ArrowUpRight className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.8]" />
+              <ArrowUpRight className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.8]" />
+            </div>
+
+            {/* Main Editorial Content (Left Aligned) */}
+            <div className="relative z-20 p-6 sm:p-10 lg:p-14 xl:p-16 flex-1 flex flex-col justify-center max-w-2xl">
+              {/* Eyebrow Tag */}
+              <div className="font-mono text-xs sm:text-[13px] font-semibold tracking-[0.14em] uppercase text-white/85 mb-4 sm:mb-5">
+                // URGENT VRINDAVAN GERIATRIC RELIEF
+              </div>
+
+              {/* Display Headline in Radiant Lime/Yellow */}
+              <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-[46px] xl:text-[52px] font-bold text-[#E4FA75] tracking-tight leading-[1.12] mb-4 sm:mb-5">
+                Why Vrindavan’s Abandoned Elderly Matas Need Urgent Care Today
+              </h1>
+
+              {/* Description Subtext */}
+              <p className="font-sans text-sm sm:text-base lg:text-[16.5px] text-white/90 leading-relaxed max-w-lg mb-6 sm:mb-8 font-normal">
+                Across India, millions of elderly citizens and widows live without income, healthcare, or shelter. In Vrindavan and Radhakund, thousands survive on meager alms—your compassion is their only lifeline.
+              </p>
+
+              {/* Action Button */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => onOpenDonate('indian', 'Urgent Matri Seva Relief')}
+                  className="bg-[#E4FA75] hover:bg-[#d5ee58] text-[#182a3a] font-sans font-semibold text-sm sm:text-[15px] px-6 sm:px-7 py-3 sm:py-3.5 rounded-full inline-flex items-center gap-2.5 transition-all duration-300 shadow-lg hover:scale-105 cursor-pointer"
+                >
+                  <span>Donate Now (80G)</span>
+                  <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                </button>
+              </div>
+            </div>
+
+            {/* Bottom Docked Pills (Along Inner Frame Line) */}
+            <div className="relative z-20 px-6 sm:px-10 lg:px-14 pb-5 sm:pb-7 lg:pb-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <span className="rounded-full border border-white/35 bg-[#213a52]/60 backdrop-blur-md px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-xs font-mono uppercase tracking-wider text-white/90 font-medium">
+                +SAVE ELDERLY LIVES
+              </span>
+              <span className="rounded-full border border-white/35 bg-[#213a52]/60 backdrop-blur-md px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-xs font-mono uppercase tracking-wider text-white/90 font-medium">
+                +PROVIDE HEALTHCARE
+              </span>
+              <span className="rounded-full border border-white/35 bg-[#213a52]/60 backdrop-blur-md px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-xs font-mono uppercase tracking-wider text-white/90 font-medium">
+                +DIGNIFIED SHELTER
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </section>
 
       {/* 2. Why Elderly & Why Widow Welfare Is A Serious Problem — 3-Column Bento Layout */}
       <section className="py-16 sm:py-20 px-4 bg-white">
