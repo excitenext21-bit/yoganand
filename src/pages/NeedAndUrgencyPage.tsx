@@ -46,21 +46,25 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
         <div className="max-w-7xl mx-auto">
           <div className="relative rounded-[28px] sm:rounded-[36px] lg:rounded-[40px] overflow-hidden min-h-[500px] sm:min-h-[540px] lg:h-[72vh] lg:min-h-[520px] lg:max-h-[640px] flex flex-col justify-center shadow-[0_20px_50px_-15px_rgba(33,58,82,0.25)] bg-[#213a52]">
             
-            {/* Background Photograph (Right Side) */}
+            {/* Background Photograph with Smooth Gradient Mask across Full Banner (Eliminates Sharp Edges) */}
             <img
               src="/images/threat-of-begging.jpg"
               alt="Destitute elderly mothers in Vrindavan needing urgent medical care and shelter"
-              className="absolute right-0 top-0 bottom-0 w-full md:w-[68%] lg:w-[60%] h-full object-cover object-[75%_25%] pointer-events-none select-none"
+              style={{
+                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, transparent 18%, rgba(0,0,0,0.15) 32%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.9) 70%, black 100%)',
+                maskImage: 'linear-gradient(to right, transparent 0%, transparent 18%, rgba(0,0,0,0.15) 32%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.9) 70%, black 100%)',
+              }}
+              className="absolute inset-0 w-full h-full object-cover object-[75%_25%] pointer-events-none select-none"
             />
 
-            {/* Seamless Atmospheric Gradient Overlays */}
+            {/* Seamless Multi-Stop Atmospheric Gradient Overlays */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[#213a52] via-[#213a52]/95 sm:via-[#213a52]/85 md:via-[#213a52]/65 to-transparent pointer-events-none z-0"
+              className="absolute inset-0 bg-gradient-to-r from-[#1b3044] via-[#1f374e]/95 via-[30%] via-[#213a52]/75 via-[55%] to-transparent pointer-events-none z-0"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#213a52] via-transparent to-[#213a52]/35 pointer-events-none z-0"
+              className="absolute inset-0 bg-gradient-to-t from-[#1b3044]/80 via-transparent via-[45%] to-[#1b3044]/35 pointer-events-none z-0"
             />
 
             {/* Distinct Inner Hairline Border Frame (Signature Reference Detail) */}
@@ -82,10 +86,16 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
 
             {/* Main Editorial Content (Left Aligned) */}
             <div className="relative z-20 p-6 sm:p-10 lg:p-14 xl:p-16 max-w-2xl">
-              {/* Display Headline in Radiant Lime/Yellow */}
+              {/* Display Headline in Radiant Lime/Yellow without shadow, 50% smaller, 300 weight */}
               <h1
-                style={{ color: '#E4FA75' }}
-                className="hero-heading font-sans text-3xl sm:text-4xl md:text-5xl lg:text-[46px] xl:text-[52px] font-bold !text-[#E4FA75] tracking-tight leading-[1.12] mb-4 sm:mb-5"
+                style={{ 
+                  color: '#E4FA75',
+                  textShadow: 'none',
+                  fontWeight: 300,
+                  fontSize: 'clamp(20px, 2.4vw, 26px)',
+                  lineHeight: 1.25,
+                }}
+                className="editorial-hero-title font-sans !text-[20px] sm:!text-[23px] lg:!text-[26px] !font-light !text-[#E4FA75] ![text-shadow:none] tracking-normal leading-[1.25] mb-4 sm:mb-5"
               >
                 Why Vrindavan’s Abandoned Elderly Matas Need Urgent Care Today
               </h1>
