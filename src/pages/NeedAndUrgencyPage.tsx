@@ -86,18 +86,19 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
 
             {/* Main Editorial Content (Left Aligned) */}
             <div className="relative z-20 p-6 sm:p-10 lg:p-14 xl:p-16 max-w-2xl">
-              {/* Display Headline in Radiant Lime/Yellow without shadow, 50% smaller, 300 weight */}
+              {/* Display Headline in Radiant Lime/Yellow without shadow, 30% larger, 300 weight, 2 lines */}
               <h1
                 style={{ 
                   color: '#E4FA75',
                   textShadow: 'none',
                   fontWeight: 300,
-                  fontSize: 'clamp(20px, 2.4vw, 26px)',
-                  lineHeight: 1.25,
+                  fontSize: 'clamp(26px, 3.2vw, 34px)',
+                  lineHeight: 1.2,
                 }}
-                className="editorial-hero-title font-sans !text-[20px] sm:!text-[23px] lg:!text-[26px] !font-light !text-[#E4FA75] ![text-shadow:none] tracking-normal leading-[1.25] mb-4 sm:mb-5"
+                className="editorial-hero-title font-sans !text-[26px] sm:!text-[30px] lg:!text-[34px] !font-light !text-[#E4FA75] ![text-shadow:none] tracking-tight leading-[1.2] mb-4 sm:mb-5"
               >
-                Why Vrindavan’s Abandoned Elderly Matas Need Urgent Care Today
+                <span className="block">Why Vrindavan’s Abandoned Elderly</span>
+                <span className="block">Matas Need Urgent Care Today</span>
               </h1>
 
               {/* Description Subtext */}
