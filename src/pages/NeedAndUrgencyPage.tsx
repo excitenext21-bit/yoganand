@@ -44,7 +44,7 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
       {/* 1. Hero Section — Framed Editorial Rounded Card (Matching Reference Layout) */}
       <section className="bg-[#FAF7F0] pt-[72px] sm:pt-[76px] lg:pt-[80px] pb-4 sm:pb-6 px-3 sm:px-6 lg:px-8 select-none border-b border-black/5">
         <div className="max-w-7xl mx-auto">
-          <div className="relative rounded-[28px] sm:rounded-[36px] lg:rounded-[40px] overflow-hidden min-h-[540px] sm:min-h-[580px] lg:h-[76vh] lg:min-h-[550px] lg:max-h-[670px] flex flex-col justify-between shadow-[0_20px_50px_-15px_rgba(33,58,82,0.25)] bg-[#213a52]">
+          <div className="relative rounded-[28px] sm:rounded-[36px] lg:rounded-[40px] overflow-hidden min-h-[500px] sm:min-h-[540px] lg:h-[72vh] lg:min-h-[520px] lg:max-h-[640px] flex flex-col justify-center shadow-[0_20px_50px_-15px_rgba(33,58,82,0.25)] bg-[#213a52]">
             
             {/* Background Photograph (Right Side) */}
             <img
@@ -81,14 +81,12 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
             </div>
 
             {/* Main Editorial Content (Left Aligned) */}
-            <div className="relative z-20 p-6 sm:p-8 lg:p-11 xl:p-12 flex-1 flex flex-col justify-center max-w-2xl">
-              {/* Eyebrow Tag */}
-              <div className="font-mono text-xs sm:text-[13px] font-semibold tracking-[0.14em] uppercase text-white/85 mb-4 sm:mb-5">
-                // URGENT VRINDAVAN GERIATRIC RELIEF
-              </div>
-
+            <div className="relative z-20 p-6 sm:p-10 lg:p-14 xl:p-16 max-w-2xl">
               {/* Display Headline in Radiant Lime/Yellow */}
-              <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-[46px] xl:text-[52px] font-bold text-[#E4FA75] tracking-tight leading-[1.12] mb-4 sm:mb-5">
+              <h1
+                style={{ color: '#E4FA75' }}
+                className="hero-heading font-sans text-3xl sm:text-4xl md:text-5xl lg:text-[46px] xl:text-[52px] font-bold !text-[#E4FA75] tracking-tight leading-[1.12] mb-4 sm:mb-5"
+              >
                 Why Vrindavan’s Abandoned Elderly Matas Need Urgent Care Today
               </h1>
 
@@ -108,19 +106,6 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                 </button>
               </div>
-            </div>
-
-            {/* Bottom Docked Pills (Along Inner Frame Line) */}
-            <div className="relative z-20 px-6 sm:px-10 lg:px-14 pb-5 sm:pb-7 lg:pb-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <span className="rounded-full border border-white/35 bg-[#213a52]/60 backdrop-blur-md px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-xs font-mono uppercase tracking-wider text-white/90 font-medium">
-                +SAVE ELDERLY LIVES
-              </span>
-              <span className="rounded-full border border-white/35 bg-[#213a52]/60 backdrop-blur-md px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-xs font-mono uppercase tracking-wider text-white/90 font-medium">
-                +PROVIDE HEALTHCARE
-              </span>
-              <span className="rounded-full border border-white/35 bg-[#213a52]/60 backdrop-blur-md px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-xs font-mono uppercase tracking-wider text-white/90 font-medium">
-                +DIGNIFIED SHELTER
-              </span>
             </div>
 
           </div>
