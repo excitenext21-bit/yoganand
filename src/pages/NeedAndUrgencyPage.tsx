@@ -97,8 +97,8 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
                 }}
                 className="editorial-hero-title font-sans !text-[26px] sm:!text-[30px] lg:!text-[34px] !font-light !text-[#E4FA75] ![text-shadow:none] tracking-tight leading-[1.2] mb-4 sm:mb-5"
               >
-                <span className="block">Why Vrindavan’s Abandoned Elderly</span>
-                <span className="block">Matas Need Urgent Care Today</span>
+                <span className="block">Why Vrindavan’s abandoned elderly</span>
+                <span className="block">Matas need urgent care today</span>
               </h1>
 
               {/* Description Subtext */}

@@ -87,6 +87,7 @@ body {
   color: #E4FA75 !important;
   font-size: clamp(26px, 3.2vw, 34px) !important;
   line-height: 1.2 !important;
+  text-transform: none !important;
 }
 
 .hero-eyebrow-shadow {
