@@ -42,9 +42,9 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
   return (
     <div className="bg-white min-h-screen text-[#18181b]">
       {/* 1. Hero Section — Framed Editorial Rounded Card (Matching Reference Layout) */}
-      <section className="bg-[#FAF7F0] pt-24 sm:pt-28 pb-6 sm:pb-10 px-3 sm:px-6 lg:px-8 select-none border-b border-black/5">
+      <section className="bg-[#FAF7F0] pt-[72px] sm:pt-[76px] lg:pt-[80px] pb-4 sm:pb-6 px-3 sm:px-6 lg:px-8 select-none border-b border-black/5">
         <div className="max-w-7xl mx-auto">
-          <div className="relative rounded-[28px] sm:rounded-[36px] lg:rounded-[40px] overflow-hidden min-h-[580px] sm:min-h-[640px] lg:h-[78vh] lg:min-h-[590px] lg:max-h-[700px] flex flex-col justify-between shadow-[0_20px_50px_-15px_rgba(33,58,82,0.25)] bg-[#213a52]">
+          <div className="relative rounded-[28px] sm:rounded-[36px] lg:rounded-[40px] overflow-hidden min-h-[540px] sm:min-h-[580px] lg:h-[76vh] lg:min-h-[550px] lg:max-h-[670px] flex flex-col justify-between shadow-[0_20px_50px_-15px_rgba(33,58,82,0.25)] bg-[#213a52]">
             
             {/* Background Photograph (Right Side) */}
             <img
@@ -81,7 +81,7 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
             </div>
 
             {/* Main Editorial Content (Left Aligned) */}
-            <div className="relative z-20 p-6 sm:p-10 lg:p-14 xl:p-16 flex-1 flex flex-col justify-center max-w-2xl">
+            <div className="relative z-20 p-6 sm:p-8 lg:p-11 xl:p-12 flex-1 flex flex-col justify-center max-w-2xl">
               {/* Eyebrow Tag */}
               <div className="font-mono text-xs sm:text-[13px] font-semibold tracking-[0.14em] uppercase text-white/85 mb-4 sm:mb-5">
                 // URGENT VRINDAVAN GERIATRIC RELIEF
