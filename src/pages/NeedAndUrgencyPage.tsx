@@ -1,387 +1,710 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  ArrowUpRight,
+  BarChart3,
+  Check,
+  ChevronDown,
+  FileWarning,
   HeartPulse,
   ShieldAlert,
   Stethoscope,
-  FileWarning,
   Users,
-  BarChart3,
 } from 'lucide-react';
 
 interface NeedAndUrgencyPageProps {
   onOpenDonate: (portalType: 'indian' | 'foreign', programName?: string) => void;
 }
 
-const HEALTHCARE_GAPS = [
+const CRISIS_CARDS = [
   {
-    icon: Stethoscope,
-    title: 'Overwhelmed Local Infrastructure',
-    text: 'The government medical infrastructure in Vrindavan is unable to cope with the scale of urgent geriatric and chronic care required.',
+    icon: BarChart3,
+    stat: '177M',
+    title: 'Elderly by 2025',
+    description:
+      'As per UN projections, India’s senior population is rising rapidly without adequate geriatric care or family safety nets.',
+    figureColor: 'text-[#003896]',
+    barGradient: 'from-[#003896] to-[#38bdf8]',
+    iconColor: 'text-[#003896]',
   },
   {
     icon: ShieldAlert,
-    title: 'No Social Security Safety Net',
-    text: 'Grossly inadequate public healthcare access leaves abandoned elderly women without social security or dependable governmental support.',
+    stat: '1 in 6',
+    title: 'Seniors Face Abuse',
+    description:
+      'According to WHO, 1 in 6 seniors above 60 experience physical, emotional, or economic abandonment and neglect.',
+    figureColor: 'text-[#e65100]',
+    barGradient: 'from-[#e65100] to-[#facc15]',
+    iconColor: 'text-[#e65100]',
+  },
+  {
+    icon: Users,
+    stat: '55M',
+    title: 'Widows in Dire Need',
+    description:
+      'Over 55 million widows across India endure severe social ostracization, loss of inheritance, and zero family support.',
+    figureColor: 'text-[#002878]',
+    barGradient: 'from-[#002878] to-[#0d4cb5]',
+    iconColor: 'text-[#0d4cb5]',
   },
   {
     icon: FileWarning,
-    title: 'Missing Identity Documents',
-    text: 'Many destitute mothers lack the paperwork required for government aid, charitable relief, or even basic hospital admissions.',
+    stat: '0.0001%',
+    title: 'State Aid Reach',
+    description:
+      'Missing identity paperwork and overwhelmed systems mean government relief reaches only a tiny fraction of destitute widows.',
+    figureColor: 'text-[#c89317]',
+    barGradient: 'from-[#c89317] to-[#facc15]',
+    iconColor: 'text-[#c89317]',
+  },
+];
+
+const GROUND_RESPONSE_STEPS = [
+  {
+    step: '01',
+    title: 'Migration & Ostracization',
+    description:
+      'Robbed of homes and inheritance, mothers from Bengal, Odisha, Nepal, and rural India arrive in holy Vrindavan seeking refuge under Lord Krishna’s feet.',
+    image: '/images/migration-ostracization.jpg',
+    alt: 'Elderly mothers arriving in Vrindavan seeking shelter and refuge',
   },
   {
-    icon: HeartPulse,
-    title: 'Preventable Loss of Life',
-    text: 'Without timely intervention, frail mothers die from treatable illnesses, untreated cataracts, TB, asthma, and everyday injuries.',
+    step: '02',
+    title: 'Severe Pension & Medical Gaps',
+    description:
+      'The ₹1,000/month pension cannot cover rent or treatment for untreated cataracts, tuberculosis, asthma, arthritis, cancer, or dementia.',
+    image: '/images/pension-medical-gaps.jpg',
+    alt: 'Doctor providing free medical care and health checkups to elderly mothers',
+  },
+  {
+    step: '03',
+    title: 'Lifelong Matri Seva Rehabilitation',
+    description:
+      'Over 7.5+ years, we have rehabilitated thousands off the streets—supporting 3,200+ Matas daily with food, ashram care, and sacred Vedic final rites.',
+    image: '/images/volunteer2.jpg',
+    alt: 'Matri Seva Program serving hot meals and love to elderly Matas in Vrindavan',
+  },
+];
+
+const VOICES_MARQUEE = [
+  {
+    quote:
+      'Before I came into contact with the Trust, I did not know where my next meal would come from. Now I live with peace and dignity.',
+    name: 'Sarojini Maa',
+    role: 'Vrindavan Ashram Resident',
+    avatar: '/images/aalo-maa.jpg',
+  },
+  {
+    quote:
+      'I arrived in Vrindavan unwell and alone. The Trust sevaks arranged my hospital treatment and gave me a loving family forever.',
+    name: 'Aalo Maa',
+    role: 'Aarogyavardhan Care',
+    avatar: '/images/bhakti-manaa-maa.jpg',
+  },
+  {
+    quote:
+      'Here at the Ashram, I sing kirtan with my sisters every day and never worry about medicine, warm bedding, or meals.',
+    name: 'Bhakti Manaa Maa',
+    role: 'Matri Seva Ashram',
+    avatar: '/images/Anupama-Maa.webp',
+  },
+  {
+    quote:
+      'Our doorstep medical vans reach mothers who cannot walk to clinics—delivering free diagnostics, cataract surgeries, and love.',
+    name: 'Aarogyavardhan Team',
+    role: 'Geriatric Medical Seva',
+    avatar: '/images/aarogyavardhan.jpg',
+  },
+  {
+    quote:
+      'Beyond physical hunger, we end the terrifying fear of dying alone by guaranteeing sacred Vedic final rites for every mother.',
+    name: 'Matri Seva Sevaks',
+    role: 'Vrindavan & Radhakund',
+    avatar: '/images/circle-of-love.jpg',
+  },
+  {
+    quote:
+      'Every donation directly funds fresh sattvic meals, chronic medicines, and safe shelter with complete transparency.',
+    name: 'Trust Caregivers',
+    role: '80G & FCRA Verified',
+    avatar: '/images/meal-heals.jpg',
+  },
+];
+
+const URGENCY_FAQS = [
+  {
+    question: 'Why do so many elderly widows migrate to Vrindavan and Radhakund?',
+    answer:
+      'Many elderly widows face social ostracization and lose their homes or inheritance after their husbands pass away. Seeking spiritual solace under Lord Krishna’s feet, they migrate from Bengal, Odisha, Nepal, and Uttar Pradesh—often arriving with no savings or shelter.',
+  },
+  {
+    question: 'Why is government assistance not enough for destitute Matas?',
+    answer:
+      'Many mothers lack identity documents required for pensions or hospital admissions. Even when available, the ₹1,000/month national pension cannot cover rent, nutritious food, or chronic medical care, and bhajan ashrams pay at most ₹18 per day.',
+  },
+  {
+    question: 'How does Aarogyavardhan bridge the medical care gap?',
+    answer:
+      'With 69% of Vrindavan’s population unemployed or marginal workers, public healthcare is overwhelmed. Aarogyavardhan provides 100% free OPD clinics, doorstep attendants, chronic medicines, and micro-incision cataract surgeries at zero cost.',
+  },
+  {
+    question: 'Are donations eligible for 80G tax exemption and FCRA support?',
+    answer:
+      'Yes. Paramhansa Yogananda Public Charitable Trust is 80G tax-exempt for Indian donors and FCRA approved for international supporters, ensuring 100% of your contribution directly serves our mothers.',
   },
 ];
 
 export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDonate }) => {
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
+
   return (
-    <div className="bg-white min-h-screen text-[#18181b]">
-      {/* 1. Hero Section — Framed Editorial Rounded Card (Matching Reference Layout) */}
-      <section className="bg-[#FAF7F0] pt-[72px] sm:pt-[76px] lg:pt-[80px] pb-4 sm:pb-6 px-3 sm:px-6 lg:px-8 select-none border-b border-black/5">
-        <div className="max-w-7xl mx-auto">
-          <div className="relative rounded-[28px] sm:rounded-[36px] lg:rounded-[40px] overflow-hidden min-h-[500px] sm:min-h-[540px] lg:h-[72vh] lg:min-h-[520px] lg:max-h-[640px] flex flex-col justify-center shadow-[0_20px_50px_-15px_rgba(33,58,82,0.25)] bg-[#213a52]">
-            
-            {/* Background Photograph with Smooth Gradient Mask across Full Banner (Eliminates Sharp Edges) */}
-            <img
-              src="/images/threat-of-begging.jpg"
-              alt="Destitute elderly mothers in Vrindavan needing urgent medical care and shelter"
-              style={{
-                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, transparent 18%, rgba(0,0,0,0.15) 32%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.9) 70%, black 100%)',
-                maskImage: 'linear-gradient(to right, transparent 0%, transparent 18%, rgba(0,0,0,0.15) 32%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.9) 70%, black 100%)',
-              }}
-              className="absolute inset-0 w-full h-full object-cover object-[75%_25%] pointer-events-none select-none"
-            />
+    <div className="bg-white min-h-screen text-[#0f172a] font-sans">
+      {/* 1. Hero Section — Editorial Split Inspired by About Us with Creative Urgency Composition */}
+      <section className="w-full bg-[#f4f8fe] text-[#0f172a] relative overflow-hidden pt-20 sm:pt-24 pb-8 sm:pb-10 border-b border-[#bfdbfe]/60">
+        <h1 className="sr-only">Need and Urgency — Paramhansa Yogananda Public Charitable Trust</h1>
 
-            {/* Seamless Multi-Stop Atmospheric Gradient Overlays */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[#1b3044] via-[#1f374e]/95 via-[30%] via-[#213a52]/75 via-[55%] to-transparent pointer-events-none z-0"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#1b3044]/80 via-transparent via-[45%] to-[#1b3044]/35 pointer-events-none z-0"
-            />
-
-            {/* Distinct Inner Hairline Border Frame (Signature Reference Detail) */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-3 sm:inset-4 lg:inset-5 rounded-[20px] sm:rounded-[26px] lg:rounded-[30px] border border-white/25 pointer-events-none z-10"
-            />
-
-            {/* Top-Right 2x2 Diagonal Arrow Cluster (Signature Reference Iconography) */}
-            <div
-              aria-hidden="true"
-              className="absolute top-6 right-6 sm:top-8 sm:right-8 lg:top-10 lg:right-10 z-20 grid grid-cols-2 gap-2 sm:gap-2.5 text-[#E4FA75] pointer-events-none select-none opacity-90"
-            >
-              <ArrowUpRight className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.8]" />
-              <ArrowUpRight className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.8]" />
-              <ArrowUpRight className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.8]" />
-              <ArrowUpRight className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.8]" />
-            </div>
-
-            {/* Main Editorial Content (Left Aligned) */}
-            <div className="relative z-20 p-6 sm:p-10 lg:p-14 xl:p-16 max-w-2xl">
-              {/* Display Headline in Radiant Lime/Yellow without shadow, 30% larger, 300 weight, 2 lines */}
-              <h1
-                style={{ 
-                  color: '#E4FA75',
-                  textShadow: 'none',
-                  fontWeight: 300,
-                  fontSize: 'clamp(26px, 3.2vw, 34px)',
-                  lineHeight: 1.2,
-                }}
-                className="editorial-hero-title font-sans !text-[26px] sm:!text-[30px] lg:!text-[34px] !font-light !text-[#E4FA75] ![text-shadow:none] tracking-tight leading-[1.2] mb-4 sm:mb-5"
-              >
-                <span className="block">Why Vrindavan’s abandoned elderly</span>
-                <span className="block">Matas need urgent care today</span>
-              </h1>
-
-              {/* Description Subtext */}
-              <p className="font-sans text-sm sm:text-base lg:text-[16.5px] text-white/90 leading-relaxed max-w-lg mb-6 sm:mb-8 font-normal">
-                Across India, millions of elderly citizens and widows live without income, healthcare, or shelter. In Vrindavan and Radhakund, thousands survive on meager alms—your compassion is their only lifeline.
-              </p>
-
-              {/* Action Button */}
-              <div>
-                <button
-                  type="button"
-                  onClick={() => onOpenDonate('indian', 'Urgent Matri Seva Relief')}
-                  className="bg-[#E4FA75] hover:bg-[#d5ee58] text-[#182a3a] font-sans font-semibold text-sm sm:text-[15px] px-6 sm:px-7 py-3 sm:py-3.5 rounded-full inline-flex items-center gap-2.5 transition-all duration-300 shadow-lg hover:scale-105 cursor-pointer"
-                >
-                  <span>Donate Now (80G)</span>
-                  <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
-                </button>
-              </div>
-            </div>
-
-          </div>
+        {/* Subtle Low-Opacity Sacred Geometry Accent in Royal Blue */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-[0.045] text-[#003896]">
+          <svg className="w-full h-full" viewBox="0 0 800 800" fill="none" stroke="currentColor">
+            <circle cx="620" cy="220" r="280" strokeWidth="2" strokeDasharray="10 10" />
+            <circle cx="620" cy="220" r="190" strokeWidth="2" />
+            <circle cx="160" cy="600" r="210" strokeWidth="1.5" strokeDasharray="6 6" />
+          </svg>
         </div>
-      </section>
 
-      {/* 2. Why Elderly & Why Widow Welfare Is A Serious Problem — 3-Column Bento Layout */}
-      <section className="py-16 sm:py-20 px-4 bg-white">
-        <div className="site-container space-y-10 sm:space-y-12">
-          
-          {/* Section Header */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <div className="lg:col-span-7">
-              <h2 className="!text-[28px] sm:!text-[36px] font-bold tracking-[-0.025em] text-[#111827] font-sans leading-tight m-0">
-                A silent national crisis hidden in plain sight
-              </h2>
-            </div>
-            <p className="lg:col-span-5 text-[#444444] text-sm sm:text-[15.5px] leading-relaxed m-0 font-sans">
-              Rapidly rising senior populations combined with social ostracization leave destitute widows without family, savings, or meaningful state protection.
-            </p>
-          </div>
+        <div className="px-4 sm:px-6 lg:px-8 w-full relative z-10">
+          <div className="site-container">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-10 items-center">
+              {/* Left Column (Content & Typography) */}
+              <div className="lg:col-span-5 xl:col-span-5 space-y-6">
+                <h1 className="wonder-load-1 text-3xl sm:text-5xl lg:text-[50px] xl:text-[54px] font-black tracking-[-0.03em] text-[#0f172a] leading-[1.08] font-heading m-0">
+                  Every Abandoned Mata
+                  <br />
+                  Deserves Urgent Care!
+                </h1>
 
-          {/* 3-Column Layout: [2 Left Cards] [Center Portrait] [2 Right Cards] */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 items-stretch">
-            
-            {/* Left Column (2 Stacked Colorful Cards) */}
-            <div className="lg:col-span-4 flex flex-col gap-6">
-              {/* Card 1: Soft Blue (177M Elderly) */}
-              <div className="bg-[#dbeafe] rounded-3xl p-6 sm:p-7 flex-1 flex flex-col justify-between shadow-xs border border-[#bfdbfe]/70 min-h-[220px] transition-transform duration-300 hover:-translate-y-1">
-                <div className="flex items-center">
-                  <BarChart3 className="w-8 h-8 text-[#1e3a8a] stroke-[2]" />
-                </div>
-                <div className="space-y-2 pt-6">
-                  <div className="text-3xl sm:text-4xl font-extrabold text-[#1e3a8a] tracking-tight leading-none font-sans">
-                    177M
-                  </div>
-                  <p className="text-xs sm:text-[13.5px] text-[#1e3a8a]/90 leading-relaxed font-sans m-0">
-                    <strong className="font-bold text-[#1e3a8a]">Elderly Population by 2025:</strong> As per UN reports, India’s aging senior population is rising rapidly without adequate geriatric care systems.
-                  </p>
-                </div>
-              </div>
-
-              {/* Card 2: Soft Mint (1 in 6 Facing Abuse) */}
-              <div className="bg-[#dcfce7] rounded-3xl p-6 sm:p-7 flex-1 flex flex-col justify-between shadow-xs border border-[#bbf7d0]/70 min-h-[220px] transition-transform duration-300 hover:-translate-y-1">
-                <div className="flex items-center">
-                  <ShieldAlert className="w-8 h-8 text-[#14532d] stroke-[2]" />
-                </div>
-                <div className="space-y-2 pt-6">
-                  <div className="text-3xl sm:text-4xl font-extrabold text-[#14532d] tracking-tight leading-none font-sans">
-                    1 in 6
-                  </div>
-                  <p className="text-xs sm:text-[13.5px] text-[#14532d]/90 leading-relaxed font-sans m-0">
-                    <strong className="font-bold text-[#14532d]">Elderly Persons Face Abuse:</strong> WHO estimates 1 in 6 seniors above 60 face physical, emotional, or economic abandonment in India.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Center Column: Portrait Photo */}
-            <div className="md:col-span-2 lg:col-span-4 min-h-[380px] lg:min-h-full rounded-3xl overflow-hidden shadow-xl bg-slate-100">
-              <img
-                src="/images/Anupama-Maa.webp"
-                alt="Elderly Mata in Vrindavan living with sacred dignity"
-                className="w-full h-full object-cover object-center"
-              />
-            </div>
-
-            {/* Right Column (2 Stacked Colorful Cards) */}
-            <div className="lg:col-span-4 flex flex-col gap-6">
-              {/* Card 3: Soft Lavender (55M Widows) */}
-              <div className="bg-[#f3e8ff] rounded-3xl p-6 sm:p-7 flex-1 flex flex-col justify-between shadow-xs border border-[#e9d5ff]/70 min-h-[220px] transition-transform duration-300 hover:-translate-y-1">
-                <div className="flex items-center">
-                  <Users className="w-8 h-8 text-[#581c87] stroke-[2]" />
-                </div>
-                <div className="space-y-2 pt-6">
-                  <div className="text-3xl sm:text-4xl font-extrabold text-[#581c87] tracking-tight leading-none font-sans">
-                    55M
-                  </div>
-                  <p className="text-xs sm:text-[13.5px] text-[#581c87]/90 leading-relaxed font-sans m-0">
-                    <strong className="font-bold text-[#581c87]">Widows in Dire Conditions:</strong> Over 55 million widows across India endure severe social isolation, lack of pensions, and family disownment.
-                  </p>
-                </div>
-              </div>
-
-              {/* Card 4: Soft Warm Amber (0.0001% Government Aid) */}
-              <div className="bg-[#fef9c3] rounded-3xl p-6 sm:p-7 flex-1 flex flex-col justify-between shadow-xs border border-[#fef08a]/70 min-h-[220px] transition-transform duration-300 hover:-translate-y-1">
-                <div className="flex items-center">
-                  <HeartPulse className="w-8 h-8 text-[#713f12] stroke-[2]" />
-                </div>
-                <div className="space-y-2 pt-6">
-                  <div className="text-3xl sm:text-4xl font-extrabold text-[#713f12] tracking-tight leading-none font-sans">
-                    0.0001%
-                  </div>
-                  <p className="text-xs sm:text-[13.5px] text-[#713f12]/90 leading-relaxed font-sans m-0">
-                    <strong className="font-bold text-[#713f12]">Reached by Direct State Aid:</strong> Less than 0.0001% of destitute widows receive meaningful governmental pensions or medical relief.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Destitute Widows in Vrindavan & The Matri Seva Response */}
-      <section id="destitute-widows" className="py-16 sm:py-20 px-4 bg-[#f6f4f0] scroll-mt-24">
-        <div className="site-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Column: Detailed Ground Reality */}
-            <div className="lg:col-span-7 space-y-6">
-              <div>
-                <h2 className="!text-[26px] sm:!text-[32px] font-medium tracking-[-0.02em] text-[#18181b] font-heading leading-snug m-0">
-                  Surviving on ₹18 a day in Vrindavan’s bhajan ashrams
-                </h2>
-              </div>
-
-              <div className="space-y-4 text-slate-700 text-sm sm:text-[15.5px] leading-relaxed font-sans">
-                <p className="m-0">
-                  A National Commission for Women (NCW) report on Vrindavan widows reveals that elderly mothers migrating primarily from <strong>Bengal, Bangladesh, and Nepal</strong> often lack employable skills and are forced to rely on bhajan ashrams and begging for survival. Those who attend bhajan ashrams earn a maximum of <strong>₹18 per day</strong>—and only if they complete two full shifts.
+                <p className="wonder-load-2 text-[#334155] text-sm sm:text-[15px] lg:text-base leading-relaxed font-sans m-0 max-w-xl">
+                  Across India, millions of elderly citizens and widows live without income, healthcare, or shelter. In Vrindavan and Radhakund, thousands survive on meager alms—your compassion is their only lifeline.
                 </p>
-                <p className="m-0">
-                  Robbed of their inheritance and homes by family members, most cannot afford rent and live in cramped, unhygienic quarters. The national pension scheme of <strong>₹1,000 per month</strong> is grossly insufficient, and state or civil society assistance falls far short of their basic needs.
-                </p>
-                <p className="m-0">
-                  Many suffer silently from tuberculosis, asthma, cataracts, blindness, severe joint pain, cancer, organ failure, dementia, and Parkinson’s disease—unable to access or afford the medical care they desperately need.
-                </p>
-              </div>
 
-              {/* Key Ground Facts Pills */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                <div className="bg-white rounded-2xl p-4 border border-slate-200/80">
-                  <div className="text-xl font-bold text-[#e65100] font-sans">₹18 / day</div>
-                  <p className="text-xs text-[#444444] mt-1 m-0 font-sans">
-                    Max earned for 2 bhajan ashram shifts
-                  </p>
-                </div>
-                <div className="bg-white rounded-2xl p-4 border border-slate-200/80">
-                  <div className="text-xl font-bold text-[#003896] font-sans">₹1,000 / mo</div>
-                  <p className="text-xs text-[#444444] mt-1 m-0 font-sans">
-                    Insufficient national pension support
-                  </p>
-                </div>
-                <div className="bg-white rounded-2xl p-4 border border-slate-200/80">
-                  <div className="text-xl font-bold text-[#18181b] font-sans">7.5+ Years</div>
-                  <p className="text-xs text-[#444444] mt-1 m-0 font-sans">
-                    Rehabilitating mothers off the streets
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Matri Seva Program Solution Card */}
-            <div className="lg:col-span-5 bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-lg">
-              <div className="aspect-[16/10] overflow-hidden bg-slate-100">
-                <img
-                  src="/images/volunteer2.jpg"
-                  alt="Matri Seva Program serving hot meals and love to elderly Matas in Vrindavan"
-                  className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
-                />
-              </div>
-              <div className="p-6 sm:p-8 space-y-4">
-                <h3 className="text-xl font-semibold text-[#18181b] font-heading m-0">
-                  Bridging the gap with food, shelter &amp; spiritual upliftment
-                </h3>
-                <p className="text-xs sm:text-sm text-[#444444] leading-relaxed m-0 font-sans">
-                  Paramhansa Yogananda Public Charitable Trust began operating in Vrindavan to urgently uplift deprived elderly women. Over the last 7.5+ years, we have rehabilitated thousands of mothers from abject poverty and street begging—now providing <strong>3,200+ abandoned Mothers</strong> with complete daily care, dignity, and self-respect.
-                </p>
-                <div className="pt-2 flex flex-wrap items-center gap-3">
-                  <Link
-                    to="/work/matri-seva-community"
-                    className="btn-donate text-xs sm:text-sm font-semibold no-underline"
+                {/* Action CTA Button — Matching Home Page Button */}
+                <div className="wonder-load-3 pt-4">
+                  <button
+                    type="button"
+                    onClick={() => onOpenDonate('indian', 'Urgent Matri Seva Relief')}
+                    className="btn-donate text-sm sm:text-base font-semibold cursor-pointer shadow-md hover:scale-105 transition-all"
                   >
-                    <span>Read more about Matri Seva</span>
-                  </Link>
+                    <span>Donate Now (80G)</span>
+                  </button>
                 </div>
               </div>
-            </div>
-          </div>
 
-          {/* Context Cards: Why Vrindavan & The Fear of Neglected Passing */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/80 space-y-3">
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#003896] font-sans block">
-                WHY VRINDAVAN?
-              </span>
-              <h3 className="text-xl font-medium text-[#18181b] font-heading m-0">
-                Seeking spiritual refuge under Lord Krishna’s feet
-              </h3>
-              <p className="text-slate-700 text-sm sm:text-[15px] leading-relaxed m-0 font-sans">
-                For centuries, Matas from across rural India—including Odisha and Uttar Pradesh—have migrated to the sacred city of Vrindavan after being ostracized by their families. Without land rights or savings, they arrive seeking spiritual solace in their final years.
-              </p>
-            </div>
+              {/* Right Column (Creative Flipped Editorial Visual with Frosted Glass & Docked Urgency Cards) */}
+              <div className="wonder-load-4 lg:col-span-7 xl:col-span-7 flex flex-col items-center lg:items-end">
+                <div className="w-full max-w-[620px] relative rounded-2xl overflow-hidden shadow-2xl bg-slate-100 flex flex-col">
+                  {/* Upper Section: Photo + Bottom-Left Dual Docked Blocks */}
+                  <div className="relative w-full h-[320px] sm:h-[380px] lg:h-[400px]">
+                    <img
+                      src="/images/need-urgency-hero-care.jpg"
+                      alt="Elderly mothers smiling warmly with caregiver in Vrindavan"
+                      className="w-full h-full object-cover object-[center_22%]"
+                    />
 
-            <div className="bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/80 space-y-3">
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e65100] font-sans block">
-                EMOTIONAL &amp; SPIRITUAL TRAUMA
-              </span>
-              <h3 className="text-xl font-medium text-[#18181b] font-heading m-0">
-                The fear of neglected passing
-              </h3>
-              <p className="text-slate-700 text-sm sm:text-[15px] leading-relaxed m-0 font-sans">
-                Beyond physical hunger, the deepest emotional trauma is acute loneliness and the terrifying fear of dying alone with no one to perform sacred final Vedic rites—a dignity our Trust guarantees to every mother.
-              </p>
+                    {/* Bottom-Left Overlaid Cards directly touching bottom of photo */}
+                    <div className="absolute bottom-0 left-0 z-20 flex items-stretch">
+                      {/* Royal Blue Block: 55M Widows */}
+                      <div className="bg-[#003896] text-white p-4 sm:p-5 min-w-[140px] sm:min-w-[165px] flex flex-col justify-center">
+                        <div className="text-2xl sm:text-3xl font-black leading-none font-sans">
+                          55M
+                        </div>
+                        <div className="text-xs sm:text-[13px] text-white/95 font-semibold mt-1.5 leading-tight font-sans">
+                          Widows in Dire Need
+                        </div>
+                      </div>
+
+                      {/* Golden Yellow Block: ₹18/Day */}
+                      <div className="bg-[#facc15] text-[#18181b] p-4 sm:p-5 min-w-[140px] sm:min-w-[165px] flex flex-col justify-center">
+                        <div className="text-2xl sm:text-3xl font-black leading-none font-sans">
+                          ₹18/Day
+                        </div>
+                        <div className="text-xs sm:text-[13px] text-[#18181b] font-bold mt-1.5 leading-tight font-sans">
+                          Bhajan Ashram Survival
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Lower Section: Saffron Accent Stat + White CTA Card */}
+                  <div className="grid grid-cols-12 w-full z-20 shadow-md">
+                    <div className="col-span-5 sm:col-span-4 bg-[#e65100] text-white p-4 sm:p-5 flex flex-col justify-center">
+                      <div className="text-2xl sm:text-3xl font-extrabold leading-none font-sans">
+                        69%
+                      </div>
+                      <div className="text-xs sm:text-[13px] text-white/95 mt-1.5 font-medium leading-tight font-sans">
+                        Uninsured in Vrindavan
+                      </div>
+                    </div>
+
+                    <div className="col-span-7 sm:col-span-8 bg-white text-slate-800 p-4 sm:p-5 flex items-center justify-between gap-3 border-t sm:border-t-0 sm:border-l border-slate-100">
+                      <p className="text-xs sm:text-[13px] text-slate-600 leading-snug m-0 font-medium font-sans">
+                        Immediate free meals, shelter, and surgeries—zero cost to any Mata.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => onOpenDonate('indian', 'Urgent Matri Seva Relief')}
+                        className="w-10 h-10 rounded-full border border-[#bfdbfe] hover:border-[#003896] hover:bg-[#003896] hover:text-white text-[#003896] flex items-center justify-center shrink-0 transition-all cursor-pointer group shadow-xs"
+                        aria-label="Donate for Urgent Care"
+                      >
+                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Why Medical Care? — Feature Section */}
-      <section className="bg-[#facc15] text-[#18181b] py-16 sm:py-20 px-4">
-        <div className="site-container space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <h2 className="!text-[28px] sm:!text-[36px] font-medium tracking-[-0.02em] text-[#18181b] font-heading leading-tight m-0">
-                Why should you care about access to medical care for the needy?
+      {/* 3. Silent National Crisis — 6-Card (3x2) Bento Grid */}
+      <section id="crisis-overview" className="py-10 sm:py-12 px-4 bg-white scroll-mt-24">
+        <div className="site-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 mb-8 border-b border-slate-200/80">
+            <div className="lg:col-span-6">
+              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
+                A silent national crisis
+                <span className="block text-[#64748b] font-light">
+                  hidden in plain sight
+                </span>
               </h2>
-              <p className="text-sm sm:text-base text-[#18181b]/85 leading-relaxed max-w-2xl m-0 font-sans">
-                <strong>The Aarogyavardhan program</strong> aims to address Vrindavan’s severe healthcare gap by providing 100% free medical, surgical, and bedside care for all elderly Matas.
-              </p>
             </div>
-
-            <div className="lg:col-span-5 bg-white/95 rounded-3xl p-6 sm:p-8 border border-white shadow-sm flex items-center gap-5">
-              <div className="text-[42px] sm:text-[50px] font-bold tracking-tight text-[#003896] leading-none font-sans shrink-0">
-                69%
-              </div>
-              <p className="text-xs sm:text-sm text-[#334155] font-medium leading-snug m-0 font-sans">
-                of Vrindavan’s population is estimated to be unemployed or marginal workers with no income to afford basic healthcare.
+            <div className="lg:col-span-6 lg:flex lg:justify-end">
+              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
+                Rapidly rising senior populations combined with social ostracization leave destitute widows without family, savings, or meaningful state protection.
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {HEALTHCARE_GAPS.map((gap) => {
-              const Icon = gap.icon;
+          {/* Ultra-Modern Box-Free Editorial Stat Columns */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+            {CRISIS_CARDS.map((card) => {
+              const Icon = card.icon;
               return (
                 <div
-                  key={gap.title}
-                  className="bg-white/95 rounded-2xl p-6 border border-white shadow-xs space-y-3"
+                  key={card.stat}
+                  className="group relative flex flex-col justify-between space-y-4 pt-2"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#facc15]/30 text-[#18181b] flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
+                  {/* Top Gradient Accent Bar */}
+                  <div className={`h-[1.5px] w-16 rounded-full bg-gradient-to-r ${card.barGradient} transition-all duration-300 group-hover:w-full`} />
+
+                  <div className="flex items-center justify-between pt-1">
+                    <span className={`main-heading !font-normal tracking-[-0.02em] leading-[1.2] font-heading ${card.figureColor}`}>
+                      {card.stat}
+                    </span>
+                    <Icon className={`w-6 h-6 ${card.iconColor} opacity-80`} />
                   </div>
-                  <h3 className="text-base font-bold text-[#18181b] font-heading m-0">
-                    {gap.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#444444] leading-relaxed m-0 font-sans">
-                    {gap.text}
-                  </p>
+
+                  <div className="space-y-1.5">
+                    <h3 className="text-lg font-bold text-[#0f172a] font-heading m-0">
+                      {card.title}
+                    </h3>
+                    <p className="text-sm text-[#475569] leading-relaxed m-0 font-sans">
+                      {card.description}
+                    </p>
+                  </div>
                 </div>
               );
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#18181b]/15">
-            <div className="flex items-center gap-3">
-              <Users className="w-5 h-5 text-[#18181b]" />
-              <span className="text-sm font-semibold text-[#18181b] font-sans">
-                Aarogyavardhan delivers free OPD clinics, medicines, and cataract surgeries.
-              </span>
+          {/* Open Colorful Gradient Accent Strip: ₹18/Day Survival & Direct Lifeline CTA */}
+          <div className="mt-10 pt-8 border-t border-slate-200/80 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7 flex items-start gap-5 pl-4 border-l-4 border-[#e65100]">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-baseline gap-2.5">
+                  <span className="text-2xl sm:text-3xl font-black text-[#e65100] font-sans">
+                    ₹18/Day
+                  </span>
+                  <span className="text-sm font-bold uppercase tracking-wider text-[#0f172a] font-sans">
+                    Bhajan Ashram Survival
+                  </span>
+                </div>
+                <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed m-0 font-sans">
+                  Elderly mothers migrating from Bengal, Bangladesh, and Nepal earn at most ₹18/day for two bhajan shifts while battling untreated illness.
+                </p>
+              </div>
             </div>
+
+            <div className="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-4 bg-gradient-to-r from-[#eaf3fd] via-[#fef9ed] to-transparent px-6 py-4 rounded-full">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#002878] font-sans">
+                <HeartPulse className="w-5 h-5 text-[#e65100]" />
+                <span>Be Their Lifeline Today</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => onOpenDonate('indian', 'Urgent Matri Seva Relief')}
+                className="btn-donate text-xs sm:text-sm font-semibold cursor-pointer"
+              >
+                <span>Support a Mother (80G)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Ground Reality & How Matri Seva Responds — Anchored Arch Portrait + Numbered Steps */}
+      <section id="destitute-widows" className="py-10 sm:py-12 px-4 bg-[#f4f8fe] scroll-mt-24">
+        <div className="site-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 mb-8 border-b border-slate-200/80">
+            <div className="lg:col-span-6">
+              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
+                From Street Abandonment
+                <span className="block text-[#64748b] font-light">
+                  to Lifelong Matri Seva
+                </span>
+              </h2>
+            </div>
+            <div className="lg:col-span-6 lg:flex lg:justify-end">
+              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
+                Over 7.5+ years, Paramhansa Yogananda Public Charitable Trust has rehabilitated thousands of mothers from street begging—now supporting 3,200+ Matas daily.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left Column: Signature Anchored Arch Portrait (Switches smoothly on step hover) */}
+            <div className="lg:col-span-6 bg-[#facc15] border border-[#eab308]/70 rounded-[30px] pt-6 sm:pt-8 px-6 sm:px-10 overflow-hidden flex items-end justify-center min-h-[340px] sm:min-h-[400px]">
+              <div className="relative w-full max-w-[400px] aspect-[512/640] rounded-t-[34px] overflow-hidden shadow-[0_16px_28px_rgba(0,40,120,0.14)] bg-white">
+                {GROUND_RESPONSE_STEPS.map((step, idx) => (
+                  <img
+                    key={step.step}
+                    src={step.image}
+                    alt={step.alt}
+                    className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-500 ease-out ${idx === activeStepIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                      }`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Right Column: 3 Numbered Step Items with bottom border & hover image swap */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="divide-y divide-slate-200/80 border-b border-slate-200/80">
+                {GROUND_RESPONSE_STEPS.map((item, idx) => {
+                  const isActive = idx === activeStepIndex;
+                  return (
+                    <div
+                      key={item.step}
+                      onMouseEnter={() => setActiveStepIndex(idx)}
+                      className="flex items-start gap-5 py-5 cursor-pointer group transition-colors"
+                    >
+                      <div
+                        className={`w-11 h-11 rounded-full font-semibold text-sm flex items-center justify-center shrink-0 shadow-sm transition-colors duration-300 ${isActive
+                          ? 'bg-[#facc15] text-[#18181b]'
+                          : 'bg-[#003896] text-white group-hover:bg-[#facc15] group-hover:text-[#18181b]'
+                          }`}
+                      >
+                        {item.step}
+                      </div>
+                      <div className="space-y-1.5">
+                        <h3 className="!text-[22px] !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.25] m-0">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed m-0 font-sans">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-4">
+                <Link
+                  to="/work/matri-seva-community"
+                  className="btn-wonder-primary text-sm"
+                >
+                  <span>Read more about Matri Seva</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Medical Urgency & Aarogyavardhan — 3-Column Tiered Hierarchy Cards */}
+      <section className="py-10 sm:py-12 px-4 bg-white">
+        <div className="site-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 mb-8 border-b border-slate-200/80">
+            <div className="lg:col-span-6">
+              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
+                Why should you care
+                <span className="block text-[#64748b] font-light">
+                  about medical care for the needy?
+                </span>
+              </h2>
+            </div>
+            <div className="lg:col-span-6 lg:flex lg:justify-end">
+              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
+                69% of Vrindavan’s population is unemployed or marginal workers with no income for healthcare. Our Aarogyavardhan program bridges this gap completely free of cost.
+              </p>
+            </div>
+          </div>
+
+          {/* Boxless Modern 3-Column Editorial Layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-8 items-start">
+            {/* Column 1: Healthcare Barriers */}
+            <div className="group space-y-5 pt-2">
+              <div className="space-y-2.5">
+                <span className="block text-xs font-bold uppercase tracking-[0.14em] text-[#003896]">
+                  The Reality
+                </span>
+                <div className="h-[1.5px] w-16 rounded-full bg-gradient-to-r from-[#003896] to-[#38bdf8] transition-all duration-300 group-hover:w-full" />
+              </div>
+
+              <div className="space-y-1">
+                <div className="flex items-baseline gap-2.5 pt-1">
+                  <span className="main-heading !font-normal tracking-[-0.02em] text-[#003896] leading-[1.2] font-heading">
+                    69%
+                  </span>
+                  <span className="text-sm font-medium text-[#64748b] font-sans">
+                    uninsured / marginal
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-[#0f172a] font-heading pt-1 m-0">
+                  Healthcare Barriers
+                </h3>
+              </div>
+
+              <ul className="space-y-3 m-0 p-0 list-none text-sm text-[#334155] border-t border-slate-100 pt-4">
+                <li className="flex items-start gap-2.5">
+                  <Stethoscope className="w-4 h-4 text-[#003896] shrink-0 mt-1" />
+                  <span>Overwhelmed local geriatric infrastructure</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <ShieldAlert className="w-4 h-4 text-[#003896] shrink-0 mt-1" />
+                  <span>Zero social security safety net for widows</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <FileWarning className="w-4 h-4 text-[#003896] shrink-0 mt-1" />
+                  <span>Missing ID documents blocking hospital care</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 2: Aarogyavardhan Seva (Center Focus with subtle vertical hairlines) */}
+            <div className="group space-y-5 pt-2 lg:border-x lg:border-slate-200/80 lg:px-8">
+              <div className="space-y-2.5">
+                <span className="block text-xs font-bold uppercase tracking-[0.14em] text-[#c89317]">
+                  Our Medical Lifeline
+                </span>
+                <div className="h-[1.5px] w-16 rounded-full bg-gradient-to-r from-[#002878] to-[#facc15] transition-all duration-300 group-hover:w-full" />
+              </div>
+
+              <div className="space-y-1">
+                <div className="flex items-baseline gap-2.5 pt-1">
+                  <span className="main-heading !font-normal tracking-[-0.02em] text-[#002878] leading-[1.2] font-heading">
+                    ₹0 Cost
+                  </span>
+                  <span className="text-sm font-medium text-[#64748b] font-sans">
+                    to every Mata
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-[#0f172a] font-heading pt-1 m-0">
+                  Aarogyavardhan Seva
+                </h3>
+              </div>
+
+              <ul className="space-y-3 m-0 p-0 list-none text-sm text-[#334155] border-t border-slate-100 pt-4">
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#003896] shrink-0 mt-1" />
+                  <span>Free OPD consultations &amp; diagnostic checkups</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#003896] shrink-0 mt-1" />
+                  <span>Micro-incision cataract &amp; critical surgeries</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#003896] shrink-0 mt-1" />
+                  <span>Chronic TB, asthma &amp; joint prescriptions</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#003896] shrink-0 mt-1" />
+                  <span>Doorstep bedside medical attendants</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 3: Why Vrindavan Refuge */}
+            <div className="group space-y-5 pt-2">
+              <div className="space-y-2.5">
+                <span className="block text-xs font-bold uppercase tracking-[0.14em] text-[#e65100]">
+                  Emotional &amp; Spiritual Refuge
+                </span>
+                <div className="h-[1.5px] w-16 rounded-full bg-gradient-to-r from-[#e65100] to-[#facc15] transition-all duration-300 group-hover:w-full" />
+              </div>
+
+              <div className="space-y-1">
+                <div className="flex items-baseline gap-2.5 pt-1">
+                  <span className="main-heading !font-normal tracking-[-0.02em] text-[#e65100] leading-[1.2] font-heading">
+                    100%
+                  </span>
+                  <span className="text-sm font-medium text-[#64748b] font-sans">
+                    sacred dignity
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-[#0f172a] font-heading pt-1 m-0">
+                  Why Vrindavan Refuge
+                </h3>
+              </div>
+
+              <ul className="space-y-3 m-0 p-0 list-none text-sm text-[#334155] border-t border-slate-100 pt-4">
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#e65100] shrink-0 mt-1" />
+                  <span>Safe spiritual refuge under Lord Krishna’s feet</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#e65100] shrink-0 mt-1" />
+                  <span>Devotional kirtan &amp; loving sisterhood</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#e65100] shrink-0 mt-1" />
+                  <span>Guaranteed sacred Vedic final rites</span>
+                </li>
+              </ul>
+
+              <div className="pt-2">
+                <Link
+                  to="/work/aarogyavardhan"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[#e65100] hover:text-[#003896] transition-colors no-underline group/link"
+                >
+                  <span>Explore Aarogyavardhan</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover/link:translate-x-1" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Voices & Stories Marquee */}
+      <section className="py-10 sm:py-12 bg-[#f4f8fe] overflow-hidden">
+        <div className="site-container px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 mb-8 border-b border-slate-200/80">
+            <div className="lg:col-span-6">
+              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
+                Real lives transformed
+                <span className="block text-[#64748b] font-light">
+                  from loneliness to dignity
+                </span>
+              </h2>
+            </div>
+            <div className="lg:col-span-6 lg:flex lg:justify-end">
+              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
+                Every statistic represents a living mother whose tears were wiped away through unconditional love and direct Seva.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="w-full overflow-hidden hover-pause-wonder">
+          <div className="animate-wonder-testimonials gap-6 px-4">
+            {[...VOICES_MARQUEE, ...VOICES_MARQUEE].map((voice, idx) => (
+              <div
+                key={`${voice.name}-${idx}`}
+                className="w-[310px] sm:w-[370px] shrink-0 bg-white border border-[#e2e8f0] rounded-[30px] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_4px_20px_rgba(0,40,120,0.05)]"
+              >
+                <p className="text-sm sm:text-[15.5px] text-[#334155] leading-relaxed m-0 font-sans">
+                  &ldquo;{voice.quote}&rdquo;
+                </p>
+                <div className="flex items-center gap-3.5 pt-2 border-t border-slate-100">
+                  <img
+                    src={voice.avatar}
+                    alt={voice.name}
+                    className="w-11 h-11 rounded-full object-cover border border-[#bfdbfe]"
+                  />
+                  <div>
+                    <div className="text-sm font-bold text-[#0f172a] font-heading">
+                      {voice.name}
+                    </div>
+                    <div className="text-xs text-[#64748b] font-sans">
+                      {voice.role}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. FAQ Section — Anchored Arch Portrait + Expandable Accordion */}
+      <section className="py-10 sm:py-12 px-4 bg-white">
+        <div className="site-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 mb-8 border-b border-slate-200/80">
+            <div className="lg:col-span-6">
+              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
+                FAQs
+              </h2>
+            </div>
+            <div className="lg:col-span-6 lg:flex lg:justify-end">
+              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
+                Understand the ground reality in Vrindavan and how your support directly reaches elderly mothers.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left Column: Anchored Portrait */}
+            <div className="lg:col-span-5 bg-[#e65100] border border-[#cf4500]/80 rounded-[30px] pt-6 sm:pt-8 px-6 sm:px-8 overflow-hidden flex items-end justify-center min-h-[320px] sm:min-h-[380px]">
+              <div className="w-full max-w-[360px] aspect-[512/640] rounded-t-[34px] overflow-hidden shadow-[0_16px_28px_rgba(0,40,120,0.14)] bg-white">
+                <img
+                  src="/images/need-faq-mata.jpg"
+                  alt="Elderly Mata in saffron saree cared for in Vrindavan"
+                  className="w-full h-full object-cover object-[center_18%]"
+                />
+              </div>
+            </div>
+
+            {/* Right Column: Interactive Accordion */}
+            <div className="lg:col-span-7 divide-y divide-slate-200/80 border-b border-slate-200/80">
+              {URGENCY_FAQS.map((faq, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <div key={faq.question}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                    >
+                      <span className="text-base sm:text-lg font-semibold text-[#0f172a] font-heading">
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-5 h-5 text-[#003896] shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''
+                          }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="pb-5 pr-8 text-sm sm:text-[15px] text-[#334155] leading-relaxed font-sans">
+                        {faq.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="pt-6 lg:text-right">
             <Link
-              to="/work/aarogyavardhan"
-              className="inline-flex items-center gap-2 bg-[#18181b] hover:bg-[#003896] text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full transition-colors no-underline"
+              to="/contact"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#003896] hover:text-[#e65100] transition-colors no-underline"
             >
-              <span>Read more about Aarogyavardhan</span>
+              <span>Have another question? Contact our Vrindavan Sevaks</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

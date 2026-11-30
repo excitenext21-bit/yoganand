@@ -1,12 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { 
-  MousePointer2, 
-  Play, 
-  Pause, 
-  X, 
-  Volume2, 
-  VolumeX, 
-  Maximize2, 
+import {
+  MousePointer2,
+  Play,
+  Pause,
+  X,
+  Volume2,
+  VolumeX,
+  Maximize2,
   Minimize2
 } from 'lucide-react';
 
@@ -25,37 +25,37 @@ interface MataPhotoItem {
 }
 
 // 4 Distinct authentic videos from yoganandatrust.org gallery
-const video1: MataPhotoItem = { 
-  id: 'v1', 
-  name: 'Sacred Ashram Life & Devotion', 
-  image: '/images/trust_matas/mata_b5.jpg', 
+const video1: MataPhotoItem = {
+  id: 'v1',
+  name: 'Sacred Ashram Life & Devotion',
+  image: '/images/trust_matas/mata_b5.jpg',
   tag: 'Ashram Life',
   isVideo: true,
   videoSrc: '/videos/gallery-video-1.mp4',
 };
 
-const video2: MataPhotoItem = { 
-  id: 'v2', 
-  name: 'Devotional Kirtan by Revered Matas', 
-  image: '/images/trust_matas/bhakti_manaa_maa.jpg', 
+const video2: MataPhotoItem = {
+  id: 'v2',
+  name: 'Devotional Kirtan by Revered Matas',
+  image: '/images/trust_matas/bhakti_manaa_maa.jpg',
   tag: 'Daily Kirtan',
   isVideo: true,
   videoSrc: '/videos/gallery-video-2.mp4',
 };
 
-const video3: MataPhotoItem = { 
-  id: 'v3', 
-  name: 'Matri Seva Daily Food Distribution', 
-  image: '/images/trust_matas/mata_ration_seva.jpg', 
+const video3: MataPhotoItem = {
+  id: 'v3',
+  name: 'Matri Seva Daily Food Distribution',
+  image: '/images/trust_matas/mata_ration_seva.jpg',
   tag: 'Annapurna Seva',
   isVideo: true,
   videoSrc: '/videos/gallery-video-3.mp4',
 };
 
-const video4: MataPhotoItem = { 
-  id: 'v4', 
-  name: 'Warm Smiles & Restored Dignity', 
-  image: '/images/trust_matas/aalo_maa.jpg', 
+const video4: MataPhotoItem = {
+  id: 'v4',
+  name: 'Warm Smiles & Restored Dignity',
+  image: '/images/trust_matas/aalo_maa.jpg',
   tag: 'Restored Dignity',
   isVideo: true,
   videoSrc: '/videos/gallery-video-4.mp4',
@@ -76,7 +76,7 @@ const photoPool: MataPhotoItem[] = [
   { id: 'p11', name: 'Mata Annapurna', image: '/images/trust_matas/mata_b7.jpg', tag: 'Morning Prayers' },
   { id: 'p12', name: 'Mata Subhadra', image: '/images/trust_matas/mata_ration_seva.jpg', tag: 'Ration Seva' },
   { id: 'p13', name: 'Mata Jamuna', image: '/images/trust_matas/mata_feeding_seva.jpg', tag: 'Annapurna Seva' },
-  { id: 'p14', name: 'Mata Devaki', image: '/images/matri-seva.jpg', tag: 'Monthly Stipend' },
+  { id: 'p14', name: 'Mata Devaki', image: '/images/matriseva-ashram-hero-new.jpg', tag: 'Monthly Stipend' },
 ];
 
 const MOTIVATIONAL_SEVA_QUOTES: string[] = [
@@ -161,7 +161,7 @@ export const HappyMatasShowcase: React.FC<HappyMatasShowcaseProps> = ({
     setIsPlaying(false);
     setCurrentTime(0);
     if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().catch(() => { });
     }
   };
 
@@ -185,10 +185,10 @@ export const HappyMatasShowcase: React.FC<HappyMatasShowcaseProps> = ({
   const toggleFullscreen = () => {
     if (!modalContainerRef.current) return;
     if (!document.fullscreenElement) {
-      modalContainerRef.current.requestFullscreen().catch(() => {});
+      modalContainerRef.current.requestFullscreen().catch(() => { });
       setIsFullscreen(true);
     } else {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().catch(() => { });
       setIsFullscreen(false);
     }
   };
@@ -202,7 +202,7 @@ export const HappyMatasShowcase: React.FC<HappyMatasShowcaseProps> = ({
   const handleLoadedMetadata = () => {
     if (modalVideoRef.current) {
       setDuration(modalVideoRef.current.duration);
-      modalVideoRef.current.play().catch(() => {});
+      modalVideoRef.current.play().catch(() => { });
       setIsPlaying(true);
     }
   };
@@ -309,7 +309,7 @@ export const HappyMatasShowcase: React.FC<HappyMatasShowcaseProps> = ({
   return (
     <section className="relative w-full bg-white pt-0 pb-16 sm:pb-20 overflow-hidden selection:bg-slate-900 selection:text-white">
       <div className="relative max-w-[1440px] mx-auto px-3 sm:px-6 z-10 hover-pause-marquee">
-        
+
         {/* Canopy Columns Layout (Inverted Arch wrapping the center text) */}
         <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-3 sm:gap-4 md:gap-5 items-start">
           {columns.map((col) => {
@@ -318,11 +318,9 @@ export const HappyMatasShowcase: React.FC<HappyMatasShowcaseProps> = ({
             return (
               <div
                 key={col.colIndex}
-                className={`relative flex flex-col overflow-hidden ${col.heightClass} ${
-                  col.colIndex === 3 || col.colIndex === 6 ? 'hidden sm:flex' : ''
-                } ${
-                  col.colIndex === 4 || col.colIndex === 5 ? 'hidden lg:flex' : ''
-                }`}
+                className={`relative flex flex-col overflow-hidden ${col.heightClass} ${col.colIndex === 3 || col.colIndex === 6 ? 'hidden sm:flex' : ''
+                  } ${col.colIndex === 4 || col.colIndex === 5 ? 'hidden lg:flex' : ''
+                  }`}
               >
                 {/* Bottom fade gradient for column */}
                 <div className="absolute bottom-0 left-0 right-0 h-16 sm:h-20 bg-gradient-to-t from-white via-white/95 to-transparent z-20 pointer-events-none" />
@@ -336,11 +334,10 @@ export const HappyMatasShowcase: React.FC<HappyMatasShowcaseProps> = ({
                       <div
                         key={`${col.colIndex}-${itemIdx}`}
                         onClick={() => item.isVideo && handleOpenVideo(item)}
-                        className={`group relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 shadow-sm transition-all duration-300 hover:scale-[1.03] cursor-pointer ${
-                          isSpecial3D
-                            ? 'transform-gpu -rotate-2 sm:rotate-[-4deg] sm:scale-105 shadow-xl z-30'
-                            : 'hover:shadow-md'
-                        }`}
+                        className={`group relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 shadow-sm transition-all duration-300 hover:scale-[1.03] cursor-pointer ${isSpecial3D
+                          ? 'transform-gpu -rotate-2 sm:rotate-[-4deg] sm:scale-105 shadow-xl z-30'
+                          : 'hover:shadow-md'
+                          }`}
                       >
                         {/* Video thumbnail: Auto-loops cleanly, NO slidebars, NO youtube elements, NO timer, with poster */}
                         {item.isVideo && item.videoSrc ? (
@@ -397,7 +394,7 @@ export const HappyMatasShowcase: React.FC<HappyMatasShowcaseProps> = ({
         <div className="relative z-30 max-w-xl mx-auto text-center px-4 -mt-[270px] sm:-mt-[310px] md:-mt-[345px] lg:-mt-[370px] pb-8 sm:pb-12 pointer-events-auto">
 
           {/* Heading (Standardized 24px font size and properties matching all sections) */}
-          <h2 
+          <h2
             style={{ fontSize: '24px' }}
             className="!text-[24px] font-normal tracking-[-0.015em] text-[#18181b] leading-snug m-0 font-heading"
           >
@@ -427,11 +424,10 @@ export const HappyMatasShowcase: React.FC<HappyMatasShowcaseProps> = ({
               onClick={() => onOpenDonate?.('indian')}
               title="Click to support a Mata today"
               style={{ fontFamily: "'Fraunces', Georgia, serif" }}
-              className={`max-w-lg mx-auto text-[15px] sm:text-[17px] italic text-[#52525b] hover:text-[#e65100] leading-relaxed cursor-pointer select-none transition-all duration-500 ease-in-out ${
-                isQuoteVisible
-                  ? 'opacity-100 translate-y-0 scale-100'
-                  : 'opacity-0 translate-y-1.5 scale-[0.98]'
-              }`}
+              className={`max-w-lg mx-auto text-[15px] sm:text-[17px] italic text-[#52525b] hover:text-[#e65100] leading-relaxed cursor-pointer select-none transition-all duration-500 ease-in-out ${isQuoteVisible
+                ? 'opacity-100 translate-y-0 scale-100'
+                : 'opacity-0 translate-y-1.5 scale-[0.98]'
+                }`}
             >
               <span className="text-[#e65100] font-semibold not-italic mr-1">&ldquo;</span>
               {MOTIVATIONAL_SEVA_QUOTES[quoteIndex]}
@@ -445,11 +441,11 @@ export const HappyMatasShowcase: React.FC<HappyMatasShowcaseProps> = ({
 
       {/* Video Modal Popup with Sleek Progress Slider Only */}
       {activeVideo && activeVideo.videoSrc && (
-        <div 
+        <div
           onClick={handleCloseModal}
           className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200"
         >
-          <div 
+          <div
             ref={modalContainerRef}
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-3xl sm:max-w-4xl bg-black rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-white/10 flex flex-col"
@@ -503,7 +499,7 @@ export const HappyMatasShowcase: React.FC<HappyMatasShowcaseProps> = ({
 
             {/* Sleek Custom Video Control Bar: ONLY sleek progress slider + essentials */}
             <div className="px-4 sm:px-6 py-3.5 bg-slate-950/95 border-t border-white/10 flex flex-col gap-2.5">
-              
+
               {/* Sleek Video Progress Slider Bar */}
               <div className="flex items-center gap-3 w-full">
                 <input
@@ -515,11 +511,9 @@ export const HappyMatasShowcase: React.FC<HappyMatasShowcaseProps> = ({
                   onChange={handleSeek}
                   className="w-full h-1.5 sm:h-2 bg-white/20 rounded-full appearance-none cursor-pointer focus:outline-none transition-all hover:h-2.5 accent-amber-400"
                   style={{
-                    background: `linear-gradient(to right, #facc15 0%, #facc15 ${
-                      duration > 0 ? (currentTime / duration) * 100 : 0
-                    }%, rgba(255,255,255,0.2) ${
-                      duration > 0 ? (currentTime / duration) * 100 : 0
-                    }%, rgba(255,255,255,0.2) 100%)`
+                    background: `linear-gradient(to right, #facc15 0%, #facc15 ${duration > 0 ? (currentTime / duration) * 100 : 0
+                      }%, rgba(255,255,255,0.2) ${duration > 0 ? (currentTime / duration) * 100 : 0
+                      }%, rgba(255,255,255,0.2) 100%)`
                   }}
                   aria-label="Video seek progress slider"
                 />

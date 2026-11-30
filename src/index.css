@@ -564,3 +564,149 @@ svg.lucide *,
   animation: leafDriftAir linear infinite;
   will-change: transform, opacity;
 }
+
+/* ==========================================================================
+   Wonder-Style Instant On-Load Stagger, Marquee & Signature Pill Buttons
+   Uses our Brand Color Palette (#002878, #003896, #facc15, #ffffff)
+   ========================================================================== */
+@keyframes wonderFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wonder-load-1 {
+  animation: wonderFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
+}
+.wonder-load-2 {
+  animation: wonderFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+.wonder-load-3 {
+  animation: wonderFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+.wonder-load-4 {
+  animation: wonderFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+@keyframes wonderMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-wonder-marquee {
+  display: flex;
+  width: max-content;
+  animation: wonderMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-wonder-testimonials {
+  display: flex;
+  width: max-content;
+  animation: wonderMarquee 65s linear infinite;
+  will-change: transform;
+}
+
+.hover-pause-wonder:hover .animate-wonder-marquee,
+.hover-pause-wonder:hover .animate-wonder-testimonials {
+  animation-play-state: paused;
+}
+
+/* Signature Pill Button Hover Animation (480ms spring tilt & color inversion) */
+.btn-wonder-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--brand-blue-primary);
+  color: #ffffff;
+  border: 1.5px solid var(--brand-blue-primary);
+  border-radius: 9999px;
+  padding: 0.9rem 2rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 480ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-wonder-primary:hover {
+  transform: rotate(-5deg) scale(1.05);
+  background-color: transparent;
+  color: var(--brand-blue-primary);
+  border-color: var(--brand-blue-primary);
+  box-shadow: 0 5px 15px rgba(0, 40, 120, 0.22);
+}
+
+.btn-wonder-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--brand-blue-deep);
+  border: 1.5px solid var(--border-brand);
+  border-radius: 9999px;
+  padding: 0.9rem 2rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 480ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-wonder-outline:hover {
+  transform: rotate(-5deg) scale(1.05);
+  background-color: var(--brand-blue-primary);
+  color: #ffffff;
+  border-color: var(--brand-blue-primary);
+  box-shadow: 0 5px 15px rgba(0, 40, 120, 0.22);
+}
+
+.btn-wonder-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #facc15;
+  color: #18181b;
+  border: 1.5px solid #facc15;
+  border-radius: 9999px;
+  padding: 0.9rem 2rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 480ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-wonder-gold:hover {
+  transform: rotate(-5deg) scale(1.05);
+  background-color: transparent;
+  color: #facc15;
+  border-color: #facc15;
+  box-shadow: 0 5px 15px rgba(250, 204, 21, 0.3);
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(-12%);
+  }
+  100% {
+    transform: translateX(12%);
+  }
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 28s ease-in-out infinite alternate;
+}
+
+.animate-cloud-drift-slow {
+  animation: cloudDrift 42s ease-in-out infinite alternate-reverse;
+}

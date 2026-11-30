@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
-import { Heart, X, Quote, ArrowRight } from 'lucide-react';
+import { X, Quote, ArrowRight } from 'lucide-react';
 import { TEAM_CATEGORIES, type TeamMember } from '../data/teamData';
 
 // Authentic jagged torn paper paths matching the home page ripped-photo silhouette
@@ -187,9 +187,8 @@ const ManagementCarousel: React.FC<ManagementCarouselProps> = ({
                 }
               }}
               style={{ backgroundColor: palette.bg }}
-              className={`w-[275px] sm:w-[300px] shrink-0 rounded-3xl p-6 sm:p-7 min-h-[480px] flex flex-col justify-between relative overflow-hidden group shadow-[0_2px_14px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_38px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-1.5 border-0 ${
-                member.bio ? 'cursor-pointer' : ''
-              }`}
+              className={`w-[275px] sm:w-[300px] shrink-0 rounded-3xl p-6 sm:p-7 min-h-[480px] flex flex-col justify-between relative overflow-hidden group shadow-[0_2px_14px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_38px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-1.5 border-0 ${member.bio ? 'cursor-pointer' : ''
+                }`}
             >
               {/* Top Row: Quote Icon */}
               <div className="flex justify-end items-center">
@@ -372,8 +371,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
   return (
     <div className="bg-white min-h-screen">
       {/* Top Page Hero Section — Compact Modern Editorial Style */}
-      <section className="w-full bg-[#faf9f6] text-[#18181b] relative overflow-hidden pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-14 border-b border-slate-200/60">
+      <section className="w-full bg-gradient-to-br from-[#f4f8fe] via-[#fffdf7] to-[#fef3c7]/60 text-[#18181b] relative overflow-hidden pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-14 border-b border-blue-100/80">
         <h1 className="sr-only">About Paramhansa Yogananda Public Charitable Trust</h1>
+
+        {/* Subtle Ambient Theme Glows */}
+        <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#003896]/6 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 right-0 w-96 h-96 rounded-full bg-amber-400/15 blur-3xl" />
 
         {/* Subtle Low-Opacity Background Decorative Swirl / Sacred Geometry */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-[0.04]">
@@ -389,15 +392,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
         <div className="px-4 sm:px-6 lg:px-8 w-full relative z-10">
           <div className="site-container">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-10 items-center">
-              
+
               {/* Left Column (Content & Typography) */}
               <div className="lg:col-span-5 xl:col-span-5 space-y-6">
-                
+
                 {/* Main Headline (Bigger in 2 lines) */}
                 <h1 className="text-3xl sm:text-5xl lg:text-[50px] xl:text-[56px] font-black tracking-[-0.035em] text-[#111827] leading-[1.08] font-sans m-0">
                   Dedicated to Sacred Care,
-                  <br />
-                  One Mata at a Time!
+                  <span className="block text-[#003896]">One Mata at a Time!</span>
                 </h1>
 
                 <p className="text-slate-600 text-sm sm:text-[15px] lg:text-base leading-relaxed font-sans m-0 max-w-xl">
@@ -405,7 +407,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
                 </p>
 
                 {/* Action CTA Button — Matching Home Page Button exactly without Learn More */}
-                <div className="pt-2">
+                <div className="pt-4">
                   <button
                     type="button"
                     onClick={() => onOpenDonate('indian')}
@@ -420,14 +422,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
               {/* Right Column (Hero Visual with exact ProStruct Overlaid Cards from Reference) */}
               <div className="lg:col-span-7 xl:col-span-7 flex flex-col items-center lg:items-end">
                 <div className="w-full max-w-[620px] relative rounded-2xl overflow-hidden shadow-2xl bg-slate-100 flex flex-col">
-                  
+
                   {/* Upper Section: Image with Docked Bottom Overlays */}
                   <div className="relative w-full h-[320px] sm:h-[380px] lg:h-[400px]">
-                    {/* Gentle, Serene Smiling Mata (hero-slide2.jpg) */}
+                    {/* Gentle, Serene Mata & Caregiver (about-hero-care.jpg) */}
                     <img
-                      src="/images/hero-slide2.jpg"
-                      alt="Sacred Mata in Vrindavan smiling peacefully with folded hands"
-                      className="w-full h-full object-cover object-top"
+                      src="/images/about-hero-care.jpg"
+                      alt="Sacred Mata and volunteer smiling warmly in Vrindavan"
+                      className="w-full h-full object-cover object-[center_18%]"
                     />
 
                     {/* Overlaid Cards directly touching the bottom of the photo */}
@@ -456,8 +458,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
 
                   {/* Lower Section (Directly underneath the photo): Taupe Box + White Card */}
                   <div className="grid grid-cols-12 w-full z-20 shadow-md">
-                    {/* Left: Taupe / Earthy Sand Box (5,000+ Cataract Surgeries) */}
-                    <div className="col-span-5 sm:col-span-4 bg-[#c5ad96] text-white p-4 sm:p-5 flex flex-col justify-center">
+                    {/* Left: Website Royal Blue Box (5,000+ Cataract Surgeries) */}
+                    <div className="col-span-5 sm:col-span-4 bg-[#003896] text-white p-4 sm:p-5 flex flex-col justify-center">
                       <div className="text-2xl sm:text-3xl font-extrabold leading-none font-sans">
                         5,000+
                       </div>
@@ -491,23 +493,25 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
       </section>
 
       {/* Who We Are Section — Inspired by Editorial Reference */}
-      <section id="who-we-are" className="bg-white py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-100">
-        <div className="site-container space-y-12 sm:space-y-16">
-          
-          {/* Top Row: Left Headline & Subtext + Right Star Rating Badge */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-9 space-y-5">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-bold text-[#111827] tracking-[-0.03em] leading-[1.14] font-sans m-0">
-                We are passionate about sacred care, dignity &amp; lifelong family for Vrindavan’s destitute mothers.
+      <section id="who-we-are" className="bg-white py-10 sm:py-12 px-4 sm:px-6 lg:px-8 border-b border-slate-100">
+        <div className="site-container space-y-8 sm:space-y-10">
+
+          {/* Top Row: Unified Two-Tone Editorial Header + Right Summary & Trust Badge */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-6 sm:pb-8 border-b border-slate-200/80">
+            <div className="lg:col-span-6">
+              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
+                Sacred care, dignity &amp; love
+                <span className="block text-[#64748b] font-light">
+                  for Vrindavan’s destitute mothers
+                </span>
               </h2>
-              <p className="text-slate-600 text-sm sm:text-base md:text-[17px] leading-relaxed max-w-3xl font-sans m-0">
-                Founded in August 2015, Paramhansa Yogananda Public Charitable Trust is committed to providing 100% free food, round-the-clock medical care, shelter, and loving companionship—ensuring every abandoned Mata in holy Vrindavan and Radhakund is cherished as family.
-              </p>
             </div>
 
-            {/* Right Pill Badge (Rating / Trust) */}
-            <div className="lg:col-span-3 flex lg:justify-end">
-              <div className="inline-flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-full shadow-[0_2px_12px_rgba(0,0,0,0.06)] border border-slate-200/80 text-xs sm:text-[13px] font-semibold text-slate-800 font-sans">
+            <div className="lg:col-span-6 lg:flex lg:flex-col lg:items-end space-y-3">
+              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
+                Founded in August 2015, Paramhansa Yogananda Public Charitable Trust provides 100% free food, medical care, shelter, and lifelong companionship.
+              </p>
+              <div className="inline-flex items-center gap-2.5 bg-white px-4 py-2 rounded-full shadow-[0_2px_12px_rgba(0,0,0,0.06)] border border-slate-200/80 text-xs sm:text-[13px] font-semibold text-slate-800 font-sans">
                 <div className="flex text-amber-400 text-xs gap-0.5">
                   {'★★★★★'}
                 </div>
@@ -516,44 +520,48 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
             </div>
           </div>
 
-          {/* Bottom 4-Column Metric Numbers */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 pt-8 sm:pt-12 border-t border-slate-100">
+          {/* Bottom 4-Column Metric Numbers — Matching Silent National Crisis Editorial Style */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pt-4">
             {/* Stat 1 */}
-            <div className="space-y-2">
-              <div className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#111827] tracking-tight leading-none font-sans">
+            <div className="group space-y-3.5 pt-2">
+              <div className="h-[1.5px] w-16 rounded-full bg-gradient-to-r from-[#003896] to-[#38bdf8] transition-all duration-300 group-hover:w-full" />
+              <div className="main-heading !font-normal tracking-[-0.02em] leading-[1.2] font-heading text-[#003896]">
                 100%
               </div>
-              <p className="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed font-sans m-0">
+              <p className="text-sm text-[#475569] leading-relaxed font-sans m-0">
                 Direct free Seva with zero administrative deduction on food &amp; healthcare.
               </p>
             </div>
 
             {/* Stat 2 */}
-            <div className="space-y-2">
-              <div className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#111827] tracking-tight leading-none font-sans">
+            <div className="group space-y-3.5 pt-2">
+              <div className="h-[1.5px] w-16 rounded-full bg-gradient-to-r from-[#e65100] to-[#facc15] transition-all duration-300 group-hover:w-full" />
+              <div className="main-heading !font-normal tracking-[-0.02em] leading-[1.2] font-heading text-[#e65100]">
                 10+
               </div>
-              <p className="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed font-sans m-0">
+              <p className="text-sm text-[#475569] leading-relaxed font-sans m-0">
                 Years of continuous sacred service across Vrindavan &amp; Radhakund.
               </p>
             </div>
 
             {/* Stat 3 */}
-            <div className="space-y-2">
-              <div className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#111827] tracking-tight leading-none font-sans">
+            <div className="group space-y-3.5 pt-2">
+              <div className="h-[1.5px] w-16 rounded-full bg-gradient-to-r from-[#002878] to-[#0d4cb5] transition-all duration-300 group-hover:w-full" />
+              <div className="main-heading !font-normal tracking-[-0.02em] leading-[1.2] font-heading text-[#002878]">
                 1,500+
               </div>
-              <p className="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed font-sans m-0">
+              <p className="text-sm text-[#475569] leading-relaxed font-sans m-0">
                 Elderly, abandoned Matas supported daily with warm meals &amp; shelter.
               </p>
             </div>
 
             {/* Stat 4 */}
-            <div className="space-y-2">
-              <div className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#111827] tracking-tight leading-none font-sans">
+            <div className="group space-y-3.5 pt-2">
+              <div className="h-[1.5px] w-16 rounded-full bg-gradient-to-r from-[#c89317] to-[#facc15] transition-all duration-300 group-hover:w-full" />
+              <div className="main-heading !font-normal tracking-[-0.02em] leading-[1.2] font-heading text-[#c89317]">
                 5,000+
               </div>
-              <p className="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed font-sans m-0">
+              <p className="text-sm text-[#475569] leading-relaxed font-sans m-0">
                 Free cataract surgeries &amp; emergency hospital treatments completed.
               </p>
             </div>
@@ -563,7 +571,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
       </section>
 
       {/* Vision, Mission & Inspiration Section */}
-      <section className="py-12 sm:py-16 px-4 bg-white">
+      <section className="py-10 sm:py-12 px-4 bg-white">
         <div className="site-container space-y-6">
           {/* Top Row: Our Vision (Yellow) + Our Mission (Soft Stone) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -694,67 +702,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
           if (!isDraggingRef.current) setIsTimelinePaused(false);
         }}
       >
-        {/* Visible Ornamental Sacred Pattern on Green Background */}
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
-          {/* Repeating Sacred Jaali Lattice Pattern */}
-          <svg className="absolute inset-0 w-full h-full opacity-85">
-            <defs>
-              <pattern id="storylineJaaliPattern" width="56" height="56" patternUnits="userSpaceOnUse">
-                {/* Diagonal Diamond Lattice */}
-                <path
-                  d="M 28 0 L 56 28 L 28 56 L 0 28 Z"
-                  fill="none"
-                  stroke="rgba(255, 255, 255, 0.14)"
-                  strokeWidth="1.2"
-                />
-                {/* Secondary Inset Diamond */}
-                <path
-                  d="M 28 8 L 48 28 L 28 48 L 8 28 Z"
-                  fill="none"
-                  stroke="rgba(250, 204, 21, 0.18)"
-                  strokeWidth="0.9"
-                  strokeDasharray="2 3"
-                />
-                {/* Corner Floral Rays */}
-                <path
-                  d="M 0 0 L 14 14 M 56 0 L 42 14 M 0 56 L 14 42 M 56 56 L 42 42"
-                  stroke="rgba(255, 255, 255, 0.11)"
-                  strokeWidth="1"
-                />
-                {/* Center Sacred Floret */}
-                <circle cx="28" cy="28" r="5" fill="none" stroke="rgba(250, 204, 21, 0.35)" strokeWidth="1.2" />
-                <circle cx="28" cy="28" r="1.8" fill="rgba(250, 204, 21, 0.45)" />
-
-                {/* Corner Joint Nodes */}
-                <circle cx="0" cy="0" r="3" fill="none" stroke="rgba(255, 255, 255, 0.22)" strokeWidth="1" />
-                <circle cx="56" cy="0" r="3" fill="none" stroke="rgba(255, 255, 255, 0.22)" strokeWidth="1" />
-                <circle cx="0" cy="56" r="3" fill="none" stroke="rgba(255, 255, 255, 0.22)" strokeWidth="1" />
-                <circle cx="56" cy="56" r="3" fill="none" stroke="rgba(255, 255, 255, 0.22)" strokeWidth="1" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#storylineJaaliPattern)" />
-          </svg>
-
-          {/* Large Concentric Sacred Mandala Aura behind the timeline pinwheel */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 lg:left-[29%] w-[720px] h-[720px] pointer-events-none opacity-30">
-            <svg viewBox="0 0 720 720" className="w-full h-full">
-              <circle cx="360" cy="360" r="140" fill="none" stroke="#facc15" strokeWidth="1.2" strokeDasharray="4 6" />
-              <circle cx="360" cy="360" r="190" fill="none" stroke="#ffffff" strokeWidth="1" strokeOpacity="0.4" />
-              <circle cx="360" cy="360" r="240" fill="none" stroke="#facc15" strokeWidth="1.4" strokeDasharray="6 8" />
-              <circle cx="360" cy="360" r="290" fill="none" stroke="#ffffff" strokeWidth="1" strokeOpacity="0.35" strokeDasharray="3 5" />
-              <circle cx="360" cy="360" r="340" fill="none" stroke="#facc15" strokeWidth="1" strokeOpacity="0.3" />
-            </svg>
-          </div>
-
-          {/* Subtle Radial Vignette to keep content readable */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background: 'radial-gradient(circle at 50% 50%, transparent 40%, rgba(30, 42, 16, 0.5) 100%)',
-            }}
-          />
-        </div>
-
         <div className="site-container px-4 sm:px-6 w-full relative z-10">
           {(() => {
             const current = STORYLINE_MILESTONES[activeMilestone];
@@ -927,11 +874,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
                           key={item.year}
                           type="button"
                           onClick={() => setActiveMilestone(idx)}
-                          className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold font-sans transition-all cursor-pointer border shrink-0 ${
-                            isActive
+                          className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold font-sans transition-all cursor-pointer border shrink-0 ${isActive
                               ? 'bg-[#facc15] text-[#18181b] border-[#facc15] shadow-md font-bold'
                               : 'bg-white/10 text-white/90 border-white/20 hover:bg-white/20 hover:text-white'
-                          }`}
+                            }`}
                         >
                           {item.year}
                         </button>
@@ -946,19 +892,26 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
       </section>
 
       {/* Main Narrative & History */}
-      <section className="py-16 px-4">
-        <div className="site-container space-y-16">
+      <section className="py-10 sm:py-12 px-4">
+        <div className="site-container space-y-10">
 
           {/* Row 4: Leadership & Seva Stewards — Artistic Brush-Stroke Card Style */}
           <div id="team" className="space-y-8 scroll-mt-28">
             {/* Section Header */}
-            <div className="text-center max-w-3xl mx-auto space-y-2">
-              <h2 className="!text-[30px] sm:!text-[38px] lg:!text-[42px] font-medium tracking-[-0.02em] text-[#18181b] font-heading leading-tight m-0">
-                Meet our team
-              </h2>
-              <p className="text-slate-600 text-sm sm:text-[16px] leading-relaxed max-w-2xl mx-auto font-sans m-0">
-                Spiritual guides, trustees, and dedicated ground stewards serving Vrindavan’s elderly Matas with transparent governance, selfless love, and lifelong devotion.
-              </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-6 sm:pb-8 border-b border-slate-200/80">
+              <div className="lg:col-span-6">
+                <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
+                  Meet our team
+                  <span className="block text-[#64748b] font-light">
+                    of Sacred Stewards
+                  </span>
+                </h2>
+              </div>
+              <div className="lg:col-span-6 lg:flex lg:justify-end">
+                <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
+                  Spiritual guides, trustees, and dedicated ground stewards serving Vrindavan’s elderly Matas with transparent governance, selfless love, and lifelong devotion.
+                </p>
+              </div>
             </div>
 
             {/* Sticky Category Filter Bar: 100% opaque solid white with ample padding and z-index so content scrolling under never overlaps */}
@@ -967,11 +920,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
                 <button
                   type="button"
                   onClick={() => setActiveCategory('all')}
-                  className={`relative py-3 px-3 sm:px-4 text-xs sm:text-sm font-sans transition-colors cursor-pointer bg-transparent border-0 shrink-0 ${
-                    activeCategory === 'all'
+                  className={`relative py-3 px-3 sm:px-4 text-xs sm:text-sm font-sans transition-colors cursor-pointer bg-transparent border-0 shrink-0 ${activeCategory === 'all'
                       ? 'text-[#18181b] font-bold'
                       : 'text-slate-500 hover:text-slate-900 font-medium'
-                  }`}
+                    }`}
                 >
                   <span>All Stewards (18)</span>
                   {activeCategory === 'all' && (
@@ -985,11 +937,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
                       key={cat.id}
                       type="button"
                       onClick={() => setActiveCategory(cat.id)}
-                      className={`relative py-3 px-3 sm:px-4 text-xs sm:text-sm font-sans transition-colors cursor-pointer bg-transparent border-0 shrink-0 ${
-                        isActive
+                      className={`relative py-3 px-3 sm:px-4 text-xs sm:text-sm font-sans transition-colors cursor-pointer bg-transparent border-0 shrink-0 ${isActive
                           ? 'text-[#18181b] font-bold'
                           : 'text-slate-500 hover:text-slate-900 font-medium'
-                      }`}
+                        }`}
                     >
                       <span>
                         {cat.title} {cat.accentWord} ({cat.members.length})
@@ -1047,9 +998,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
                               if (member.bio) setSelectedMember(member);
                             }}
                             style={{ backgroundColor: palette.bg }}
-                            className={`rounded-3xl p-6 sm:p-7 min-h-[480px] flex flex-col justify-between relative overflow-hidden group shadow-[0_2px_14px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_38px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-1.5 border-0 ${
-                              member.bio ? 'cursor-pointer' : ''
-                            }`}
+                            className={`rounded-3xl p-6 sm:p-7 min-h-[480px] flex flex-col justify-between relative overflow-hidden group shadow-[0_2px_14px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_38px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-1.5 border-0 ${member.bio ? 'cursor-pointer' : ''
+                              }`}
                           >
                             {/* Top Row: Quote Icon */}
                             <div className="flex justify-end items-center">
@@ -1238,35 +1188,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
           )}
 
           {/* Row 5: Governance & Legal Integrity */}
-          <div className="bg-gradient-to-r from-blue-900 via-[#002878] to-blue-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl space-y-6">
-            <div className="max-w-3xl space-y-2">
-              <h2 className="!text-[24px] sm:!text-[28px] font-normal tracking-[-0.015em] text-white font-heading leading-snug m-0">
-                Statutory governance & absolute transparency
-              </h2>
-              <p className="text-blue-100 text-sm sm:text-[15px] leading-relaxed m-0">
-                Paramhansa Yogananda Public Charitable Trust operates under strict statutory standards, audited annually by reputed chartered accountants and governed by an independent Board of Trustees.
-              </p>
-            </div>
-
-            <div className="pt-2 flex flex-wrap items-center gap-4">
-              <button
-                onClick={() => onOpenDonate('indian')}
-                className="btn-donate py-3.5 px-8 text-sm font-bold shadow-lg cursor-pointer"
-              >
-                <Heart className="w-4 h-4 fill-white" />
-                <span>Support Our Mothers (80G Tax Exemption)</span>
-              </button>
-              <button
-                onClick={() => onOpenDonate('foreign')}
-                className="btn-brand-outline bg-white/10 text-white hover:bg-white hover:text-[#002878] py-3.5 px-6 text-sm font-semibold border-white/40 cursor-pointer"
-              >
-                <span>International Donors (FCRA)</span>
-              </button>
-            </div>
-          </div>
-
         </div>
       </section>
     </div>
   );
 };
+

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, ShieldCheck, ChevronRight, ChevronLeft, Stethoscope, Eye, Sparkles } from 'lucide-react';
+import { ArrowRight, ShieldCheck, ChevronRight, ChevronLeft, Stethoscope, Eye } from 'lucide-react';
 
 interface HeroSliderProps {
   onOpenDonate: (portalType: 'indian' | 'foreign', programName?: string) => void;
@@ -7,44 +7,13 @@ interface HeroSliderProps {
   onSlideChange?: (slideIndex: number) => void;
 }
 
-const MEET_THE_MOTHERS_PROFILES = [
-  {
-    name: 'Sarojini Sidhanthapu',
-    age: '56 years old',
-    origin: 'Vrindavan Ashram',
-    image: '/images/trust_matas/mata_b1.jpg',
-    quoteBefore: 'Before I came into contact with the Trust, I did not know where my next meal would come from.',
-    quoteAfter: 'Now, I am fed twice a day, receive monthly medicines, and live with peace and dignity.',
-    program: 'Sarojini - Matri Seva Sponsor'
-  },
-  {
-    name: 'Aalo Maa',
-    age: '74 years old',
-    origin: 'Aarogyavardhan Care',
-    image: '/images/aalo-maa.jpg',
-    quoteBefore: 'I arrived in Vrindavan unwell and alone, unsure where to find medical help.',
-    quoteAfter: 'The Trust sevaks arranged my hospital treatment and gave me a loving family forever.',
-    program: 'Aalo Maa - Aarogyavardhan Care'
-  },
-  {
-    name: 'Bhakti Manaa Maa',
-    age: '78 years old',
-    origin: 'Matri Seva Ashram',
-    image: '/images/bhakti-manaa-maa.jpg',
-    quoteBefore: 'I spent years searching for a safe sanctuary where I could devote my days to prayer.',
-    quoteAfter: 'Here at the Ashram, I sing kirtan with my sisters every day and feel deeply cherished.',
-    program: 'Bhakti Manaa Maa - Ashram Care'
-  }
-];
-
 export const HeroSlider: React.FC<HeroSliderProps> = ({
   onOpenDonate,
   onExplorePrograms,
   onSlideChange
 }) => {
-  const TOTAL_SLIDES = 3;
+  const TOTAL_SLIDES = 4;
   const [currentSlide, setCurrentSlide] = useState<number>(0);
-  const [motherIdx, setMotherIdx] = useState<number>(0);
   const [isPaused, setIsPaused] = useState(false);
   const videoRef1 = useRef<HTMLVideoElement>(null);
 
@@ -59,29 +28,20 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
     if (videoRef1.current) {
       if (currentSlide === 0) {
         videoRef1.current.currentTime = 0;
-        videoRef1.current.play().catch(() => {});
+        videoRef1.current.play().catch(() => { });
       } else {
         videoRef1.current.pause();
       }
     }
   }, [currentSlide]);
 
-  // Cycle "Meet the Mothers" profile every 6s when not paused
+  // Auto-advance image slides every 7 seconds unless paused; Slide 0 advances on video completion
   useEffect(() => {
-    if (isPaused || currentSlide !== 0) return;
-    const profileTimer = setInterval(() => {
-      setMotherIdx((prev) => (prev + 1) % MEET_THE_MOTHERS_PROFILES.length);
-    }, 6000);
-    return () => clearInterval(profileTimer);
-  }, [isPaused, currentSlide]);
-
-  // Auto-advance slides every 14 seconds unless hovered
-  useEffect(() => {
-    if (isPaused) return;
-    const timer = setInterval(() => {
+    if (isPaused || currentSlide === 0) return;
+    const timer = setTimeout(() => {
       setCurrentSlide((prev) => (prev + 1) % TOTAL_SLIDES);
-    }, 14000);
-    return () => clearInterval(timer);
+    }, 7000);
+    return () => clearTimeout(timer);
   }, [isPaused, currentSlide]);
 
   const handleScrollToAbout = () => {
@@ -90,8 +50,6 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
-
-  const activeMother = MEET_THE_MOTHERS_PROFILES[motherIdx];
 
   return (
     <section
@@ -105,11 +63,10 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
           Video Background of the Mothers + "Meet the Mothers" Profile Feature
           ========================================================================= */}
       <div
-        className={`absolute inset-0 w-full h-full transition-all duration-700 ${
-          currentSlide === 0
-            ? 'opacity-100 z-10 pointer-events-auto visible'
-            : 'opacity-0 z-0 pointer-events-none invisible'
-        }`}
+        className={`absolute inset-0 w-full h-full transition-all duration-700 ${currentSlide === 0
+          ? 'opacity-100 z-10 pointer-events-auto visible'
+          : 'opacity-0 z-0 pointer-events-none invisible'
+          }`}
       >
         {/* Background Video of Mothers */}
         <div className="absolute inset-0 w-full h-full overflow-hidden bg-slate-100">
@@ -118,9 +75,9 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
             src="/videos/yoganand.mp4"
             poster="/images/hero-slide2.jpg"
             autoPlay
-            loop
             muted
             playsInline
+            onEnded={() => setCurrentSlide(1)}
             className="w-full h-full object-cover object-[center_top] scale-100 brightness-[1.16] contrast-[1.03]"
           />
         </div>
@@ -131,17 +88,17 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
         {/* Content Container: Left Uplifting Headline | Right "Meet the Mothers" Feature Card */}
         <div className="site-container relative z-10 h-full flex items-center pt-20 sm:pt-24 pb-10 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center w-full">
-            
+
             {/* Left Column (7 cols): "GRATEFUL FOR THE CHANGE IN HER LIFE." */}
             <div className="lg:col-span-7 text-white space-y-3.5 max-w-xl">
               <div className="space-y-1">
-                <h1 className="hero-heading text-[28px] sm:text-[38px] lg:text-[48px] font-black text-white uppercase tracking-[0.18em] leading-none m-0">
+                <h1 className="hero-heading !text-[22px] sm:!text-[30px] lg:!text-[38px] font-black text-white uppercase tracking-[0.18em] leading-none m-0">
                   GRATEFUL
                 </h1>
                 <div className="hero-eyebrow-shadow text-[11px] sm:text-xs uppercase tracking-[0.25em] text-amber-300 font-extrabold py-1">
                   FOR THE CHANGE IN HER
                 </div>
-                <div className="hero-heading text-[28px] sm:text-[38px] lg:text-[48px] font-black uppercase tracking-[0.18em] leading-none m-0 text-[#e65100] font-destitute-stamp">
+                <div className="hero-heading !text-[22px] sm:!text-[30px] lg:!text-[38px] font-black uppercase tracking-[0.18em] leading-none m-0 text-[#e65100] font-destitute-stamp">
                   LIFE.
                 </div>
               </div>
@@ -162,90 +119,10 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
 
                 <button
                   onClick={onExplorePrograms}
-                  className="py-2.5 px-5 text-sm font-semibold text-white bg-white/15 hover:bg-white/25 border border-white/35 rounded-full backdrop-blur-md transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                  className="py-2.5 px-5 text-sm font-semibold text-[#facc15] bg-[#facc15]/15 hover:bg-[#facc15]/25 border border-[#facc15]/60 rounded-full backdrop-blur-md transition-all cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <span>Explore Our Work</span>
-                  <ArrowRight className="w-4 h-4 text-amber-300" />
-                </button>
-              </div>
-            </div>
-
-            {/* Right Column (5 cols): "Meet the Mothers" Profile Card */}
-            <div className="lg:col-span-5 flex justify-end">
-              <div className="w-full max-w-[380px] bg-white/95 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-white shadow-2xl text-slate-800 space-y-3.5 font-sans">
-                
-                {/* Card Header */}
-                <div className="flex items-center justify-between pb-2.5 border-b border-slate-200">
-                  <div className="flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-amber-100 text-[#e65100] flex items-center justify-center">
-                      <Sparkles className="w-3.5 h-3.5" />
-                    </span>
-                    <span className="text-sm font-bold tracking-wide text-slate-900">
-                      Meet the Mothers
-                    </span>
-                  </div>
-
-                  {/* Profile Switcher Arrows */}
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setMotherIdx((prev) =>
-                          prev === 0 ? MEET_THE_MOTHERS_PROFILES.length - 1 : prev - 1
-                        )
-                      }
-                      aria-label="Previous Mother Profile"
-                      className="w-7 h-7 rounded-full border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center cursor-pointer transition-colors"
-                    >
-                      <ChevronLeft className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setMotherIdx((prev) => (prev + 1) % MEET_THE_MOTHERS_PROFILES.length)
-                      }
-                      aria-label="Next Mother Profile"
-                      className="w-7 h-7 rounded-full border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center cursor-pointer transition-colors"
-                    >
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Mother Photo + Identity */}
-                <div className="flex items-center gap-3.5">
-                  <img
-                    src={activeMother.image}
-                    alt={activeMother.name}
-                    className="w-16 h-16 rounded-xl object-cover object-top border-2 border-amber-200 shadow-sm shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <div className="text-base font-bold text-slate-900 truncate">
-                      {activeMother.name}
-                    </div>
-                    <div className="text-xs text-slate-600 font-medium">
-                      {activeMother.age} • {activeMother.origin}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Quote Story */}
-                <div className="space-y-2 text-xs sm:text-[13px] leading-relaxed bg-amber-50/80 p-3 rounded-xl border border-amber-200/80">
-                  <p className="text-slate-700 italic m-0">
-                    "{activeMother.quoteBefore}"
-                  </p>
-                  <p className="text-[#c2410c] font-semibold m-0">
-                    "{activeMother.quoteAfter}"
-                  </p>
-                </div>
-
-                {/* Action Button */}
-                <button
-                  onClick={() => onOpenDonate('indian', activeMother.program)}
-                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-[#e65100] hover:from-amber-600 hover:to-[#cf4500] text-white text-xs sm:text-sm font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <span>Sponsor {activeMother.name.split(' ')[0]}'s Care (80G)</span>
-                  <ChevronRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 text-[#facc15]" />
                 </button>
               </div>
             </div>
@@ -258,29 +135,55 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
           SLIDE 2: "HEALED WITH SACRED CARE & COMPASSION — AAROGYAVARDHAN"
           ========================================================================= */}
       <div
-        className={`absolute inset-0 w-full h-full transition-all duration-700 ${
-          currentSlide === 1
-            ? 'opacity-100 z-10 pointer-events-auto visible'
-            : 'opacity-0 z-0 pointer-events-none invisible'
-        }`}
+        className={`absolute inset-0 w-full h-full transition-all duration-700 ${currentSlide === 1
+          ? 'opacity-100 z-10 pointer-events-auto visible'
+          : 'opacity-0 z-0 pointer-events-none invisible'
+          }`}
       >
         <div
-          className="absolute inset-0 w-full h-full bg-cover bg-[position:center_top] sm:bg-[position:65%_top] lg:bg-[position:center_top] bg-no-repeat scale-100 transition-transform duration-10000 brightness-[1.12] contrast-[1.02]"
-          style={{ backgroundImage: "url('/images/aarogyavardhan.jpg')" }}
+          className="absolute inset-0 w-full h-full bg-cover bg-[position:right_center] bg-no-repeat scale-100 contrast-[1.08] saturate-[1.06]"
+          style={{ backgroundImage: "url('/images/hero-aarogyavardhan-mothers.jpg?v=2')" }}
         />
+
+        {/* Natural Sky-Blue Tint + Realistic Atmospheric Drifting Clouds */}
+        <div
+          className="absolute top-0 inset-x-0 h-[44%] pointer-events-none overflow-hidden"
+          style={{
+            WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%)',
+            maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 100%)',
+          }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0369a1]/40 via-[#38bdf8]/20 to-transparent mix-blend-multiply" />
+
+          {/* Soft Blurred Organic Cloud Wisps (No hard cartoon edges) */}
+          <div
+            className="animate-cloud-drift absolute -top-4 -left-[15%] w-[130%] h-full opacity-75 blur-[22px]"
+            style={{
+              background:
+                'radial-gradient(ellipse 24% 38% at 18% 36%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.45) 45%, rgba(255,255,255,0) 75%), radial-gradient(ellipse 30% 42% at 54% 26%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.4) 48%, rgba(255,255,255,0) 76%), radial-gradient(ellipse 26% 36% at 86% 40%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.38) 46%, rgba(255,255,255,0) 75%)',
+            }}
+          />
+          <div
+            className="animate-cloud-drift-slow absolute top-3 -left-[15%] w-[130%] h-full opacity-60 blur-[28px]"
+            style={{
+              background:
+                'radial-gradient(ellipse 28% 34% at 34% 48%, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 78%), radial-gradient(ellipse 25% 32% at 72% 30%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.3) 48%, rgba(255,255,255,0) 76%)',
+            }}
+          />
+        </div>
 
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent lg:from-black/55 lg:via-black/15 lg:to-transparent" />
 
         <div className="site-container relative z-10 h-full flex items-center justify-start pt-20 sm:pt-24 pb-8 px-4 sm:px-6 lg:px-8">
           <div className="w-full max-w-xl flex flex-col items-start text-left space-y-3 sm:space-y-4">
             <div className="space-y-1 w-full text-left">
-              <h1 className="hero-heading text-[26px] sm:text-[40px] lg:text-[50px] font-black text-white uppercase tracking-[0.2em] leading-none m-0 p-0 text-left">
+              <h1 className="hero-heading !text-[21px] sm:!text-[32px] lg:!text-[40px] font-black text-white uppercase tracking-[0.2em] leading-none m-0 p-0 text-left">
                 HEALED
               </h1>
               <div className="hero-eyebrow-shadow text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.26em] text-amber-300 py-0.5 text-left">
                 WITH SACRED CARE &amp; COMPASSION
               </div>
-              <div className="hero-heading text-[24px] sm:text-[34px] lg:text-[44px] font-black uppercase tracking-[0.14em] leading-none m-0 p-0 text-left text-[#e65100] font-destitute-stamp">
+              <div className="hero-heading !text-[19px] sm:!text-[27px] lg:!text-[35px] font-black uppercase tracking-[0.14em] leading-none m-0 p-0 text-left text-[#e65100] font-destitute-stamp">
                 Aarogyavardhan
               </div>
             </div>
@@ -301,10 +204,10 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
 
               <button
                 onClick={onExplorePrograms}
-                className="w-full sm:w-auto py-2.5 px-5 text-sm font-semibold text-white bg-white/15 hover:bg-white/25 border border-white/35 rounded-full backdrop-blur-md transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                className="w-full sm:w-auto py-2.5 px-5 text-sm font-semibold text-[#facc15] bg-[#facc15]/15 hover:bg-[#facc15]/25 border border-[#facc15]/60 rounded-full backdrop-blur-md transition-all cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <span>Aarogyavardhan Clinic</span>
-                <ArrowRight className="w-4 h-4 text-amber-300" />
+                <ArrowRight className="w-4 h-4 text-[#facc15]" />
               </button>
             </div>
 
@@ -327,37 +230,36 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
           SLIDE 3: "SACRED & DIGNIFIED" (MATRI SEVA BANNER)
           ========================================================================= */}
       <div
-        className={`absolute inset-0 w-full h-full transition-all duration-700 ${
-          currentSlide === 2
-            ? 'opacity-100 z-10 pointer-events-auto visible'
-            : 'opacity-0 z-0 pointer-events-none invisible'
-        }`}
+        className={`absolute inset-0 w-full h-full transition-all duration-700 ${currentSlide === 2
+          ? 'opacity-100 z-10 pointer-events-auto visible'
+          : 'opacity-0 z-0 pointer-events-none invisible'
+          }`}
       >
         <div
-          className="absolute inset-0 w-full h-full bg-cover bg-[position:65%_top] sm:bg-[position:60%_top] lg:bg-[position:center_top] bg-no-repeat scale-100 transition-transform duration-10000 brightness-[1.14] contrast-[1.02]"
-          style={{ backgroundImage: "url('/images/matri-seva.jpg')" }}
+          className="absolute inset-0 w-full h-full bg-cover bg-[position:25%_top] sm:bg-[position:30%_top] lg:bg-[position:center_20%] bg-no-repeat scale-100 transition-transform duration-10000 brightness-[1.08] contrast-[1.02]"
+          style={{ backgroundImage: "url('/images/hero-sacred-dignified.jpg')" }}
         />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent lg:from-black/55 lg:via-black/15 lg:to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-l from-black/70 via-black/30 to-transparent lg:from-black/65 lg:via-black/25 lg:to-transparent pointer-events-none" />
 
-        <div className="site-container relative z-10 h-full flex items-center justify-start pt-20 sm:pt-24 pb-8 px-4 sm:px-6 lg:px-8">
-          <div className="w-full max-w-xl flex flex-col items-start text-left space-y-3 sm:space-y-4">
-            <div className="space-y-1.5 w-full text-left">
-              <h1 className="hero-heading text-[26px] sm:text-[40px] lg:text-[50px] font-black text-white uppercase tracking-[0.2em] leading-none m-0 p-0 text-left">
+        <div className="site-container relative z-10 h-full flex items-center justify-end pt-20 sm:pt-24 pb-8 px-4 sm:px-6 lg:px-8">
+          <div className="w-full max-w-xl flex flex-col items-end text-right space-y-3 sm:space-y-4">
+            <div className="space-y-1.5 w-full text-right">
+              <h1 className="hero-heading !text-[21px] sm:!text-[32px] lg:!text-[40px] font-black text-white uppercase tracking-[0.2em] leading-none m-0 p-0 text-right">
                 SACRED <span style={{ color: '#FACC15' }} className="tracking-normal font-sans font-black">&amp;</span>
               </h1>
-              <div className="hero-heading text-[26px] sm:text-[40px] lg:text-[50px] font-black uppercase tracking-[0.2em] leading-none m-0 p-0 text-left text-[#e65100] font-destitute-stamp">
+              <div className="hero-heading !text-[21px] sm:!text-[32px] lg:!text-[40px] font-black uppercase tracking-[0.2em] leading-none m-0 p-0 text-right text-[#e65100] font-destitute-stamp">
                 DIGNIFIED
               </div>
             </div>
 
             <div className="w-full max-w-sm sm:max-w-md h-[1px] bg-white/50 my-1.5" />
 
-            <p className="hero-subtext text-sm sm:text-base md:text-[17px] !text-white font-sans leading-relaxed max-w-lg text-left m-0">
+            <p className="hero-subtext text-sm sm:text-base md:text-[17px] !text-white font-sans leading-relaxed max-w-lg text-right m-0">
               Serving hot nutritious sattvic meals, daily fresh cow milk, and compassionate care to over 1,500 beloved Matas across Vrindavan every single day.
             </p>
 
-            <div className="pt-4 sm:pt-5 flex flex-col sm:flex-row items-center justify-start gap-3 w-full sm:w-auto">
+            <div className="pt-4 sm:pt-5 flex flex-col sm:flex-row items-center justify-end gap-3 w-full sm:w-auto">
               <button
                 onClick={() => onOpenDonate('indian', 'Vrindavan Matri Seva & Daily Sustenance')}
                 className="w-full sm:w-auto btn-donate text-sm font-semibold cursor-pointer"
@@ -367,20 +269,94 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
 
               <button
                 onClick={onExplorePrograms}
-                className="w-full sm:w-auto py-2.5 px-5 text-sm font-semibold text-white bg-white/15 hover:bg-white/25 border border-white/35 rounded-full backdrop-blur-md transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                className="w-full sm:w-auto py-2.5 px-5 text-sm font-semibold text-[#facc15] bg-[#facc15]/15 hover:bg-[#facc15]/25 border border-[#facc15]/60 rounded-full backdrop-blur-md transition-all cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <span>View Our Sevas</span>
-                <ArrowRight className="w-4 h-4 text-amber-300" />
+                <ArrowRight className="w-4 h-4 text-[#facc15]" />
               </button>
             </div>
 
-            <div className="pt-2 border-t border-white/20 flex flex-wrap items-center justify-start gap-3 text-xs text-slate-100">
+            <div className="pt-2 border-t border-white/20 flex flex-wrap items-center justify-end gap-3 text-xs text-slate-100">
               <span className="flex items-center gap-1.5 text-amber-300 font-semibold">
                 <ShieldCheck className="w-4 h-4" /> 100% Direct Seva
               </span>
               <span className="text-white/40">•</span>
               <span className="flex items-center gap-1.5 text-amber-200 font-semibold">
                 1,500+ Matas Daily
+              </span>
+              <span className="text-white/40">•</span>
+              <span className="text-slate-100 font-medium">80G &amp; FCRA Verified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* =========================================================================
+          SLIDE 4: MATRI SEVA DOCUMENTARY VIDEO BANNER (98JraIjdDoU)
+          ========================================================================= */}
+      <div
+        className={`absolute inset-0 w-full h-full transition-all duration-700 ${currentSlide === 3
+          ? 'opacity-100 z-10 pointer-events-auto visible'
+          : 'opacity-0 z-0 pointer-events-none invisible'
+          }`}
+      >
+        {/* Background Documentary Video: Full screen cover, scaled to eliminate all YouTube UI/elements */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden bg-slate-900 pointer-events-none">
+          {currentSlide === 3 ? (
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/98JraIjdDoU?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&loop=1&playlist=98JraIjdDoU&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&playsinline=1&enablejsapi=1"
+              title="Founded on the sacred principle of divine Matri Seva - Vrindavan Seva Documentary"
+              allow="autoplay; encrypted-media"
+              className="absolute top-1/2 left-1/2 w-[130vw] min-w-[130vh] h-[130vh] min-h-[130vw] -translate-x-1/2 -translate-y-1/2 border-0 pointer-events-none brightness-[1.12] contrast-[1.03]"
+            />
+          ) : (
+            <div
+              className="absolute inset-0 w-full h-full bg-cover bg-[position:center_top] bg-no-repeat brightness-[1.12]"
+              style={{ backgroundImage: "url('/images/documentary-poster.jpg')" }}
+            />
+          )}
+        </div>
+
+        {/* Localized Left Gradient */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent lg:from-black/60 lg:via-black/20 lg:to-transparent pointer-events-none" />
+
+        <div className="site-container relative z-10 h-full flex items-center justify-start pt-20 sm:pt-24 pb-8 px-4 sm:px-6 lg:px-8">
+          <div className="w-full max-w-xl flex flex-col items-start text-left space-y-3 sm:space-y-4">
+            <div className="space-y-1.5 w-full text-left">
+              <h1 className="hero-heading !text-[21px] sm:!text-[32px] lg:!text-[40px] font-black text-white uppercase tracking-[0.2em] leading-none m-0 p-0 text-left">
+                DIVINE <span style={{ color: '#FACC15' }} className="tracking-normal font-sans font-black">&amp;</span>
+              </h1>
+              <div className="hero-heading !text-[21px] sm:!text-[32px] lg:!text-[40px] font-black uppercase tracking-[0.2em] leading-none m-0 p-0 text-left text-[#e65100] font-destitute-stamp">
+                COMPASSIONATE
+              </div>
+            </div>
+
+            <div className="w-full max-w-sm sm:max-w-md h-[1px] bg-white/50 my-1.5" />
+
+            <p className="hero-subtext text-sm sm:text-base md:text-[17px] !text-white font-sans leading-relaxed max-w-lg text-left m-0">
+              Witness how Paramhansa Yogananda Trust restores shelter, dignity, and joyful spiritual community to elderly Matas in Holy Vrindavan.
+            </p>
+
+            <div className="pt-4 sm:pt-5 flex flex-col sm:flex-row items-center justify-start gap-3 w-full sm:w-auto">
+              <button
+                onClick={() => onOpenDonate('indian', 'Vrindavan Matri Seva & Daily Sustenance')}
+                className="w-full sm:w-auto btn-donate text-sm font-semibold cursor-pointer"
+              >
+                <span>Donate Now (80G)</span>
+              </button>
+
+              <button
+                onClick={onExplorePrograms}
+                className="w-full sm:w-auto py-2.5 px-5 text-sm font-semibold text-[#facc15] bg-[#facc15]/15 hover:bg-[#facc15]/25 border border-[#facc15]/60 rounded-full backdrop-blur-md transition-all cursor-pointer flex items-center justify-center gap-1.5"
+              >
+                <span>Explore Our Work</span>
+                <ArrowRight className="w-4 h-4 text-[#facc15]" />
+              </button>
+            </div>
+
+            <div className="pt-2 border-t border-white/20 flex flex-wrap items-center justify-start gap-3 text-xs text-slate-100">
+              <span className="flex items-center gap-1.5 text-amber-300 font-semibold">
+                <ShieldCheck className="w-4 h-4" /> Vrindavan Ashram Documentary
               </span>
               <span className="text-white/40">•</span>
               <span className="text-slate-100 font-medium">80G &amp; FCRA Verified</span>

@@ -3,14 +3,21 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { VisionImpactSection } from './components/VisionImpactSection';
 import { Footer } from './components/Footer';
-import { CreativeLoader } from './components/CreativeLoader';
 import { DonationModal } from './components/DonationModal';
 import { FloatingDonationWidget } from './components/FloatingDonationWidget';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
+import { NeedAndUrgencyPage } from './pages/NeedAndUrgencyPage';
+import { MatriSevaAshramPage } from './pages/MatriSevaAshramPage';
+import { MatriSevaCommunityPage } from './pages/MatriSevaCommunityPage';
+import { AarogyavardhanPage } from './pages/AarogyavardhanPage';
+import { MealHealsPage } from './pages/MealHealsPage';
 import { ProgramDetailPage } from './pages/ProgramDetailPage';
 import { PashuSevaPage } from './pages/PashuSevaPage';
 import { HeartOfSevaPage } from './pages/HeartOfSevaPage';
+import { InPersonSevaPage } from './pages/InPersonSevaPage';
+import { HealingPrayerPage } from './pages/HealingPrayerPage';
+import { ImpactCalculatorPage } from './pages/ImpactCalculatorPage';
 import { NewsAndBlogsPage } from './pages/NewsAndBlogsPage';
 import { ContactPage } from './pages/ContactPage';
 import { DonatePage } from './pages/DonatePage';
@@ -34,15 +41,17 @@ export function App() {
   const [isDonateOpen, setIsDonateOpen] = useState(false);
   const [portalType, setPortalType] = useState<'indian' | 'foreign'>('indian');
   const [preselectedProgram, setPreselectedProgram] = useState<string | undefined>(undefined);
+  const [preselectedAmount, setPreselectedAmount] = useState<number | undefined>(undefined);
 
   const [programs] = useState<ProgramItem[]>(initialPrograms);
   const [, setDonorLedger] = useState<DonorRecord[]>(sampleDonors);
 
-  const handleOpenDonate = (type: 'indian' | 'foreign', programName?: string) => {
+  const handleOpenDonate = (type: 'indian' | 'foreign', programName?: string, amount?: number) => {
     setPortalType(type);
     if (programName) {
       setPreselectedProgram(programName);
     }
+    setPreselectedAmount(amount);
     setIsDonateOpen(true);
   };
 
@@ -103,9 +112,6 @@ export function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-[#003896] selection:text-white">
-      {/* Creative Website Loader: Power of Giving on White Background */}
-      <CreativeLoader />
-
       <ScrollToTop />
 
       {/* 1. Universal Top Navigation with Brand Logo & Ticker */}
@@ -131,11 +137,24 @@ export function App() {
             }
           />
           <Route path="/about" element={<AboutPage onOpenDonate={handleOpenDonate} />} />
-          <Route path="/need-and-urgency" element={<AboutPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/need-and-urgency" element={<NeedAndUrgencyPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/work/matri-seva-ashram" element={<MatriSevaAshramPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/matri-seva-ashram" element={<MatriSevaAshramPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/matriseva-ashram" element={<MatriSevaAshramPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/work/matri-seva-community" element={<MatriSevaCommunityPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/matri-seva-community" element={<MatriSevaCommunityPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/work/aarogyavardhan" element={<AarogyavardhanPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/aarogyavardhan" element={<AarogyavardhanPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/work/meal-heals" element={<MealHealsPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/meal-heals" element={<MealHealsPage onOpenDonate={handleOpenDonate} />} />
           <Route path="/work/:slug" element={<ProgramDetailPage onOpenDonate={handleOpenDonate} />} />
           <Route path="/programs/:slug" element={<ProgramDetailPage onOpenDonate={handleOpenDonate} />} />
           <Route path="/pashu-seva" element={<PashuSevaPage onOpenDonate={handleOpenDonate} />} />
           <Route path="/heart-of-seva" element={<HeartOfSevaPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/heart-of-seva/circle-of-love" element={<HeartOfSevaPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/heart-of-seva/in-person-seva" element={<InPersonSevaPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/heart-of-seva/healing-prayer" element={<HealingPrayerPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/heart-of-seva/impact-calculator" element={<ImpactCalculatorPage onOpenDonate={handleOpenDonate} />} />
           <Route path="/news" element={<NewsAndBlogsPage />} />
           <Route path="/news-and-blogs" element={<NewsAndBlogsPage />} />
           <Route path="/contact" element={<ContactPage />} />
@@ -178,6 +197,7 @@ export function App() {
         initialPortalType={portalType}
         onAddDonorRecord={handleAddDonorRecord}
         preselectedProgram={preselectedProgram}
+        preselectedAmount={preselectedAmount}
       />
     </div>
   );

@@ -10,6 +10,7 @@ interface DonationModalProps {
   initialPortalType: 'indian' | 'foreign';
   onAddDonorRecord: (record: DonorRecord) => void;
   preselectedProgram?: string;
+  preselectedAmount?: number;
 }
 
 export const DonationModal: React.FC<DonationModalProps> = ({
@@ -17,7 +18,8 @@ export const DonationModal: React.FC<DonationModalProps> = ({
   onClose,
   initialPortalType,
   onAddDonorRecord,
-  preselectedProgram
+  preselectedProgram,
+  preselectedAmount
 }) => {
   const [portalType, setPortalType] = useState<'indian' | 'foreign'>(initialPortalType);
   const [amount, setAmount] = useState<number>(3000);
@@ -40,8 +42,22 @@ export const DonationModal: React.FC<DonationModalProps> = ({
 
   useEffect(() => {
     setPortalType(initialPortalType);
-    setAmount(initialPortalType === 'indian' ? 3000 : 50);
-  }, [initialPortalType, isOpen]);
+    if (preselectedAmount !== undefined) {
+      const tiers = initialPortalType === 'indian' ? [1500, 3000, 5000, 10000] : [25, 50, 100, 250];
+      setAmount(preselectedAmount);
+      if (tiers.includes(preselectedAmount)) {
+        setIsCustom(false);
+        setCustomAmount('');
+      } else {
+        setIsCustom(true);
+        setCustomAmount(String(preselectedAmount));
+      }
+    } else {
+      setIsCustom(false);
+      setCustomAmount('');
+      setAmount(initialPortalType === 'indian' ? 3000 : 50);
+    }
+  }, [initialPortalType, isOpen, preselectedAmount]);
 
   useEffect(() => {
     if (preselectedProgram) {
@@ -186,67 +202,70 @@ export const DonationModal: React.FC<DonationModalProps> = ({
     printWindow.document.close();
   };
 
-  const inputUnderlineClass = "w-full py-2.5 px-0 bg-transparent border-0 border-b-[1.5px] border-stone-300 text-stone-900 text-sm font-semibold focus:outline-none focus:border-b-[1.5px] focus:border-[#d84315] transition-colors placeholder:text-stone-400 placeholder:font-normal rounded-none";
-  const labelClass = "block text-xs font-bold text-stone-800 uppercase tracking-wide mb-1";
+  const inputUnderlineClass = "w-full py-2 px-0 bg-transparent border-0 border-b border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:border-[#003896] transition-colors rounded-none";
+  const labelClass = "block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden my-8">
-        
-        {/* Top Header with Portal Switcher */}
-        <div className="bg-gradient-to-r from-[#002878] to-[#003896] text-white p-5 sm:p-6 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-md animate-fadeIn overflow-y-auto">
+      <div className="relative w-full max-w-xl bg-white rounded-3xl shadow-[0_32px_90px_-20px_rgba(0,26,77,0.45)] border border-slate-200/80 overflow-hidden my-6">
+        {/* Top Brand Accent Bar */}
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#003896] via-[#e65100] to-amber-400" />
+
+        {/* Sleek Editorial Header + Segmented Portal Switcher */}
+        <div className="px-6 pt-5 pb-4 bg-gradient-to-b from-[#f4f8fe]/80 to-white border-b border-slate-100 relative">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close donation modal"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
 
-          <div className="space-y-1 pr-8">
-            <h3 className="font-serif text-xl sm:text-2xl font-bold !text-white text-white tracking-tight">
+          <div className="space-y-1 pr-10">
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#003896]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#e65100]" />
+              <span>Paramhansa Yogananda Trust · 80G &amp; FCRA</span>
+            </span>
+            <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#0f172a] tracking-tight m-0">
               Support a Sacred Life in Vrindavan
             </h3>
-            <p className="text-xs text-blue-100 font-medium">
-              Paramhansa Yogananda Public Charitable Trust • 80G Tax-Exempt
-            </p>
           </div>
 
-          {/* Portal Switch Tabs */}
-          <div className="mt-4 grid grid-cols-2 gap-2 p-1 bg-black/25 rounded-xl text-xs font-semibold">
+          {/* Segmented Pill Switcher */}
+          <div className="mt-4 grid grid-cols-2 gap-1.5 p-1 bg-slate-100/90 rounded-2xl text-xs">
             <button
               type="button"
               onClick={() => { setPortalType('indian'); setAmount(3000); }}
-              className={`py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              className={`py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer border-0 ${
                 portalType === 'indian'
-                  ? 'bg-[#d84315] text-white shadow font-bold'
-                  : 'text-white/85 hover:text-white bg-transparent font-medium'
+                  ? 'bg-[#003896] text-white shadow-xs font-bold'
+                  : 'text-slate-600 hover:text-slate-900 bg-transparent font-semibold'
               }`}
             >
-              <ShieldCheck className="w-4 h-4 text-amber-300" />
-              <span>Indian Donors (80G Benefit)</span>
+              <ShieldCheck className={`w-3.5 h-3.5 ${portalType === 'indian' ? 'text-amber-300' : 'text-[#003896]'}`} />
+              <span>Indian Donors (₹ 80G)</span>
             </button>
             <button
               type="button"
               onClick={() => { setPortalType('foreign'); setAmount(50); }}
-              className={`py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              className={`py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer border-0 ${
                 portalType === 'foreign'
-                  ? 'bg-[#d84315] text-white shadow font-bold'
-                  : 'text-white/85 hover:text-white bg-transparent font-medium'
+                  ? 'bg-[#e65100] text-white shadow-xs font-bold'
+                  : 'text-slate-600 hover:text-slate-900 bg-transparent font-semibold'
               }`}
             >
-              <Globe className="w-4 h-4 text-cyan-300" />
-              <span>Foreign Donors (FCRA)</span>
+              <Globe className={`w-3.5 h-3.5 ${portalType === 'foreign' ? 'text-amber-200' : 'text-[#e65100]'}`} />
+              <span>Foreign Donors ($ FCRA)</span>
             </button>
           </div>
         </div>
 
         {/* Content Body */}
-        <div className="p-6 sm:p-7 max-h-[75vh] overflow-y-auto">
+        <div className="px-6 py-5 max-h-[75vh] overflow-y-auto">
           {paymentStep === 'form' && (
             <form onSubmit={handleSubmit} className="space-y-5">
               
-              {/* Program Selector with 1.5x bottom border */}
+              {/* Program Selector */}
               <div>
                 <label className={labelClass}>
                   Seva Program
@@ -265,16 +284,16 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                 </select>
               </div>
 
-              {/* Amount Tiers with 1.5x bottom border custom input */}
-              <div className="space-y-2">
+              {/* Amount Tiers */}
+              <div className="space-y-2.5">
                 <div className="flex justify-between items-baseline">
                   <label className={labelClass}>Contribution Amount</label>
-                  <span className="text-base font-extrabold text-[#d84315]">
+                  <span className="text-lg font-extrabold text-[#e65100] font-heading">
                     {currencySymbol}{amount.toLocaleString()}
                   </span>
                 </div>
                 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {activePresets.map((tier) => {
                     const isSelected = !isCustom && amount === tier;
                     return (
@@ -282,10 +301,10 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                         key={tier}
                         type="button"
                         onClick={() => handleSelectTier(tier)}
-                        className={`py-2.5 px-3 rounded-lg font-bold text-sm transition-all cursor-pointer border-b-[1.5px] ${
+                        className={`py-2.5 px-3 rounded-xl font-bold text-sm transition-all cursor-pointer border ${
                           isSelected
-                            ? 'bg-[#d84315] text-white border-[#b83800] shadow-sm'
-                            : 'bg-stone-50 hover:bg-stone-100 text-stone-800 border-stone-300'
+                            ? 'bg-[#003896] text-white border-[#003896] shadow-sm'
+                            : 'bg-[#fbfaf8] hover:bg-[#f4f8fe] text-slate-800 border-slate-200/90'
                         }`}
                       >
                         {currencySymbol}{tier.toLocaleString()}
@@ -294,15 +313,15 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                   })}
                 </div>
 
-                {/* Custom Amount with 1.5x bottom border */}
-                <div className="pt-1.5 flex items-center">
-                  <span className="text-sm font-bold text-stone-700 mr-2 border-b-[1.5px] border-stone-300 py-2.5">
+                {/* Custom Amount (No helper placeholder text) */}
+                <div className="pt-1 flex items-center gap-2">
+                  <span className="text-sm font-bold text-slate-500 border-b border-slate-300 py-2">
                     {currencySymbol}
                   </span>
                   <input
                     type="number"
-                    min="100"
-                    placeholder={`Or enter custom amount in ${portalType === 'indian' ? 'INR (₹)' : 'USD ($)'}`}
+                    min="10"
+                    aria-label="Custom donation amount"
                     value={customAmount}
                     onChange={handleCustomChange}
                     className={inputUnderlineClass}
@@ -310,13 +329,13 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                 </div>
               </div>
 
-              {/* Donor Details with 1.5x bottom border inputs */}
-              <div className="space-y-4 pt-3 border-t border-stone-200">
+              {/* Donor Details — Clean Bottom-Border Inputs without Helper Placeholders */}
+              <div className="space-y-4 pt-3 border-t border-slate-100">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold text-stone-800 uppercase tracking-wider">
+                  <h4 className="text-[11px] font-bold text-slate-700 uppercase tracking-widest m-0">
                     Donor Details
                   </h4>
-                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                  <span className="text-[11px] font-semibold text-[#003896]">
                     {portalType === 'indian' ? '80G Tax Deductible' : 'FCRA Compliant'}
                   </span>
                 </div>
@@ -327,7 +346,6 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Ramesh Kumar"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       className={inputUnderlineClass}
@@ -339,7 +357,6 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                     <input
                       type="email"
                       required
-                      placeholder="ramesh@example.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className={inputUnderlineClass}
@@ -351,7 +368,6 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                     <input
                       type="tel"
                       required
-                      placeholder="+91 98765 43210"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       className={inputUnderlineClass}
@@ -360,12 +376,11 @@ export const DonationModal: React.FC<DonationModalProps> = ({
 
                   {portalType === 'indian' ? (
                     <div>
-                      <label className={labelClass}>PAN Number (for 80G Tax Exemption) *</label>
+                      <label className={labelClass}>PAN Number (80G) *</label>
                       <input
                         type="text"
                         required
                         maxLength={10}
-                        placeholder="ABCDE1234F"
                         pattern="[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}"
                         value={panNumber}
                         onChange={(e) => setPanNumber(e.target.value.toUpperCase())}
@@ -395,7 +410,6 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                         <input
                           type="text"
                           required
-                          placeholder="e.g. US Passport / Tax ID"
                           value={foreignId}
                           onChange={(e) => setForeignId(e.target.value)}
                           className={inputUnderlineClass}
@@ -409,7 +423,6 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                     <input
                       type="text"
                       required
-                      placeholder="House/Street, City, State, PIN"
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       className={inputUnderlineClass}
@@ -418,60 +431,58 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                 </div>
               </div>
 
-              {/* Submit Button & Trust Bar */}
-              <div className="pt-3 space-y-2.5">
+              {/* Submit Button & Minimal Trust Bar */}
+              <div className="pt-2 space-y-3">
                 <button
                   type="submit"
-                  className="w-full btn-donate py-3.5 px-6 text-sm sm:text-base font-bold shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-transform hover:scale-[1.01]"
+                  className="w-full btn-donate py-3.5 px-6 text-sm sm:text-base font-bold shadow-md flex items-center justify-center gap-2 cursor-pointer transition-transform hover:scale-[1.01]"
                 >
-                  <Heart className="w-5 h-5 fill-white" />
+                  <Heart className="w-4 h-4 fill-slate-950" />
                   <span>
                     Donate {currencySymbol}{amount.toLocaleString()} {portalType === 'indian' ? '(with 80G Receipt)' : '(via FCRA)'}
                   </span>
                 </button>
 
-                <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-stone-600 font-medium pt-1">
+                <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-500 font-medium">
                   <span className="flex items-center gap-1 text-emerald-700 font-semibold">
-                    <ShieldCheck className="w-4 h-4 text-emerald-600" /> 100% Tax Deductible (80G)
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> {portalType === 'indian' ? '80G Tax Deductible' : 'FCRA Verified'}
                   </span>
-                  <span className="text-stone-300">•</span>
+                  <span className="text-slate-300">•</span>
                   <span>256-Bit SSL Encrypted</span>
-                  <span className="text-stone-300">•</span>
-                  <span>Instant PDF Receipt</span>
+                  <span className="text-slate-300">•</span>
+                  <span>Instant Receipt</span>
                 </div>
 
-                {/* Direct Donation Links & QR Codes for Indian & Foreign Donors */}
-                <div className="mt-4 pt-4 border-t border-stone-200 bg-slate-50 rounded-xl p-4 flex flex-col sm:flex-row items-center gap-4">
-                  <div className="bg-white p-2 rounded-xl border border-slate-200 shadow-2xs shrink-0">
+                {/* Compact QR & Direct Portal Strip */}
+                <div className="mt-2 bg-[#f4f8fe]/80 rounded-2xl p-3.5 border border-blue-100/80 flex items-center gap-3.5">
+                  <div className="bg-white p-1.5 rounded-xl border border-blue-100 shrink-0">
                     <img
                       src={
                         portalType === 'indian'
-                          ? `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(`upi://pay?pa=yoganandatrust@sbi&pn=Paramhansa%20Yogananda%20Trust&am=${amount || 3000}&cu=INR`)}`
-                          : `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent('https://yoganandatrust.org/donate?portal=foreign')}`
+                          ? `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(`upi://pay?pa=yoganandatrust@sbi&pn=Paramhansa%20Yogananda%20Trust&am=${amount || 3000}&cu=INR`)}`
+                          : `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent('https://yoganandatrust.org/donate?portal=foreign')}`
                       }
                       alt={portalType === 'indian' ? 'Indian UPI Donation QR Code' : 'Foreign FCRA Donation QR Code'}
-                      className="w-24 h-24 object-contain"
+                      className="w-16 h-16 object-contain"
                     />
                   </div>
-                  <div className="space-y-1.5 text-center sm:text-left flex-1">
-                    <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#002878]">
-                      <QrCode className="w-4 h-4 text-[#e65100]" />
-                      <span>{portalType === 'indian' ? 'Direct UPI QR & 80G Link' : 'Direct FCRA QR & Wire Link'}</span>
+                  <div className="space-y-1 flex-1 min-w-0">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#003896]">
+                      <QrCode className="w-3.5 h-3.5 text-[#e65100]" />
+                      <span>{portalType === 'indian' ? 'Quick UPI QR & 80G Portal' : 'Direct FCRA QR & Portal'}</span>
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed m-0">
+                    <p className="text-[11px] text-slate-600 leading-snug m-0">
                       {portalType === 'indian'
-                        ? 'Scan with any UPI app (GPay, PhonePe, Paytm) or use our direct Indian 80G portal link.'
-                        : 'Scan or use the direct FCRA portal link for international USD/GBP/EUR contributions.'}
+                        ? 'Scan with GPay, PhonePe, or Paytm, or open our full donation page.'
+                        : 'Scan or open our dedicated FCRA portal for international contributions.'}
                     </p>
-                    <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-3 text-xs font-bold">
-                      <a
-                        href={portalType === 'indian' ? '/donate?portal=indian' : '/donate?portal=foreign'}
-                        className="inline-flex items-center gap-1 text-[#003896] hover:underline"
-                      >
-                        <span>Direct {portalType === 'indian' ? 'Indian (80G)' : 'Foreign (FCRA)'} Link</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    </div>
+                    <a
+                      href={portalType === 'indian' ? '/donate?portal=indian' : '/donate?portal=foreign'}
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#003896] hover:underline"
+                    >
+                      <span>Open {portalType === 'indian' ? 'Indian (80G)' : 'Foreign (FCRA)'} Page</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
                   </div>
                 </div>
               </div>

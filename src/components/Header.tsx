@@ -9,7 +9,7 @@ interface HeaderProps {
   heroSlide?: number;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
+export const Header: React.FC<HeaderProps> = () => {
   const { pathname } = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false);
@@ -76,8 +76,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // When not scrolled on Home hero, navigation text and logo are white; on light-hero pages like /about, use dark text & original logo
+  // When not scrolled on Home hero, navigation text and logo are white; on Heart of Seva dark-photo left heroes, use white logo
   const isLightText = !scrolled && pathname === '/';
+  const isWhiteLogo =
+    !scrolled &&
+    (pathname === '/' ||
+      pathname === '/heart-of-seva' ||
+      pathname === '/heart-of-seva/circle-of-love' ||
+      pathname === '/heart-of-seva/healing-prayer');
 
   const navLinkClass = `py-1 transition-colors font-semibold ${
     isLightText 
@@ -109,9 +115,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
             className="flex items-center shrink-0 cursor-pointer group select-none"
           >
             <img
-              src={isLightText ? "/images/footer-logo.png" : "/images/mainlogo-original.png"}
+              src={isWhiteLogo ? "/images/footer-logo.png" : "/images/mainlogo-transparent.png"}
               alt="Paramhansa Yogananda Public Charitable Trust"
-              className="h-14 sm:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-14 sm:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105 bg-transparent"
             />
           </Link>
 
@@ -157,7 +163,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
                     {/* Left Side: Dynamic Preview Image */}
                     <div className="col-span-5 relative rounded-xl overflow-hidden min-h-[160px] h-full flex flex-col justify-end p-3.5 group/img select-none bg-slate-100">
                       <img 
-                        src="/images/hero-cinematic.jpg" 
+                        src="/images/need-urgency-hero-care.jpg" 
                         alt="The Need & Urgency in Vrindavan"
                         className="absolute inset-0 w-full h-full object-cover transition-all duration-500 transform group-hover/img:scale-105"
                       />
@@ -234,11 +240,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
                     <div className="col-span-5 relative rounded-xl overflow-hidden min-h-[260px] h-full flex flex-col justify-end p-3.5 group/img select-none bg-slate-100">
                       <img 
                         src={
-                          workHoverItem === 'ashram' ? '/images/hero-seva.jpg' :
-                          workHoverItem === 'community' ? '/images/matri-seva.jpg' :
-                          workHoverItem === 'health' ? '/images/aarogyavardhan.jpg' :
-                          workHoverItem === 'pashu' ? '/images/pashu-seva.jpg' :
-                          '/images/meal-heals.jpg'
+                          workHoverItem === 'ashram' ? '/images/matriseva-ashram-hero-new.jpg?v=2' :
+                          workHoverItem === 'community' ? '/images/matriseva-community-hero.jpg' :
+                          workHoverItem === 'health' ? '/images/aarogyavardhan-hero.jpg' :
+                          workHoverItem === 'pashu' ? '/images/pashu-seva-hero.jpg' :
+                          '/images/meal-heals-hero.jpg'
                         } 
                         alt="Our Work Seva in Vrindavan"
                         className="absolute inset-0 w-full h-full object-cover transition-all duration-500 transform group-hover/img:scale-105"
@@ -436,10 +442,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
                     <div className="col-span-5 relative rounded-xl overflow-hidden min-h-[250px] h-full flex flex-col justify-end p-3.5 group/img select-none bg-slate-100">
                       <img 
                         src={
-                          heartHoverItem === 'circle' ? '/images/mata-happy-1.jpg' :
-                          heartHoverItem === 'pilgrimage' ? '/images/mata-happy-2.jpg' :
-                          heartHoverItem === 'prayer' ? '/images/mata-happy-3.jpg' :
-                          '/images/mata-happy-4.jpg'
+                          heartHoverItem === 'circle' ? '/images/circle-of-love-hero.jpg' :
+                          heartHoverItem === 'pilgrimage' ? '/images/in-person-seva-hero.jpg' :
+                          heartHoverItem === 'prayer' ? '/images/healing-prayer-hero.jpg' :
+                          '/images/impact-calculator-hero.jpg'
                         } 
                         alt="Heart of Seva in Vrindavan"
                         className="absolute inset-0 w-full h-full object-cover transition-all duration-500 transform group-hover/img:scale-105"
@@ -478,7 +484,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
                       
                       {/* Item 1: Circle of Love */}
                       <Link 
-                        to="/heart-of-seva#circle" 
+                        to="/heart-of-seva/circle-of-love" 
                         onClick={() => setHeartDropdownOpen(false)}
                         onMouseEnter={() => setHeartHoverItem('circle')}
                         className={`p-2 rounded-xl transition-all duration-150 flex items-center gap-2.5 group/item border ${
@@ -503,7 +509,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
 
                       {/* Item 2: In-Person Pilgrimage */}
                       <Link 
-                        to="/heart-of-seva#pilgrimage" 
+                        to="/heart-of-seva/in-person-seva" 
                         onClick={() => setHeartDropdownOpen(false)}
                         onMouseEnter={() => setHeartHoverItem('pilgrimage')}
                         className={`p-2 rounded-xl transition-all duration-150 flex items-center gap-2.5 group/item border ${
@@ -528,7 +534,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
 
                       {/* Item 3: Healing Prayer Circle */}
                       <Link 
-                        to="/heart-of-seva#prayer" 
+                        to="/heart-of-seva/healing-prayer" 
                         onClick={() => setHeartDropdownOpen(false)}
                         onMouseEnter={() => setHeartHoverItem('prayer')}
                         className={`p-2 rounded-xl transition-all duration-150 flex items-center gap-2.5 group/item border ${
@@ -553,7 +559,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
 
                       {/* Item 4: Sacred Impact Calculator */}
                       <Link 
-                        to="/#heart-of-seva" 
+                        to="/heart-of-seva/impact-calculator" 
                         onClick={() => setHeartDropdownOpen(false)}
                         onMouseEnter={() => setHeartHoverItem('calculator')}
                         className={`p-2 rounded-xl transition-all duration-150 flex items-center gap-2.5 group/item border ${
@@ -601,25 +607,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
               <MapPin className={`w-3.5 h-3.5 ${isLightText ? 'text-amber-300' : 'text-[#003896]'}`} />
               <span>Contact</span>
             </Link>
-
-            <button
-              type="button"
-              onClick={() => onOpenDonate('indian')}
-              className="btn-donate text-xs sm:text-sm font-semibold cursor-pointer ml-1"
+            <Link
+              to="/donate"
+              className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs tracking-wide shadow-sm transition-all"
             >
+              <Heart className="w-3.5 h-3.5 fill-slate-950" />
               <span>Donate</span>
-            </button>
+            </Link>
           </nav>
 
-          {/* Mobile Hamburger Menu Toggle & Donate */}
+          {/* Mobile Hamburger Menu Toggle */}
           <div className="xl:hidden flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onOpenDonate('indian')}
-              className="btn-donate text-xs font-semibold cursor-pointer py-1.5 pl-3.5 pr-1.5"
-            >
-              <span>Donate</span>
-            </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={`p-2 focus:outline-none cursor-pointer transition-colors ${
@@ -672,28 +670,28 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
             </Link>
             <div className="pl-3 space-y-0.5">
               <Link 
-                to="/heart-of-seva#circle" 
+                to="/heart-of-seva/circle-of-love" 
                 onClick={() => setMobileMenuOpen(false)}
                 className="block w-full text-left py-1 pl-4 pr-3 rounded-lg text-xs hover:bg-blue-50 text-[#444444]"
               >
                 ↳ Circle of Love &amp; Fellowship
               </Link>
               <Link 
-                to="/heart-of-seva#pilgrimage" 
+                to="/heart-of-seva/in-person-seva" 
                 onClick={() => setMobileMenuOpen(false)}
                 className="block w-full text-left py-1 pl-4 pr-3 rounded-lg text-xs hover:bg-blue-50 text-[#444444]"
               >
                 ↳ In-Person Seva &amp; Volunteering
               </Link>
               <Link 
-                to="/heart-of-seva#prayer" 
+                to="/heart-of-seva/healing-prayer" 
                 onClick={() => setMobileMenuOpen(false)}
                 className="block w-full text-left py-1 pl-4 pr-3 rounded-lg text-xs hover:bg-blue-50 text-[#444444]"
               >
                 ↳ Healing Prayer Circle (Free)
               </Link>
               <Link 
-                to="/#heart-of-seva" 
+                to="/heart-of-seva/impact-calculator" 
                 onClick={() => setMobileMenuOpen(false)}
                 className="block w-full text-left py-1 pl-4 pr-3 rounded-lg text-xs font-semibold hover:bg-emerald-50 text-emerald-700"
               >
@@ -713,6 +711,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
               className="block w-full text-left py-2 px-3 rounded-lg hover:bg-blue-50 text-slate-800"
             >
               Contact & Multi-Office Locator
+            </Link>
+            <Link
+              to="/donate"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-center gap-2 w-full py-2.5 px-4 mt-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-sm transition-all"
+            >
+              <Heart className="w-4 h-4 fill-slate-950" />
+              <span>Donate Now</span>
             </Link>
           </div>
         )}

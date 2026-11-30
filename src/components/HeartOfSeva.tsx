@@ -40,7 +40,7 @@ const IMPACT_TIERS: ImpactTier[] = [
       'Free doctor consultation & health vitals check',
       'Doorstep medical attendant follow-up'
     ],
-    image: '/images/aarogyavardhan.jpg',
+    image: '/images/aarogyavardhan-hero.jpg',
     imageAlt: 'Doctor providing free healthcare to Mata',
     accentColor: '#0284c7',
     gradient: 'from-sky-500 to-blue-600',
@@ -60,7 +60,7 @@ const IMPACT_TIERS: ImpactTier[] = [
       'Daily 500ml pure fresh A2 cow milk',
       'Seasonal fruits & bedside nutritional support'
     ],
-    image: '/images/meal-heals.jpg',
+    image: '/images/meal-heals-hero.jpg',
     imageAlt: 'Daily hot meal and ration seva',
     accentColor: '#059669',
     gradient: 'from-emerald-500 to-teal-600',
@@ -81,7 +81,7 @@ const IMPACT_TIERS: ImpactTier[] = [
       'Full medical checkups, prescriptions & diagnostics',
       'Room rental assistance & warm seasonal bedding'
     ],
-    image: '/images/matri-seva.jpg',
+    image: '/images/matriseva-ashram-hero-new.jpg',
     imageAlt: 'Destitute Mata smiling peacefully in Vrindavan',
     accentColor: '#d97706',
     gradient: 'from-amber-500 via-orange-500 to-amber-600',
@@ -101,7 +101,7 @@ const IMPACT_TIERS: ImpactTier[] = [
       'Hospital transport, meals & inpatient nursing',
       'Lifelong follow-up care & protective eyeglasses'
     ],
-    image: '/images/aarogyavardhan.jpg',
+    image: '/images/aarogyavardhan-hero.jpg',
     imageAlt: 'Cataract eye surgery restoring vision',
     accentColor: '#6366f1',
     gradient: 'from-indigo-600 to-purple-600',
@@ -121,7 +121,7 @@ const IMPACT_TIERS: ImpactTier[] = [
       'Monthly doctor visits & emergency medical reserve',
       'Companion care, sacred festivals & spiritual seva'
     ],
-    image: '/images/circle-of-love.jpg',
+    image: '/images/circle-of-love-hero.jpg',
     imageAlt: 'Group of elderly Matas in Vrindavan',
     accentColor: '#e11d48',
     gradient: 'from-rose-500 to-pink-600',
@@ -338,7 +338,7 @@ export const HeartOfSeva: React.FC<HeartOfSevaProps> = ({ onOpenDonate }) => {
                 {/* Bento Card 1: Top-Left (Pastel Sky Blue Background) */}
                 <div className="absolute top-2 left-0 w-[52%] aspect-4/5 rounded-[28px] overflow-hidden bg-[#89d0ec] shadow-md border-4 border-white z-10 group">
                   <img 
-                    src="/images/mata-happy-1.jpg" 
+                    src="/images/in-person-seva-hero.jpg" 
                     alt="Mata in Vrindavan" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -347,7 +347,7 @@ export const HeartOfSeva: React.FC<HeartOfSevaProps> = ({ onOpenDonate }) => {
                 {/* Bento Card 2: Top-Right (Pastel Lilac Background, Shifted Lower) */}
                 <div className="absolute top-14 right-0 w-[47%] aspect-4/5 rounded-[28px] overflow-hidden bg-[#b8a5ea] shadow-md border-4 border-white z-10 group">
                   <img 
-                    src="/images/mata-happy-2.jpg" 
+                    src="/images/healing-prayer-hero.jpg" 
                     alt="Mata with peaceful smile" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -356,7 +356,7 @@ export const HeartOfSeva: React.FC<HeartOfSevaProps> = ({ onOpenDonate }) => {
                 {/* Bento Card 3: Bottom-Left (Pastel Sage Green Background) */}
                 <div className="absolute bottom-0 left-6 w-[52%] aspect-4/3 rounded-[28px] overflow-hidden bg-[#77a884] shadow-md border-4 border-white z-10 group">
                   <img 
-                    src="/images/mata-happy-3.jpg" 
+                    src="/images/matriseva-community-hero.jpg" 
                     alt="Mata with warm meal and tea" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />

@@ -1,184 +1,415 @@
 import React, { useState } from 'react';
-import { Calendar, ArrowRight, X, Clock } from 'lucide-react';
+import { ArrowLeft, ArrowRight, X, Calendar, Clock, User } from 'lucide-react';
 
 interface ArticleItem {
   id: string;
   title: string;
-  category: 'Press Release' | 'Impact Story' | 'Spiritual Reflections' | 'Healthcare';
+  category: string;
+  dotColor: string;
+  pillClass: string;
+  accentBorder: string;
   date: string;
   readTime: string;
+  author: string;
   excerpt: string;
   content: string[];
   image: string;
 }
 
+const BLOG_ARTICLES: ArticleItem[] = [
+  {
+    id: 'selfless-service',
+    title: 'Selfless Service: A Reversed Equation',
+    category: 'Volunteer Reflection',
+    dotColor: 'bg-[#e65100]',
+    pillClass: 'bg-orange-50 text-[#e65100] border-orange-200',
+    accentBorder: 'border-t-[#e65100]',
+    date: 'June 14',
+    readTime: '6 min read',
+    author: 'Sonali Mittra – Kriyaban & Therapist, Gurgaon',
+    excerpt:
+      'Giving is, in fact, receiving. I recently experienced a deeper level of understanding of this age-old wisdom while volunteering in Vrindavan and Radhakund.',
+    content: [
+      'Giving is, in fact, receiving. We consider giving as something getting deducted from us, such as money, time, resources, etc; and receiving as an addition. What if there was a different reality to this age-old wisdom? A different point of view. I recently experienced a deeper level of understanding of this while doing volunteer work at the Yogananda Trust in Vrindavan and Radhakund.',
+      'A group of volunteers had gathered from Delhi, Gurgaon, Pune, Kolkata, and Chennai to conduct a cleanliness drive in Radhakund. The Yogananda Trust organized us in small groups to clean the houses and courtyards of old, destitute, and physically infirm mothers, who are under the care of the Trust. I had signed up for it, encouraged by my Guru, Paramhansa Yogananda’s teachings on ‘Nishkam Karma’ (act of selfless service towards others without expecting rewards).',
+      'We took our brooms, mops, washing powders, brushes and began the cleanliness drive. We played chants by our Guru and continued our work with as much devotion as possible. By the end of it, I was exhausted—right then, one of the resident mothers came with a plate full of Pakoras and with the brightest smile I have ever seen.',
+      'Right at my breaking point, I had a deep realization. I was perceiving my actions as spending time and effort, overlooking what it was adding to my life: compassion, empathy, gratitude, and a deep sense of interconnectedness with the mothers, the volunteers, and the staff. I came back home feeling whole and grounded—I received far more than I gave.',
+    ],
+    image: '/images/blogs/blog-selfless-service.jpg',
+  },
+  {
+    id: 'making-old-woman-cry',
+    title: 'Why I am happy about making this old woman cry?',
+    category: 'Circle of Love',
+    dotColor: 'bg-[#003896]',
+    pillClass: 'bg-blue-50 text-[#003896] border-blue-200',
+    accentBorder: 'border-t-[#003896]',
+    date: 'Jan 4',
+    readTime: '5 min read',
+    author: 'Sunny Bhasin, Volunteer',
+    excerpt:
+      'Aarti Ma was left to wander homeless after the demise of her husband. Through weekly Circle of Love video calls, I found the greatest blessing—the love of a mother.',
+    content: [
+      'Aarti Ma, as she is fondly called, is a widow who was left to wander homeless by her own children and family after the demise of her husband. She now stays in group housing for widows in Vrindavan where food, clothing and medical needs are provided for through donations.',
+      'An initiative launched in the pandemic allowed me to volunteer and serve not by money alone but by giving my time, energy, care and love. I started volunteering in August 2021 and have been spending about 10–15 minutes once a week over a video call.',
+      'I usually talk about day-to-day things like what is cooking in meals, introducing my family—especially my 3-year-old daughter—and singing together some known Bengali songs like “Ekla chalo re” and Krishna chants; basically, sharing my life with her. In conversations, she always asks about me and my family’s wellbeing and is always giving blessings.',
+      'The initiative aptly called the ‘Circle of Love’ allowed me to receive love manifold and I am ever so grateful for getting this opportunity. When I paid a surprise visit to her in Vrindavan, I found the greatest blessing — the love of a mother. Tears of joy followed and I am happy to be a part of them.',
+    ],
+    image: '/images/blogs/blog-old-woman-cry.jpg',
+  },
+  {
+    id: 'embracing-love-and-care',
+    title: 'Embracing Love and Care: My Wonderful Experiences at the Yogananda Trust, Vrindavan',
+    category: 'Seva Pilgrimage',
+    dotColor: 'bg-[#c89317]',
+    pillClass: 'bg-amber-50 text-[#b45309] border-amber-200',
+    accentBorder: 'border-t-[#c89317]',
+    date: 'Feb 16',
+    readTime: '5 min read',
+    author: 'Pihu, Volunteer',
+    excerpt:
+      'One of the most wonderful experiences I have had in my life are those attached to the Yogananda Trust at Vrindavan through Ananda Sangha.',
+    content: [
+      'One of the most wonderful experiences I have had in my life are those attached to the Yogananda Trust at Vrindavan. As a follower of Yogananda I was extremely fortunate to be introduced to the work and activities of this trust through Ananda Sangha. My first experience was to help organise a trip taking interested individuals to the Ashrams in Vrindavan to spend quality time with the elderly mothers and babas.',
+      'The first trip to the various ashrams dissolved all apprehensions I may have had! All the residents were lovingly cared for by staff who literally treat each of them as family members. It was a delight to see that they all practiced energisation exercises, enjoyed fresh daily prasad, went to Katyayani Mandir during Durga Puja, and sang bhajans with harmoniums.',
+      'Behind the scenes, the Trust looks after physiotherapy, emergency medical needs until their last breath, and even sacred Vedic last rites—along with clean bedding, sarees, and round-the-clock care. Whenever you can, take a trip to the Ashrams in Vrindavan, or volunteer remotely to connect with them.',
+    ],
+    image: '/images/blogs/blog-embracing-love.webp',
+  },
+  {
+    id: 'channelling-love-phone',
+    title: 'Channelling Love Over the Phone',
+    category: 'Circle of Love',
+    dotColor: 'bg-[#003896]',
+    pillClass: 'bg-blue-50 text-[#003896] border-blue-200',
+    accentBorder: 'border-t-[#003896]',
+    date: 'Aug 18',
+    readTime: '6 min read',
+    author: 'Yogananda Trust Editorial',
+    excerpt:
+      '53 loving hearts connect every week via video calls with widow mothers in Vrindavan—conveying that “You are my own Maa, and I care for you.”',
+    content: [
+      'The loving embrace of a mother cradled our tiny form as we stepped into this world. Paramhansa Yogananda said: “In the temple of my earthly mother’s love I will worship the incarnated love of the Divine Mother.”',
+      'Even when distance separates us, a phone call with a kind intention to convey our heart’s love can do wonders. Every week, volunteers in the Circle of Love initiative connect with widow mothers living under the care of Paramhansa Yogananda Public Charitable Trust in Vrindavan.',
+      'Come Wednesday, volunteers and mothers eagerly await their call—chatting about food, weather, and family, singing Krishna and Shiv bhajans, reading stories from the Bhagavatam, and sharing laughter. Two volunteers call each mother every week so no Maa ever feels forgotten.',
+      'The Circle of Love is all about channeling Divine love from one heart to another—creating a sense of oneness and joy for both volunteer and mother.',
+    ],
+    image: '/images/blogs/blog-channelling-love.png',
+  },
+  {
+    id: 'difference-15-min-call',
+    title: 'What Difference Can a 15-Minute Video Call Make?',
+    category: 'Community Impact',
+    dotColor: 'bg-[#047857]',
+    pillClass: 'bg-emerald-50 text-[#047857] border-emerald-200',
+    accentBorder: 'border-t-[#047857]',
+    date: 'Aug 19',
+    readTime: '4 min read',
+    author: 'Yogananda Trust Editorial',
+    excerpt:
+      'From dressing up with a bindi for her weekly video call to singing joyful bhajans—how 15 minutes of companionship transforms an abandoned mother’s life.',
+    content: [
+      'Volunteers across India share how deeply transformative a single 15-minute weekly video call becomes. Kavita Maa, confined to her bed, reads Bangla books for 4–5 hours daily and shares her wisdom warmly on every call. Shobha Maa dresses up with a beautiful bindi in anticipation of her volunteer’s call.',
+      'Chintamani Maa tells stories of Lord Jagannath while volunteers sing Paramhansa Yogananda’s chants, and Savitri Maa’s face shines with devotion as they pray together.',
+      'What starts as a simple 15-minute call blossoms into a sacred family bond—proving that love is a universal language understood by every heart.',
+    ],
+    image: '/images/blogs/blog-video-call.webp',
+  },
+  {
+    id: 'aarogyavardhan-5000-surgeries',
+    title: 'Restoring Light: Aarogyavardhan Surpasses 5,000 Free Cataract Surgeries',
+    category: 'Healthcare',
+    dotColor: 'bg-[#047857]',
+    pillClass: 'bg-emerald-50 text-[#047857] border-emerald-200',
+    accentBorder: 'border-t-[#047857]',
+    date: 'Oct 12',
+    readTime: '4 min read',
+    author: 'Aarogyavardhan Medical Team',
+    excerpt:
+      'Through dedicated mobile screening camps and surgical hospital partners, preventable blindness has been reversed for thousands of elderly destitute mothers.',
+    content: [
+      'In holy Vrindavan, cataracts historically represented a life sentence of darkness and dependence for destitute elderly Matas living alone without family support.',
+      'Through the Aarogyavardhan initiative, our surgical team has completed over 5,000 successful phacoemulsification cataract surgeries with intraocular lens (IOL) implants—100% free of cost.',
+      'Every surgery includes pre-operative blood screening, foldable lenses, ambulance transport, and 24-hour bedside hospital care.',
+    ],
+    image: '/images/aarogyavardhan.jpg',
+  },
+];
+
 export const NewsAndBlogsPage: React.FC = () => {
   const [selectedArticle, setSelectedArticle] = useState<ArticleItem | null>(null);
+  const [currentPage, setCurrentPage] = useState<number>(1);
 
-  const articles: ArticleItem[] = [
-    {
-      id: 'art-1',
-      title: 'Restoring Light: Aarogyavardhan Surpasses 5,000 Free Cataract Surgeries',
-      category: 'Healthcare',
-      date: 'October 12, 2026',
-      readTime: '4 min read',
-      excerpt: 'Through dedicated mobile screening camps and our surgical hospital partners, preventable blindness has been reversed for thousands of elderly destitute mothers.',
-      content: [
-        'In holy Vrindavan, cataracts historically represented a life sentence of darkness and dependence. Destitute elderly Matas living alone on modest pensions or begging at temple gates had virtually no access to specialized surgical ophthalmic care.',
-        'Through the Aarogyavardhan initiative, our surgical team has now completed over 5,000 successful phacoemulsification cataract surgeries with intraocular lens (IOL) implants.',
-        'Every surgery includes free pre-operative blood screening, high-grade foldable lenses, transport from rural Braj hamlets, and comprehensive post-operative eyedrops and protective sunglasses.'
-      ],
-      image: '/images/aarogyavardhan.jpg'
-    },
-    {
-      id: 'art-2',
-      title: 'Winter Warmth Mission 2026: 1,500 Thermal Quilts Distributed Across Braj',
-      category: 'Press Release',
-      date: 'September 28, 2026',
-      readTime: '3 min read',
-      excerpt: 'As winter temperatures plummet in northern India, our teams deliver high-grade insulated thermal quilts, hot water kettles, and woolen shawls to vulnerable elders.',
-      content: [
-        'The winter months in Mathura district bring freezing nighttime temperatures and heavy fog. For elderly women living in unheated brick rooms or exposed verandahs, cold waves present acute risks of hypothermia and pneumonia.',
-        'This year, our annual Winter Warmth Drive mobilized over 1,500 thick double-layered thermal quilts, warm woolen sweaters, socks, and electric hot water kettles.',
-        'The distribution was conducted door-to-door by trust volunteers to ensure even bedridden mothers were comfortably bundled.'
-      ],
-      image: '/images/matri-seva.jpg'
-    },
-    {
-      id: 'art-3',
-      title: 'The Divine Mother in the Forgotten: Paramhansa Yogananda’s Message on Seva',
-      category: 'Spiritual Reflections',
-      date: 'August 15, 2026',
-      readTime: '5 min read',
-      excerpt: 'Exploring the foundational philosophy that drives every ration kit, medical camp, and companion call in Vrindavan.',
-      content: [
-        'In Autobiography of a Yogi, Paramhansa Yogananda reminded humanity that God is not a distant, unreachable concept, but is intimately present in every heartbeat—especially in the hearts of those whom society casts aside.',
-        'When volunteers serve hot khichdi or hold the trembling hand of an 85-year-old mother, they are not engaged in mere charity; they are performing sadhana (devotional spiritual practice).',
-        'By restoring dignity, clean clothes, and gentle smiles, we participate in the healing of the collective human heart.'
-      ],
-      image: '/images/hero-seva.jpg'
-    }
-  ];
+  const featuredArticle = BLOG_ARTICLES[0];
+  const latestSidebarPosts = BLOG_ARTICLES.slice(1, 5);
+
+  const postsPerPage = 3;
+  const totalPages = Math.ceil(BLOG_ARTICLES.length / postsPerPage);
+  const paginatedPosts = BLOG_ARTICLES.slice(
+    (currentPage - 1) * postsPerPage,
+    currentPage * postsPerPage
+  );
 
   return (
-    <div className="bg-slate-50 min-h-screen">
-      {/* Top Banner */}
-      <section className="bg-gradient-to-r from-[#002878] via-[#003896] to-[#002878] text-white pt-28 sm:pt-32 pb-16 px-4">
-        <div className="site-container text-center max-w-3xl mx-auto space-y-4">
-          <h1 className="text-[36px] font-normal text-white tracking-tight">
-            News, Press & Devotional Chronicles
-          </h1>
-          <p className="text-blue-100 text-sm sm:text-base leading-relaxed">
-            Stay updated with our latest humanitarian milestones, press announcements, and inspiring stories from holy Vrindavan.
-          </p>
+    <div className="bg-white min-h-screen text-[#18181b]">
+      {/* 1. Featured Blog + Latest Post Sidebar */}
+      <section className="pt-28 sm:pt-32 pb-12 px-4 bg-gradient-to-b from-[#f4f8fe] via-[#f8fbff] to-white border-b border-blue-100/80">
+        <div className="site-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left 8 Cols: Large Featured Card */}
+            <article
+              onClick={() => setSelectedArticle(featuredArticle)}
+              className="lg:col-span-8 relative rounded-3xl overflow-hidden bg-slate-900 min-h-[360px] sm:min-h-[430px] cursor-pointer group shadow-lg shadow-blue-950/10"
+            >
+              <img
+                src={featuredArticle.image}
+                alt={featuredArticle.title}
+                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+              />
+
+              <div className="relative z-10 h-full flex flex-col justify-end p-6 sm:p-9 space-y-3">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-amber-300 text-[11px] font-bold uppercase tracking-wider font-sans drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                    <span className={`w-2 h-2 rounded-full ${featuredArticle.dotColor}`} />
+                    <span>{featuredArticle.category}</span>
+                  </span>
+                </div>
+                <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-white leading-tight font-heading m-0 max-w-2xl group-hover:text-amber-300 transition-colors drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+                  {featuredArticle.title}
+                </h1>
+                <div className="flex items-center justify-between gap-4 pt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+                  <div className="flex items-center gap-3 text-xs text-white font-sans">
+                    <span className="font-semibold text-amber-300">{featuredArticle.date}</span>
+                    <span>•</span>
+                    <span>{featuredArticle.readTime}</span>
+                  </div>
+                  <span className="text-xs font-bold text-amber-300 group-hover:translate-x-1 transition-transform">
+                    Read Story →
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            {/* Right 4 Cols: Latest Post List */}
+            <div className="lg:col-span-4 flex flex-col justify-between space-y-4 bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-xs">
+              <div className="flex items-center justify-between border-b border-blue-100 pb-3">
+                <h2 className="text-xl sm:text-2xl font-bold text-[#003896] font-heading m-0 border-l-4 border-[#e65100] pl-3">
+                  Latest post
+                </h2>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#003896]">
+                  Seva Stories
+                </span>
+              </div>
+
+              <div className="space-y-3.5 flex-1 flex flex-col justify-between">
+                {latestSidebarPosts.map((post) => (
+                  <div
+                    key={post.id}
+                    onClick={() => setSelectedArticle(post)}
+                    className="group flex items-center gap-3.5 cursor-pointer p-2 -mx-2 rounded-2xl border border-transparent hover:bg-[#f4f8fe] hover:border-blue-100 transition-all"
+                  >
+                    <div className="w-20 h-16 rounded-xl overflow-hidden shrink-0">
+                      <img
+                        src={post.image}
+                        alt={post.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <div className="min-w-0 space-y-1">
+                      <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#003896]">
+                        {post.category}
+                      </span>
+                      <h3 className="text-sm font-bold text-[#0f172a] group-hover:text-[#003896] transition-colors leading-snug line-clamp-2 m-0 font-heading">
+                        {post.title}
+                      </h3>
+                      <div className="flex items-center gap-2 text-[11px] text-slate-500 font-sans">
+                        <span className="font-medium text-[#e65100]">{post.date}</span>
+                        <span>•</span>
+                        <span>{post.readTime}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Main Articles Grid */}
-      <section className="py-16 px-4">
-        <div className="site-container space-y-12">
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {articles.map((article) => (
+      {/* 2. Stories & Reflections 3-Column Grid + Prev/Next Arrows & Pagination */}
+      <section className="py-10 sm:py-14 px-4 bg-gradient-to-b from-white to-[#f4f8fe]/60">
+        <div className="site-container space-y-8">
+          {/* Header Row with Circular Carousel Arrows */}
+          <div className="flex items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#e65100]">
+                From Vrindavan &amp; Beyond
+              </span>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#003896] font-heading m-0">
+                Stories &amp; Reflections
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                aria-label="Previous posts"
+                onClick={() => setCurrentPage((p) => (p > 1 ? p - 1 : totalPages))}
+                className="w-9 h-9 rounded-full border border-[#003896]/25 flex items-center justify-center text-[#003896] hover:bg-[#003896] hover:text-white transition-colors cursor-pointer bg-white shadow-xs"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next posts"
+                onClick={() => setCurrentPage((p) => (p < totalPages ? p + 1 : 1))}
+                className="w-9 h-9 rounded-full border border-[#003896]/25 flex items-center justify-center text-[#003896] hover:bg-[#003896] hover:text-white transition-colors cursor-pointer bg-white shadow-xs"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* 3-Column Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+            {paginatedPosts.map((article) => (
               <article
                 key={article.id}
-                className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col justify-between"
+                onClick={() => setSelectedArticle(article)}
+                className={`group bg-white rounded-2xl border border-blue-100/90 border-t-4 ${article.accentBorder} overflow-hidden hover:shadow-xl hover:shadow-blue-950/10 hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between p-4`}
               >
-                <div>
-                  <div className="relative h-48 overflow-hidden bg-slate-200">
+                <div className="space-y-4">
+                  <div className="aspect-[16/10] rounded-xl overflow-hidden bg-blue-50">
                     <img
                       src={article.image}
                       alt={article.title}
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 left-3 bg-[#002878] text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
-                      {article.category}
+                  </div>
+
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#003896] font-sans">
+                      <span className={`w-2 h-2 rounded-full ${article.dotColor}`} />
+                      <span>{article.category}</span>
                     </span>
                   </div>
 
-                  <div className="p-6 space-y-3">
-                    <div className="flex items-center gap-3 text-xs text-slate-500">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                        {article.date}
-                      </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-slate-400" />
-                        {article.readTime}
-                      </span>
-                    </div>
+                  <h3 className="text-base sm:text-lg font-bold text-[#0f172a] group-hover:text-[#003896] transition-colors leading-snug m-0 font-heading">
+                    {article.title}
+                  </h3>
 
-                    <h2 className="text-lg font-bold text-slate-900 leading-snug hover:text-[#003896] transition-colors">
-                      {article.title}
-                    </h2>
-
-                    <p className="text-xs sm:text-sm text-[#444444] line-clamp-3 leading-relaxed">
-                      {article.excerpt}
-                    </p>
-                  </div>
+                  <p className="text-xs sm:text-[13.5px] text-[#475569] leading-relaxed line-clamp-3 m-0 font-sans">
+                    {article.excerpt}
+                  </p>
                 </div>
 
-                <div className="p-6 pt-0">
-                  <button
-                    onClick={() => setSelectedArticle(article)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-[#003896] text-[#003896] hover:text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <span>Read Full Story</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                <div className="pt-4 mt-4 border-t border-blue-100/70 flex items-center justify-between text-xs font-sans">
+                  <div className="flex items-center gap-2 text-slate-500">
+                    <span className="font-semibold text-[#003896]">{article.date}</span>
+                    <span>•</span>
+                    <span>{article.readTime}</span>
+                  </div>
+                  <span className="font-bold text-[#e65100] group-hover:translate-x-0.5 transition-transform">
+                    Read →
+                  </span>
                 </div>
               </article>
             ))}
           </div>
 
+          {/* Bottom Centered Pagination */}
+          <div className="pt-4 flex items-center justify-between border-t border-blue-100">
+            <button
+              type="button"
+              aria-label="Previous page"
+              onClick={() => setCurrentPage((p) => (p > 1 ? p - 1 : totalPages))}
+              className="p-2 text-[#003896] hover:bg-blue-50 rounded-full transition-colors cursor-pointer bg-transparent border-0"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-center gap-2">
+              {Array.from({ length: totalPages }).map((_, i) => {
+                const pageNum = i + 1;
+                const active = currentPage === pageNum;
+                return (
+                  <button
+                    key={pageNum}
+                    type="button"
+                    onClick={() => setCurrentPage(pageNum)}
+                    className={`w-8 h-8 rounded-full text-xs font-bold transition-colors cursor-pointer border-0 ${
+                      active
+                        ? 'bg-[#003896] text-white shadow-sm'
+                        : 'bg-white text-[#003896] hover:bg-blue-50 border border-blue-100'
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              aria-label="Next page"
+              onClick={() => setCurrentPage((p) => (p < totalPages ? p + 1 : 1))}
+              className="p-2 text-[#003896] hover:bg-blue-50 rounded-full transition-colors cursor-pointer bg-transparent border-0"
+            >
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* Article Detail Reading Modal */}
+      {/* Full Article Reader Modal */}
       {selectedArticle && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
-          <div className="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl max-h-[85vh] flex flex-col">
-            <div className="relative h-60 shrink-0 bg-slate-900">
-              <img
-                src={selectedArticle.image}
-                alt={selectedArticle.title}
-                className="w-full h-full object-cover opacity-85"
-              />
-              <button
-                onClick={() => setSelectedArticle(null)}
-                className="absolute top-4 right-4 p-2 rounded-full bg-black/60 text-white hover:bg-black/90 transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-              <div className="absolute bottom-4 left-6 right-6">
-                <span className="text-[11px] font-bold bg-[#003896] text-white px-2.5 py-1 rounded-full uppercase tracking-wider">
-                  {selectedArticle.category}
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#001a4d]/75 backdrop-blur-xs">
+          <div className="relative bg-white w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl border border-blue-200 animate-in fade-in zoom-in-95 duration-200">
+            <button
+              type="button"
+              onClick={() => setSelectedArticle(null)}
+              aria-label="Close article"
+              className="sticky top-4 float-right mr-4 mt-4 z-10 w-9 h-9 bg-[#003896] text-white rounded-full flex items-center justify-center hover:bg-[#e65100] transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="p-6 sm:p-10 space-y-6">
+              <div className="space-y-3 bg-[#f4f8fe] p-5 rounded-2xl border border-blue-100">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#003896]">
+                  <span className={`w-2 h-2 rounded-full ${selectedArticle.dotColor}`} />
+                  <span>{selectedArticle.category}</span>
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-white mt-2 drop-shadow leading-snug">
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#003896] leading-snug font-heading m-0">
                   {selectedArticle.title}
-                </h3>
+                </h2>
+                <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 font-sans">
+                  <span className="flex items-center gap-1 font-medium text-[#0f172a]">
+                    <User className="w-3.5 h-3.5 text-[#003896]" /> {selectedArticle.author}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Calendar className="w-3.5 h-3.5 text-[#e65100]" /> {selectedArticle.date}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-[#003896]" /> {selectedArticle.readTime}
+                  </span>
+                </div>
               </div>
-            </div>
 
-            <div className="p-6 sm:p-8 overflow-y-auto space-y-4 text-slate-700 text-sm leading-relaxed">
-              <div className="flex items-center gap-4 text-xs text-slate-500 pb-3 border-b border-slate-100">
-                <span>{selectedArticle.date}</span>
-                <span>•</span>
-                <span>{selectedArticle.readTime}</span>
+              <div className="rounded-2xl overflow-hidden shadow-md">
+                <img
+                  src={selectedArticle.image}
+                  alt={selectedArticle.title}
+                  className="w-full max-h-[360px] object-cover"
+                />
               </div>
 
-              {selectedArticle.content.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
-
-              <div className="pt-4 border-t border-slate-200 text-center">
-                <button
-                  onClick={() => setSelectedArticle(null)}
-                  className="btn-brand-outline py-2 px-6 text-xs font-semibold cursor-pointer"
-                >
-                  Close Article
-                </button>
+              <div className="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed font-sans">
+                {selectedArticle.content.map((para, idx) => (
+                  <p key={idx} className="m-0">
+                    {para}
+                  </p>
+                ))}
               </div>
             </div>
           </div>

@@ -155,7 +155,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onOpenDonate }) => {
             </p>
             <button
               onClick={() => onOpenDonate('indian')}
-              className="btn-donate py-3 px-6 text-xs font-bold shadow-md cursor-pointer inline-flex items-center gap-2"
+              className="mt-4 btn-donate py-3 px-6 text-xs font-bold shadow-md cursor-pointer inline-flex items-center gap-2"
             >
               <Heart className="w-4 h-4 fill-white" />
               <span>Donate in Honor of a Loved One (80G)</span>

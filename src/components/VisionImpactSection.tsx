@@ -32,7 +32,7 @@ export const VisionImpactSection: React.FC<VisionImpactSectionProps> = ({ onOpen
               </p>
 
               {/* Action Buttons Row matching Website Theme & Standard Button Sizing */}
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-4 flex flex-wrap items-center gap-3">
                 <button
                   onClick={() => onOpenDonate('indian')}
                   className="btn-donate py-2.5 px-6 text-xs sm:text-sm font-bold shadow-md hover:shadow-lg cursor-pointer flex items-center justify-center gap-2 tracking-wide uppercase transition-all duration-200 transform hover:-translate-y-0.5"
@@ -54,9 +54,9 @@ export const VisionImpactSection: React.FC<VisionImpactSectionProps> = ({ onOpen
             {/* Right Column: High-Impact Authentic Seva Photo */}
             <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] lg:min-h-full bg-slate-900 overflow-hidden">
               <img
-                src="/images/hero-seva.jpg"
+                src="/images/vision-impact-mata.jpg"
                 alt="Loving seva and care for destitute Matas in Vrindavan"
-                className="w-full h-full object-cover object-center absolute inset-0"
+                className="w-full h-full object-cover object-[center_18%] absolute inset-0"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none lg:hidden" />
             </div>
