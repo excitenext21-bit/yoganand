@@ -138,19 +138,6 @@ export const Header: React.FC<HeaderProps> = () => {
               )}
             </Link>
             
-            {/* About Us Static Link */}
-            <Link 
-              to="/about"
-              className={`${navLinkClass} relative ${
-                pathname === '/about' ? (isLightText ? '!text-amber-300' : '!text-[#002878]') : ''
-              }`}
-            >
-              <span>About Us</span>
-              {pathname === '/about' && (
-                <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#FACC15]" />
-              )}
-            </Link>
-
             {/* Know Us Dropdown - Ultra-Modern Split Mega-Nav */}
             <div 
               className="relative py-2" 

@@ -31,54 +31,87 @@ const STORYLINE_MILESTONES = [
     title: 'Founding & First Care Homes',
     description:
       'Started 4 care homes, developed 1 distribution center for milk, vegetables & rations, and launched medical treatment for all destitute.',
-    image: '/images/hero-seva.jpg',
+    image: '/images/matriseva-ashram-hero-new.jpg',
     alt: 'First care homes and ration distribution in Vrindavan (2015)',
     position: 'top' as const,
+    aspect: 'xMidYMin slice',
+    imgDx: 0,
+    imgDy: -6,
   },
   {
     year: '2016',
     title: 'Expanding Reach & Ambulances',
     description:
       'Added 4 new distribution centers, acquired 2 newly purchased ambulances, and initiated scholarships for underprivileged students.',
-    image: '/images/aarogyavardhan.jpg',
+    image: '/images/aarogyavardhan-impact.jpg',
     alt: 'Ambulance and healthcare expansion (2016)',
     position: 'bottom' as const,
+    aspect: 'xMidYMin slice',
+    imgDx: 0,
+    imgDy: -8,
   },
   {
     year: '2017',
     title: 'Physiotherapy & Mobility Care',
     description:
       'A dedicated physiotherapy unit was established in 2017 for both community and ashram mothers.',
-    image: '/images/mata-happy-2.jpg',
+    image: '/images/impact-calculator-hero.jpg',
     alt: 'Physiotherapy unit for community and ashram mothers (2017)',
     position: 'top' as const,
+    aspect: 'xMaxYMin slice',
+    imgDx: 8,
+    imgDy: -6,
   },
   {
     year: '2020',
     title: 'Pashu Seva & COVID-19 Safety',
     description:
       'Introduced 15-minute massages, active ageing & Pashu Seva; implemented full COVID vaccinations and safety protocols keeping all mothers safe.',
-    image: '/images/pashu-seva.jpg',
+    image: '/images/pashu-seva-hero.jpg',
     alt: 'Pashu Seva and holistic care (2020)',
     position: 'bottom' as const,
+    aspect: 'xMidYMin slice',
+    imgDx: 0,
+    imgDy: -4,
   },
   {
     year: '2021',
     title: 'Circle of Love & Home Visits',
     description:
       'Launched Circle of Love online volunteering, grew community home visits from 6 to 28 members twice weekly, and offered Hindi & English education for staff.',
-    image: '/images/circle-of-love.jpg',
+    image: '/images/circle-of-love-hero.jpg',
     alt: 'Circle of Love community and volunteering (2021)',
     position: 'top' as const,
+    aspect: 'xMidYMin slice',
+    imgDx: 0,
+    imgDy: -6,
   },
   {
     year: '2022',
     title: 'Seva Pilgrimages & Digital App',
     description:
       'Launched On-Site Seva Pilgrimages & International Exchange Volunteering, released our mobile application, and assisted mothers with government pensions.',
-    image: '/images/matri-seva.jpg',
+    image: '/images/meal-heals-hero.jpg',
     alt: 'On-Site Seva Pilgrimages and digital outreach (2022)',
-    position: 'bottom' as const,
+    objectPosition: 'center 18%',
+  },
+  {
+    year: '2024',
+    title: 'Healing Prayer & Global Outreach',
+    description:
+      'Expanded Healing Prayer Circles worldwide and scaled daily hot Sattvic meal distribution to over 3,200 plates across Vrindavan and AIIMS New Delhi.',
+    image: '/images/healing-prayer-hero.jpg',
+    alt: 'Healing Prayer Circle and global devotional outreach (2024)',
+    objectPosition: 'center 18%',
+  },
+  {
+    year: '2026',
+    title: '10 Million+ Lives Vision',
+    description:
+      'Growing Matri Seva Ashrams, Aarogyavardhan surgical care, and doorstep community support toward our 2040 mandate of serving 10 million+ lives.',
+    image: '/images/vision-impact-mata.jpg',
+    alt: 'Vision to serve 10 million+ lives with dignity (2026)',
+    objectPosition: 'center 18%',
   },
 ];
 
@@ -274,10 +307,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [isTimelinePaused, setIsTimelinePaused] = useState<boolean>(false);
-  const [dragDeltaY, setDragDeltaY] = useState<number>(0);
-  const isDraggingRef = useRef<boolean>(false);
-  const dragStartYRef = useRef<number>(0);
-  const didDragRef = useRef<boolean>(false);
 
   // Lock body scroll and listen for Escape when modal is open
   useEffect(() => {
@@ -296,7 +325,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
     };
   }, [selectedMember]);
 
-  // Auto-rotate timeline every 4.5 seconds unless hovered or dragging
+  // Auto-rotate timeline every 4.5 seconds unless hovered
   useEffect(() => {
     if (isTimelinePaused) return;
     const timer = setInterval(() => {
@@ -304,49 +333,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
     }, 4500);
     return () => clearInterval(timer);
   }, [isTimelinePaused]);
-
-  const handleTimelinePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    isDraggingRef.current = true;
-    didDragRef.current = false;
-    dragStartYRef.current = e.clientY;
-    setIsTimelinePaused(true);
-  };
-
-  const handleTimelinePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingRef.current) return;
-    const delta = e.clientY - dragStartYRef.current;
-    if (Math.abs(delta) > 6) {
-      if (!didDragRef.current) {
-        didDragRef.current = true;
-        try {
-          e.currentTarget.setPointerCapture(e.pointerId);
-        } catch {
-          // Ignore if capture is unavailable
-        }
-      }
-      setDragDeltaY(delta);
-    }
-  };
-
-  const handleTimelinePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingRef.current) return;
-    isDraggingRef.current = false;
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {
-      // Ignore if not captured
-    }
-    const threshold = 40;
-    if (dragDeltaY <= -threshold) {
-      setActiveMilestone((prev) => (prev + 1) % STORYLINE_MILESTONES.length);
-    } else if (dragDeltaY >= threshold) {
-      setActiveMilestone((prev) =>
-        prev === 0 ? STORYLINE_MILESTONES.length - 1 : prev - 1
-      );
-    }
-    setDragDeltaY(0);
-    setIsTimelinePaused(false);
-  };
 
   useEffect(() => {
     if (location.pathname === '/need-and-urgency' || location.hash === '#need-and-urgency') {
@@ -691,192 +677,144 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
         </div>
       </section>
 
-      {/* Our Storyline — 6-Blade Radial Pinwheel Collage Timeline (Fit to Screen) */}
+      {/* Our Storyline (2015–2026) — Expanding Accordion Showcase (Fit to Screen) */}
       <section
-        className="bg-[#405527] text-white min-h-[calc(100vh-68px)] sm:min-h-[calc(100vh-76px)] flex items-center justify-center py-8 sm:py-10 lg:py-12 overflow-hidden select-none border-y border-white/10 relative"
+        className="bg-[#405527] text-white min-h-[calc(100vh-76px)] lg:h-[calc(100vh-76px)] flex items-center py-4 sm:py-6 px-4 sm:px-6 lg:px-8 overflow-hidden select-none border-y border-white/15"
         style={{
           background: 'radial-gradient(circle at 50% 50%, #49632d 0%, #405527 65%, #364820 100%)',
         }}
         onMouseEnter={() => setIsTimelinePaused(true)}
-        onMouseLeave={() => {
-          if (!isDraggingRef.current) setIsTimelinePaused(false);
-        }}
+        onMouseLeave={() => setIsTimelinePaused(false)}
       >
-        <div className="site-container px-4 sm:px-6 w-full relative z-10">
+        <div className="site-container max-w-6xl mx-auto w-full h-full flex items-center">
           {(() => {
             const current = STORYLINE_MILESTONES[activeMilestone];
-            const cx = 300;
-            const cy = 300;
-            const rInner = 104;
-            const rOuter = 262;
-            const pinwheelShift = 15;
-
-            const blades = STORYLINE_MILESTONES.map((item, idx) => {
-              const startDeg = -90 + idx * 60 + 2.2;
-              const endDeg = -90 + (idx + 1) * 60 - 2.2;
-              const startRad = (startDeg * Math.PI) / 180;
-              const endRad = (endDeg * Math.PI) / 180;
-              const midRad = (((startDeg + endDeg) / 2) * Math.PI) / 180;
-
-              // Tangential offset creates the exact 6-fold stepped pinwheel silhouette
-              const ocx = cx + Math.cos(startRad) * pinwheelShift;
-              const ocy = cy + Math.sin(startRad) * pinwheelShift;
-
-              const x1 = ocx + rOuter * Math.cos(startRad);
-              const y1 = ocy + rOuter * Math.sin(startRad);
-              const x2 = ocx + rOuter * Math.cos(endRad);
-              const y2 = ocy + rOuter * Math.sin(endRad);
-              const x3 = ocx + rInner * Math.cos(endRad);
-              const y3 = ocy + rInner * Math.sin(endRad);
-              const x4 = ocx + rInner * Math.cos(startRad);
-              const y4 = ocy + rInner * Math.sin(startRad);
-
-              const pathD = `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rOuter} ${rOuter} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${rInner} ${rInner} 0 0 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
-
-              const midR = (rInner + rOuter) / 2;
-              const imgCx = ocx + midR * Math.cos(midRad);
-              const imgCy = ocy + midR * Math.sin(midRad);
-
-              const labelR = rOuter - 28;
-              const labelX = ocx + labelR * Math.cos(midRad);
-              const labelY = ocy + labelR * Math.sin(midRad);
-
-              return { item, idx, pathD, imgCx, imgCy, labelX, labelY };
-            });
-
             return (
-              <div
-                onPointerDown={handleTimelinePointerDown}
-                onPointerMove={handleTimelinePointerMove}
-                onPointerUp={handleTimelinePointerUp}
-                onPointerCancel={handleTimelinePointerUp}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
-              >
-                {/* Left/Center (7 cols): 6-Blade Radial Pinwheel Photo Collage */}
-                <div className="lg:col-span-7 flex items-center justify-center">
-                  <div className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[460px] xl:max-w-[490px] aspect-square cursor-grab active:cursor-grabbing">
-                    <svg
-                      viewBox="0 0 600 600"
-                      className="w-full h-full overflow-visible drop-shadow-lg"
-                      role="img"
-                      aria-label="Our Storyline 2015 to 2022 radial pinwheel timeline"
-                    >
-                      <defs>
-                        {blades.map(({ idx, pathD }) => (
-                          <clipPath key={`clip-${idx}`} id={`storyline-blade-${idx}`}>
-                            <path d={pathD} />
-                          </clipPath>
-                        ))}
-                      </defs>
+              <div className="w-full lg:h-full max-h-[660px] flex flex-col rounded-3xl overflow-hidden bg-[#2f3e1b] border border-white/15 shadow-[0_30px_80px_-20px_rgba(20,30,10,0.65)]">
+                {/* Upper Side: Expanding Accordion Photo Panels (fills remaining viewport height) */}
+                <div className="flex flex-col md:flex-row h-[380px] md:h-auto md:flex-1 md:min-h-[260px] w-full divide-y md:divide-y-0 md:divide-x divide-white/10">
+                  {STORYLINE_MILESTONES.map((item, idx) => {
+                    const isActive = idx === activeMilestone;
+                    const objPos =
+                      item.year === '2017'
+                        ? '75% 18%'
+                        : 'center 18%';
+                    return (
+                      <div
+                        key={item.year}
+                        onClick={() => setActiveMilestone(idx)}
+                        className={`relative overflow-hidden cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive
+                          ? 'flex-[6] md:flex-[5.5]'
+                          : 'flex-[0.65] md:flex-[0.65] min-h-[42px] md:min-w-[54px] hover:flex-[0.95]'
+                          }`}
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.alt}
+                          style={{ objectPosition: objPos }}
+                          className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${isActive
+                            ? 'scale-100 grayscale-0 brightness-100'
+                            : 'scale-105 grayscale brightness-[0.45] hover:brightness-[0.7]'
+                            }`}
+                        />
+                        <div
+                          className={`absolute inset-0 transition-opacity duration-500 ${isActive
+                            ? 'bg-gradient-to-t from-black/85 via-black/25 to-transparent'
+                            : 'bg-black/35'
+                            }`}
+                        />
 
-                      {blades.map(({ item, idx, pathD, imgCx, imgCy, labelX, labelY }) => {
-                        const isActive = idx === activeMilestone;
-                        return (
-                          <g
-                            key={item.year}
-                            onClick={() => {
-                              if (!didDragRef.current) {
-                                setActiveMilestone(idx);
-                              }
-                            }}
-                            className="cursor-pointer transition-all duration-500"
-                          >
-                            {/* Dark olive blade base */}
-                            <path d={pathD} fill="#2f3e1b" />
-
-                            {/* Upright milestone photograph clipped to blade */}
-                            <image
-                              href={item.image}
-                              x={imgCx - 135}
-                              y={imgCy - 135}
-                              width="270"
-                              height="270"
-                              preserveAspectRatio="xMidYMin slice"
-                              clipPath={`url(#storyline-blade-${idx})`}
-                              style={{
-                                filter: isActive
-                                  ? 'grayscale(0%) contrast(1.05)'
-                                  : 'grayscale(100%) brightness(0.85) opacity(0.72)',
-                                transition: 'filter 0.45s ease',
-                              }}
-                            />
-
-                            {/* Year Pill on Each Blade */}
-                            <g transform={`translate(${labelX}, ${labelY})`}>
-                              <rect
-                                x="-24"
-                                y="-12"
-                                width="48"
-                                height="24"
-                                rx="12"
-                                fill={isActive ? '#facc15' : 'rgba(24,24,27,0.78)'}
-                              />
-                              <text
-                                x="0"
-                                y="4"
-                                textAnchor="middle"
-                                fontSize="11"
-                                fontWeight="700"
-                                fontFamily="Plus Jakarta Sans, sans-serif"
-                                fill={isActive ? '#18181b' : '#ffffff'}
-                              >
-                                {item.year}
-                              </text>
-                            </g>
-                          </g>
-                        );
-                      })}
-
-                      {/* Perfect Center Circle */}
-                      <circle cx={cx} cy={cy} r={116} fill="#3b4d24" stroke="rgba(255,255,255,0.2)" strokeWidth="2" />
-                    </svg>
-
-                    {/* Center Pinwheel Eye — Editorial Quote / Active Year & Title */}
-                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                      <div className="w-[170px] sm:w-[196px] text-center px-3 space-y-1">
-                        <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#facc15] font-sans">
-                          {current.year}
-                        </div>
-                        <p
-                          style={{ fontFamily: "'Fraunces', Georgia, serif" }}
-                          className="text-[16px] sm:text-[19px] font-normal leading-[1.28] text-white m-0"
-                        >
-                          {current.title}
-                        </p>
+                        {/* Active Panel: Year + Uppercase Heading at Bottom-Left */}
+                        {isActive ? (
+                          <div className="relative z-10 h-full flex flex-col justify-end p-5 sm:p-8 space-y-1.5 animate-[fadeIn_0.45s_ease-out]">
+                            <span className="text-xs sm:text-sm font-extrabold tracking-[0.22em] uppercase text-[#facc15] font-sans">
+                              {item.year}
+                            </span>
+                            <h3
+                              style={{ fontWeight: 300 }}
+                              className="!text-base sm:!text-[19px] lg:!text-2xl !font-light uppercase tracking-wide text-white leading-tight m-0 font-heading"
+                            >
+                              {item.title}
+                            </h3>
+                          </div>
+                        ) : (
+                          /* Collapsed Strip: Year Label */
+                          <div className="relative z-10 h-full flex items-center md:items-end justify-between md:justify-center px-4 md:px-0 md:pb-6">
+                            <span className="text-xs sm:text-sm font-bold tracking-[0.18em] text-white/80 font-sans md:-rotate-90 md:origin-center whitespace-nowrap">
+                              {item.year}
+                            </span>
+                            <span className="md:hidden text-xs font-medium text-white/60 truncate ml-3">
+                              {item.title}
+                            </span>
+                          </div>
+                        )}
                       </div>
-                    </div>
-                  </div>
+                    );
+                  })}
                 </div>
 
-                {/* Right Column (5 cols): Active Milestone Narrative & Year Selector */}
-                <div key={current.year} className="lg:col-span-5 space-y-6 animate-[fadeIn_0.35s_ease-out]">
-                  <div className="space-y-3">
-                    <div className="inline-flex items-center gap-2 bg-[#facc15] text-[#18181b] px-3.5 py-1 rounded-full text-[11px] font-bold tracking-[0.16em] uppercase font-sans">
-                      Our Storyline • {current.year}
+                {/* Bottom Side: Active Year, Description, Year Track & Prev — Next Control */}
+                <div className="bg-[#2f3e1b] px-6 sm:px-8 py-4 sm:py-5 border-t border-white/15 space-y-3.5 shrink-0">
+                  <div
+                    key={current.year}
+                    className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end animate-[fadeIn_0.35s_ease-out]"
+                  >
+                    <div className="lg:col-span-3 space-y-1">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-100/75 block">
+                        Our Storyline
+                      </span>
+                      <div className="text-3xl sm:text-4xl font-black text-[#facc15] tracking-tight font-heading leading-none">
+                        {current.year}
+                      </div>
                     </div>
-                    <h3
-                      style={{ fontFamily: "'Fraunces', Georgia, serif" }}
-                      className="!text-[26px] sm:!text-[32px] font-normal tracking-[-0.015em] text-white leading-snug m-0"
-                    >
-                      {current.title}
-                    </h3>
-                    <p className="text-emerald-50/90 text-sm sm:text-[15px] lg:text-[15.5px] leading-relaxed font-sans m-0">
-                      {current.description}
-                    </p>
+
+                    <div className="lg:col-span-6 space-y-1.5">
+                      <h4 className="text-base sm:text-lg font-bold text-white m-0 font-heading">
+                        {current.title}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-emerald-50/90 leading-relaxed m-0 font-sans">
+                        {current.description}
+                      </p>
+                    </div>
+
+                    {/* Signature Prev — Next Control */}
+                    <div className="lg:col-span-3 flex items-center lg:justify-end gap-3 text-xs font-bold tracking-wider uppercase">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveMilestone((prev) =>
+                            prev === 0 ? STORYLINE_MILESTONES.length - 1 : prev - 1
+                          )
+                        }
+                        className="text-white/65 hover:text-white transition-colors cursor-pointer bg-transparent border-0 p-0"
+                      >
+                        Prev
+                      </button>
+                      <span className="w-8 h-[1px] bg-white/35" />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveMilestone((prev) => (prev + 1) % STORYLINE_MILESTONES.length)
+                        }
+                        className="text-white hover:text-[#facc15] transition-colors cursor-pointer bg-transparent border-0 p-0"
+                      >
+                        Next
+                      </button>
+                    </div>
                   </div>
 
-                  {/* Quick Year Selector Pills: Single-Line Low-to-High (2015 to 2022) */}
-                  <div className="flex items-center gap-1.5 sm:gap-2 pt-2 overflow-x-auto scrollbar-none">
+                  {/* Interactive 2015 – 2026 Year Selector (Bottom Border Only) */}
+                  <div className="flex items-center gap-4 pt-3 border-t border-white/10 overflow-x-auto scrollbar-none">
                     {STORYLINE_MILESTONES.map((item, idx) => {
-                      const isActive = idx === activeMilestone;
+                      const active = idx === activeMilestone;
                       return (
                         <button
                           key={item.year}
                           type="button"
                           onClick={() => setActiveMilestone(idx)}
-                          className={`px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold font-sans transition-all cursor-pointer border shrink-0 ${isActive
-                              ? 'bg-[#facc15] text-[#18181b] border-[#facc15] shadow-md font-bold'
-                              : 'bg-white/10 text-white/90 border-white/20 hover:bg-white/20 hover:text-white'
+                          className={`px-1 py-1.5 bg-transparent rounded-none text-xs sm:text-sm font-bold transition-all cursor-pointer border-0 border-b-[1.5px] shrink-0 ${active
+                            ? 'border-[#facc15] text-[#facc15]'
+                            : 'border-white/20 text-white/75 hover:text-white hover:border-white/50'
                             }`}
                         >
                           {item.year}
@@ -921,8 +859,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
                   type="button"
                   onClick={() => setActiveCategory('all')}
                   className={`relative py-3 px-3 sm:px-4 text-xs sm:text-sm font-sans transition-colors cursor-pointer bg-transparent border-0 shrink-0 ${activeCategory === 'all'
-                      ? 'text-[#18181b] font-bold'
-                      : 'text-slate-500 hover:text-slate-900 font-medium'
+                    ? 'text-[#18181b] font-bold'
+                    : 'text-slate-500 hover:text-slate-900 font-medium'
                     }`}
                 >
                   <span>All Stewards (18)</span>
@@ -938,8 +876,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenDonate }) => {
                       type="button"
                       onClick={() => setActiveCategory(cat.id)}
                       className={`relative py-3 px-3 sm:px-4 text-xs sm:text-sm font-sans transition-colors cursor-pointer bg-transparent border-0 shrink-0 ${isActive
-                          ? 'text-[#18181b] font-bold'
-                          : 'text-slate-500 hover:text-slate-900 font-medium'
+                        ? 'text-[#18181b] font-bold'
+                        : 'text-slate-500 hover:text-slate-900 font-medium'
                         }`}
                     >
                       <span>
