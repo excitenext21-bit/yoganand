@@ -142,7 +142,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
       >
         <div
           className="absolute inset-0 w-full h-full bg-cover bg-[position:right_center] bg-no-repeat scale-100 contrast-[1.08] saturate-[1.06]"
-          style={{ backgroundImage: "url('/images/hero-aarogyavardhan-mothers.jpg?v=2')" }}
+          style={{ backgroundImage: "url('/images/hero-aarogyavardhan-mothers.jpg?v=3')" }}
         />
 
         {/* Natural Sky-Blue Tint + Realistic Atmospheric Drifting Clouds */}
