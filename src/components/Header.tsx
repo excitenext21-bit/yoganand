@@ -13,6 +13,7 @@ export const Header: React.FC<HeaderProps> = () => {
   const { pathname } = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false);
+  const [knowHoverItem, setKnowHoverItem] = useState<'about' | 'urgency'>('about');
   const [workDropdownOpen, setWorkDropdownOpen] = useState(false);
   const [workHoverItem, setWorkHoverItem] = useState<'ashram' | 'community' | 'health' | 'pashu' | 'meals'>('ashram');
   const [heartDropdownOpen, setHeartDropdownOpen] = useState(false);
@@ -137,44 +138,57 @@ export const Header: React.FC<HeaderProps> = () => {
               )}
             </Link>
             
-            {/* About Us Dropdown - Ultra-Modern Split Mega-Nav */}
+            {/* About Us Static Link */}
+            <Link 
+              to="/about"
+              className={`${navLinkClass} relative ${
+                pathname === '/about' ? (isLightText ? '!text-amber-300' : '!text-[#002878]') : ''
+              }`}
+            >
+              <span>About Us</span>
+              {pathname === '/about' && (
+                <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#FACC15]" />
+              )}
+            </Link>
+
+            {/* Know Us Dropdown - Ultra-Modern Split Mega-Nav */}
             <div 
               className="relative py-2" 
               onMouseEnter={handleAboutEnter}
               onMouseLeave={handleAboutLeave}
             >
-              <Link 
-                to="/about"
-                onClick={() => setAboutDropdownOpen(false)}
+              <button
+                type="button"
+                onClick={() => setAboutDropdownOpen((prev) => !prev)}
                 className={dropdownTriggerClass}
               >
-                <span>About Us</span>
+                <span>Know Us</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 text-slate-500 ${aboutDropdownOpen ? 'rotate-180' : ''}`} />
-              </Link>
+              </button>
 
               {aboutDropdownOpen && (
                 <div 
                   onMouseEnter={handleAboutEnter}
                   onMouseLeave={handleAboutLeave}
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[540px] max-w-[calc(100vw-32px)] rounded-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] border backdrop-blur-xl overflow-hidden p-3.5 transition-all duration-300 z-50 animate-in fade-in slide-in-from-top-2 before:content-[''] before:absolute before:-top-4 before:left-0 before:right-0 before:h-4 bg-white/95 border-slate-200/90 text-slate-900"
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[560px] max-w-[calc(100vw-32px)] rounded-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] border backdrop-blur-xl overflow-hidden p-3.5 transition-all duration-300 z-50 animate-in fade-in slide-in-from-top-2 before:content-[''] before:absolute before:-top-4 before:left-0 before:right-0 before:h-4 bg-white/95 border-slate-200/90 text-slate-900"
                 >
                   <div className="grid grid-cols-12 gap-3.5 items-stretch">
                     
                     {/* Left Side: Dynamic Preview Image */}
-                    <div className="col-span-5 relative rounded-xl overflow-hidden min-h-[160px] h-full flex flex-col justify-end p-3.5 group/img select-none bg-slate-100">
+                    <div className="col-span-5 relative rounded-xl overflow-hidden min-h-[190px] h-full flex flex-col justify-end p-3.5 group/img select-none bg-slate-100">
                       <img 
-                        src="/images/need-urgency-hero-care.jpg" 
-                        alt="The Need & Urgency in Vrindavan"
-                        className="absolute inset-0 w-full h-full object-cover transition-all duration-500 transform group-hover/img:scale-105"
+                        src={knowHoverItem === 'about' ? '/images/about-hero-care.jpg' : '/images/need-urgency-hero-care.jpg'} 
+                        alt={knowHoverItem === 'about' ? 'About Yogananda Trust' : 'The Need & Urgency in Vrindavan'}
+                        className="absolute inset-0 w-full h-full object-cover object-[center_18%] transition-all duration-500 transform group-hover/img:scale-105"
                       />
 
                       {/* Floating Micro-Badge */}
                       <div className="relative z-10 space-y-1">
                         <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-amber-400 text-slate-950 shadow-xs">
-                          Critical Need
+                          {knowHoverItem === 'about' ? 'Our Heritage' : 'Critical Need'}
                         </span>
                         <p className="text-white text-xs font-semibold leading-snug drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] font-sans m-0">
-                          Eliminating Begging &amp; Abandonment
+                          {knowHoverItem === 'about' ? 'Dedicated to Sacred Care Since 2015' : 'Eliminating Begging & Abandonment'}
                         </p>
                         <p className="text-white text-[10px] leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] font-sans m-0">
                           Holy Vrindavan &amp; Radhakund
@@ -182,17 +196,49 @@ export const Header: React.FC<HeaderProps> = () => {
                       </div>
                     </div>
 
-                    {/* Right Side: Need & Urgency Subnav Card with Zero Overflow */}
-                    <div className="col-span-7 flex flex-col justify-center py-0.5 pr-0.5">
+                    {/* Right Side: About Us & Need & Urgency Subnav Cards */}
+                    <div className="col-span-7 flex flex-col justify-center gap-2.5 py-0.5 pr-0.5">
                       
-                      {/* Subnav Item: Need & Urgency */}
+                      {/* Subnav Item 1: About Us */}
+                      <Link
+                        to="/about"
+                        onMouseEnter={() => setKnowHoverItem('about')}
+                        onClick={() => setAboutDropdownOpen(false)}
+                        className={`p-3 rounded-xl transition-all duration-200 flex items-start gap-3 group/item border ${
+                          knowHoverItem === 'about'
+                            ? 'bg-blue-50/90 border-blue-200/90 shadow-xs'
+                            : 'bg-slate-50/60 border-transparent hover:bg-blue-50/60'
+                        }`}
+                      >
+                        <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover/item:scale-110 shadow-xs bg-blue-100 text-[#003896]">
+                          <Heart className="w-4 h-4 stroke-[1.5]" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between gap-1">
+                            <h5 className="text-[13.5px] font-bold font-sans m-0 transition-colors text-slate-900 group-hover/item:text-[#003896]">
+                              About Us
+                            </h5>
+                            <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-0 group-hover/item:opacity-100 group-hover/item:translate-x-1 transition-all" />
+                          </div>
+                          <p className="text-[11.5px] leading-snug font-sans m-0 pt-1 break-words line-clamp-2 max-w-full text-[#444444]">
+                            Our storyline, trustees, statutory transparency &amp; Vrindavan team.
+                          </p>
+                        </div>
+                      </Link>
+
+                      {/* Subnav Item 2: Need & Urgency */}
                       <Link
                         to="/need-and-urgency"
+                        onMouseEnter={() => setKnowHoverItem('urgency')}
                         onClick={() => setAboutDropdownOpen(false)}
-                        className="p-3.5 rounded-xl transition-all duration-200 flex items-start gap-3 group/item border bg-amber-50/90 border-amber-200/90 hover:bg-amber-100/80 shadow-xs"
+                        className={`p-3 rounded-xl transition-all duration-200 flex items-start gap-3 group/item border ${
+                          knowHoverItem === 'urgency'
+                            ? 'bg-amber-50/90 border-amber-200/90 shadow-xs'
+                            : 'bg-slate-50/60 border-transparent hover:bg-amber-50/60'
+                        }`}
                       >
                         <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover/item:scale-110 shadow-xs bg-amber-100 text-[#d97706]">
-                          <AlertCircle className="w-4 h-4 stroke-[1]" />
+                          <AlertCircle className="w-4 h-4 stroke-[1.5]" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-1">
