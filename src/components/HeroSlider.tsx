@@ -69,11 +69,12 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
           }`}
       >
         {/* Background Video of Mothers */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden bg-slate-100">
+        <div className="absolute inset-0 w-full h-full overflow-hidden bg-slate-950">
           <video
             ref={videoRef1}
             src="/videos/yoganand.mp4"
-            poster="/images/hero-slide2.jpg"
+            poster="/images/hero-aarogyavardhan-mothers.jpg?v=3"
+            preload="auto"
             autoPlay
             muted
             playsInline
@@ -311,8 +312,8 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
             />
           ) : (
             <div
-              className="absolute inset-0 w-full h-full bg-cover bg-[position:center_top] bg-no-repeat brightness-[1.12]"
-              style={{ backgroundImage: "url('/images/documentary-poster.jpg')" }}
+              className="absolute inset-0 w-full h-full bg-cover bg-[position:center_20%] bg-no-repeat brightness-[1.12]"
+              style={{ backgroundImage: "url('/images/vision-impact-mata.jpg')" }}
             />
           )}
         </div>
