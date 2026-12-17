@@ -123,13 +123,13 @@ export const PashuSevaPage: React.FC<PashuSevaPageProps> = ({ onOpenDonate }) =>
 
   return (
     <div className="bg-white min-h-screen text-[#18181b]">
-      {/* 1. Hero Section — Theme Golden Yellow Banner with Single Cow-Feeding Photo */}
+      {/* 1. Hero Section — Theme Golden Yellow Banner with Clear Pashu Seva Photo */}
       <section className="relative w-full bg-[#facc15] text-[#0f172a] overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-14 min-h-[450px] lg:min-h-[500px] flex items-center">
         <div className="hidden lg:block absolute inset-y-0 right-0 w-[52%] pointer-events-none bg-transparent overflow-hidden">
           <img
-            src="/images/pashu-feeding-cow-center.jpg"
-            alt="Yogananda Trust sevak hand-feeding a calf in Vrindavan"
-            className="w-full h-full object-cover object-[center_32%] pl-24 xl:pl-28"
+            src="/images/hero-pashu-fed.jpg"
+            alt="Yogananda Trust sevak hand-feeding hungry street animals along a Vrindavan lane"
+            className="w-full h-full object-cover object-[68%_28%] pl-20 xl:pl-24"
           />
 
           <svg
@@ -174,11 +174,11 @@ export const PashuSevaPage: React.FC<PashuSevaPageProps> = ({ onOpenDonate }) =>
                 </div>
               </div>
 
-              <div className="lg:hidden relative rounded-2xl overflow-hidden shadow-xl h-[320px] sm:h-[380px] border-4 border-[#eab308]">
+              <div className="lg:hidden relative rounded-2xl overflow-hidden shadow-xl h-[300px] sm:h-[360px] border-4 border-[#eab308]">
                 <img
-                  src="/images/pashu-feeding-cow-center.jpg"
-                  alt="Yogananda Trust sevak hand-feeding a calf in Vrindavan"
-                  className="w-full h-full object-cover object-[center_32%]"
+                  src="/images/hero-pashu-fed.jpg"
+                  alt="Yogananda Trust sevak hand-feeding hungry street animals along a Vrindavan lane"
+                  className="w-full h-full object-cover object-[65%_28%]"
                 />
               </div>
             </div>

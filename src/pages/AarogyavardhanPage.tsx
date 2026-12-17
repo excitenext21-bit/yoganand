@@ -224,9 +224,9 @@ export const AarogyavardhanPage: React.FC<AarogyavardhanPageProps> = ({
       <section className="relative w-full bg-[#facc15] text-[#0f172a] overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-14 min-h-[450px] lg:min-h-[500px] flex items-center">
         <div className="hidden lg:block absolute inset-y-0 right-0 w-[52%] pointer-events-none bg-transparent overflow-hidden">
           <img
-            src="/images/hero-aarogyavardhan-healed.jpg"
-            alt="Trust health worker checking an elderly mother's blood pressure under Aarogyavardhan"
-            className="w-full h-full object-cover object-[62%_22%] pl-20 xl:pl-24"
+            src="/images/aarogyavardhan-hospital-hero.jpg?v=2"
+            alt="Trust nurse caring for an elderly mother beside a hospital bed with blood pressure monitor under Aarogyavardhan"
+            className="w-full h-full object-cover object-[center_14%] pl-20 xl:pl-24"
           />
 
           <svg
@@ -271,9 +271,9 @@ export const AarogyavardhanPage: React.FC<AarogyavardhanPageProps> = ({
 
               <div className="lg:hidden relative rounded-2xl overflow-hidden shadow-xl h-[300px] sm:h-[360px] border-4 border-[#eab308]">
                 <img
-                  src="/images/hero-aarogyavardhan-healed.jpg"
-                  alt="Trust health worker checking an elderly mother's blood pressure under Aarogyavardhan"
-                  className="w-full h-full object-cover object-[68%_22%]"
+                  src="/images/aarogyavardhan-hospital-hero.jpg?v=2"
+                  alt="Trust nurse caring for an elderly mother beside a hospital bed with blood pressure monitor under Aarogyavardhan"
+                  className="w-full h-full object-cover object-[center_14%]"
                 />
               </div>
             </div>

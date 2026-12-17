@@ -404,30 +404,13 @@ export const DonatePage: React.FC<DonatePageProps> = ({ onAddDonorRecord }) => {
 
   return (
     <div className="bg-white min-h-screen text-[#18181b]">
-      {/* 1. Hero Section — Seamless Editorial Banner with High-Res Trust Facebook Photo */}
-      <section className="relative w-full bg-[#F4F6FA] text-[#0f172a] overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-14 min-h-[450px] lg:min-h-[500px] flex items-center border-b border-blue-100/70">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage:
-              'radial-gradient(ellipse 65% 75% at 15% 20%, rgba(250, 204, 21, 0.24), transparent 65%), radial-gradient(ellipse 55% 70% at 45% 88%, rgba(0, 56, 150, 0.10), transparent 60%)',
-          }}
-        />
-
-        <div
-          className="hidden lg:block absolute inset-y-0 right-0 w-[56%] pointer-events-none overflow-hidden"
-          style={{
-            maskImage:
-              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, rgba(0,0,0,0.92) 38%, black 56%)',
-            WebkitMaskImage:
-              'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, rgba(0,0,0,0.92) 38%, black 56%)',
-          }}
-        >
+      {/* 1. Hero Section — Seamless Sunlit Marigold Watercolor Banner with Clear Framing */}
+      <section className="relative w-full bg-[#fdf9ee] text-[#0f172a] overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-14 min-h-[450px] lg:min-h-[500px] flex items-center border-b border-amber-200/70">
+        <div className="hidden lg:block absolute inset-0 pointer-events-none overflow-hidden">
           <img
-            src="/images/donate-hero-fb.jpg"
-            alt="Smiling Vrindavan mother receiving monthly seva ration from Yogananda Trust sevak"
-            className="w-full h-full object-cover object-[center_20%]"
+            src="/images/donate-hero-watercolor.jpg"
+            alt="Smiling elderly mother in yellow saree with QR ID card and Trust sevak holding ration & cooking oil"
+            className="w-full h-full object-cover object-[right_top]"
           />
         </div>
 
@@ -458,11 +441,11 @@ export const DonatePage: React.FC<DonatePageProps> = ({ onAddDonorRecord }) => {
                 </div>
               </div>
 
-              <div className="lg:hidden relative rounded-2xl overflow-hidden shadow-xl h-[300px] sm:h-[360px] border-2 border-white">
+              <div className="lg:hidden relative rounded-2xl overflow-hidden shadow-xl h-[300px] sm:h-[360px] border-2 border-amber-200/80">
                 <img
-                  src="/images/donate-hero-fb.jpg"
-                  alt="Smiling Vrindavan mother receiving monthly seva ration from Yogananda Trust sevak"
-                  className="w-full h-full object-cover object-[center_18%]"
+                  src="/images/donate-hero-watercolor-mobile.jpg"
+                  alt="Smiling elderly mother in yellow saree with QR ID card and Trust sevak holding ration & cooking oil"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
             </div>
