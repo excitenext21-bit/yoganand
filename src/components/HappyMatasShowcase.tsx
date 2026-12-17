@@ -36,7 +36,7 @@ const video1: MataPhotoItem = {
 
 const video2: MataPhotoItem = {
   id: 'v2',
-  name: 'Devotional Kirtan by Revered Matas',
+  name: 'Devotional Kirtan by Revered Mothers',
   image: '/images/trust_matas/bhakti_manaa_maa.jpg',
   tag: 'Daily Kirtan',
   isVideo: true,
@@ -61,22 +61,22 @@ const video4: MataPhotoItem = {
   videoSrc: '/videos/gallery-video-4.mp4',
 };
 
-// 14 Authentic Photos of Matas directly from yoganandatrust.org
+// 14 Authentic Photos of Mothers directly from yoganandatrust.org
 const photoPool: MataPhotoItem[] = [
   { id: 'p1', name: 'Aalo Maa', image: '/images/trust_matas/aalo_maa.jpg', tag: 'Vrindavan' },
   { id: 'p2', name: 'Anupama Maa', image: '/images/trust_matas/anupama_maa.jpg', tag: 'Aarogyavardhan' },
   { id: 'p3', name: 'Bhakti Manaa Maa', image: '/images/trust_matas/bhakti_manaa_maa.jpg', tag: 'Matri Seva' },
   { id: 'p4', name: 'Deepa Maa', image: '/images/trust_matas/deepa_maa.jpg', tag: 'Sanctuary' },
-  { id: 'p5', name: 'Mata Radha Rani', image: '/images/trust_matas/mata_b1.jpg', tag: 'Active Aging' },
-  { id: 'p6', name: 'Mata Yashoda Dasi', image: '/images/trust_matas/mata_b2.jpg', tag: 'Devotion' },
-  { id: 'p7', name: 'Mata Kamla Devi', image: '/images/trust_matas/mata_b3.jpg', tag: 'Ashram Life' },
-  { id: 'p8', name: 'Mata Malati Dasi', image: '/images/trust_matas/mata_b4.jpg', tag: 'Daily Care' },
-  { id: 'p9', name: 'Mata Savitri', image: '/images/trust_matas/mata_b5.jpg', tag: 'Sisterhood' },
-  { id: 'p10', name: 'Mata Parvati', image: '/images/trust_matas/mata_b6.jpg', tag: 'Peace & Dignity' },
-  { id: 'p11', name: 'Mata Annapurna', image: '/images/trust_matas/mata_b7.jpg', tag: 'Morning Prayers' },
-  { id: 'p12', name: 'Mata Subhadra', image: '/images/trust_matas/mata_ration_seva.jpg', tag: 'Ration Seva' },
-  { id: 'p13', name: 'Mata Jamuna', image: '/images/trust_matas/mata_feeding_seva.jpg', tag: 'Annapurna Seva' },
-  { id: 'p14', name: 'Mata Devaki', image: '/images/matriseva-ashram-hero-new.jpg', tag: 'Monthly Stipend' },
+  { id: 'p5', name: 'Maa Radha Rani', image: '/images/trust_matas/mata_b1.jpg', tag: 'Active Aging' },
+  { id: 'p6', name: 'Maa Yashoda Dasi', image: '/images/trust_matas/mata_b2.jpg', tag: 'Devotion' },
+  { id: 'p7', name: 'Maa Kamla Devi', image: '/images/trust_matas/mata_b3.jpg', tag: 'Ashram Life' },
+  { id: 'p8', name: 'Maa Malati Dasi', image: '/images/trust_matas/mata_b4.jpg', tag: 'Daily Care' },
+  { id: 'p9', name: 'Maa Savitri', image: '/images/trust_matas/mata_b5.jpg', tag: 'Sisterhood' },
+  { id: 'p10', name: 'Maa Parvati', image: '/images/trust_matas/mata_b6.jpg', tag: 'Peace & Dignity' },
+  { id: 'p11', name: 'Maa Annapurna', image: '/images/trust_matas/mata_b7.jpg', tag: 'Morning Prayers' },
+  { id: 'p12', name: 'Maa Subhadra', image: '/images/trust_matas/mata_ration_seva.jpg', tag: 'Ration Seva' },
+  { id: 'p13', name: 'Maa Jamuna', image: '/images/trust_matas/mata_feeding_seva.jpg', tag: 'Annapurna Seva' },
+  { id: 'p14', name: 'Maa Devaki', image: '/images/matriseva-ashram-hero-new.jpg', tag: 'Monthly Stipend' },
 ];
 
 const MOTIVATIONAL_SEVA_QUOTES: string[] = [
@@ -398,14 +398,14 @@ export const HappyMatasShowcase: React.FC<HappyMatasShowcaseProps> = ({
             style={{ fontSize: '24px' }}
             className="!text-[24px] font-normal tracking-[-0.015em] text-[#18181b] leading-snug m-0 font-heading"
           >
-            Trusted by Matas
+            Trusted by Mothers
             <br />
             <span className="text-[#71717a] font-normal">from across the nation</span>
           </h2>
 
           {/* Subtitle */}
           <p className="mt-3 text-[#71717a] text-xs sm:text-sm leading-relaxed max-w-md mx-auto">
-            Learn why vulnerable Matas trust our sacred seva to complete their journeys with health, dignity, and peace.
+            Learn why vulnerable Mothers trust our sacred seva to complete their journeys with health, dignity, and peace.
           </p>
 
           {/* Pill CTA Button matching About Us style */}
@@ -422,7 +422,7 @@ export const HappyMatasShowcase: React.FC<HappyMatasShowcaseProps> = ({
           <div className="mt-5 sm:mt-6 min-h-[54px] flex items-center justify-center px-2">
             <p
               onClick={() => onOpenDonate?.('indian')}
-              title="Click to support a Mata today"
+              title="Click to support a Mother today"
               style={{ fontFamily: "'Fraunces', Georgia, serif" }}
               className={`max-w-lg mx-auto text-[15px] sm:text-[17px] italic text-[#52525b] hover:text-[#e65100] leading-relaxed cursor-pointer select-none transition-all duration-500 ease-in-out ${isQuoteVisible
                 ? 'opacity-100 translate-y-0 scale-100'

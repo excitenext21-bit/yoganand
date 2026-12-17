@@ -11,7 +11,7 @@ export const EmotionalImpactSection: React.FC<EmotionalImpactSectionProps> = ({ 
       id: 'rations',
       figure: '3.34 Lacs',
       title: 'Widow Mothers Fed Through Monthly Ration Distribution',
-      subtitle: 'Nutritious staple flour, rice, pulses, cooking oil, and dignity delivered to elderly Matas across Vrindavan & Radhakund.',
+      subtitle: 'Nutritious staple flour, rice, pulses, cooking oil, and dignity delivered to elderly Mothers across Vrindavan & Radhakund.',
       quote: '“I haven’t had to sleep on an empty stomach a single night since they found me.”',
       icon: Utensils,
       color: 'from-amber-500/20 via-amber-500/10 to-transparent',
@@ -66,10 +66,10 @@ export const EmotionalImpactSection: React.FC<EmotionalImpactSectionProps> = ({ 
       subtitle: 'Devoted caregivers visiting lonely ashram rooms daily to dress wounds, listen to forgotten stories, and reassure them that they are loved.',
       quote: '“They don’t just bring help; they sit beside me and hold my hand.”',
       icon: Home,
-      color: 'from-emerald-500/20 via-emerald-500/10 to-transparent',
-      borderColor: 'border-emerald-400/40',
-      tagColor: 'text-emerald-300 bg-emerald-500/15 border-emerald-400/30',
-      numColor: 'text-emerald-400',
+      color: 'from-[#003896] via-[#003896] to-transparent',
+      borderColor: 'border-[#003896]',
+      tagColor: 'text-[#FACC15] bg-[#003896] border-[#003896]',
+      numColor: 'text-[#FACC15]',
       program: 'Bedside Caregiver & Home Visit Seva'
     }
   ];
@@ -93,11 +93,11 @@ export const EmotionalImpactSection: React.FC<EmotionalImpactSectionProps> = ({ 
             style={{ fontSize: '24px' }}
             className="!text-[24px] font-normal tracking-[-0.015em] text-white font-heading leading-snug m-0"
           >
-            Every number is an abandoned Mata who was never left alone
+            Every number is an abandoned Mother who was never left alone
           </h2>
 
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans">
-            When families cast them out and the world turned away, your compassion stepped in as their guardian. Behind every ration bag, free eye surgery, and gentle home visit is a sacred prayer of gratitude from a Mata who found family again in holy Vrindavan.
+            When families cast them out and the world turned away, your compassion stepped in as their guardian. Behind every ration bag, free eye surgery, and gentle home visit is a sacred prayer of gratitude from a Mother who found family again in holy Vrindavan.
           </p>
         </div>
 

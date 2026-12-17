@@ -1,51 +1,86 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Utensils, Milk, Stethoscope, Eye, Home } from 'lucide-react';
-import { 
-  AshramSanctuaryGraphic, 
-  SustenanceNourishmentGraphic, 
-  HealthcareSurgeriesGraphic 
-} from './DifferenceGraphics';
+import { Utensils, Milk, Stethoscope, Eye, Home, ArrowRight, RotateCw, Building2, HeartPulse } from 'lucide-react';
 
 interface HowWeMakeDifferenceProps {
   onOpenDonate?: (portalType: 'indian' | 'foreign', programName?: string) => void;
 }
 
-export const HowWeMakeDifference: React.FC<HowWeMakeDifferenceProps> = () => {
+interface FlipCardItem {
+  id: string;
+  title: string;
+  frontNeed: string;
+  backHelp: string;
+  image: string;
+  imageClass?: string;
+  donateProgram: string;
+  BackIcon: React.FC<{ className?: string }>;
+}
+
+const FLIP_CARDS: FlipCardItem[] = [
+  {
+    id: 'ashrams',
+    title: 'Build & Support Ashrams',
+    frontNeed: 'Most widows in Vrindavan cannot afford rent and live alone in small, unhygienic rooms.',
+    backHelp: 'The most infirm live in our 4 ashrams with 24/7 care. Others get home visits twice a week and help with rent when needed.',
+    image: '/images/need-shelter.jpg',
+    imageClass: 'scale-[1.25] origin-bottom',
+    donateProgram: 'Matri Seva Ashram (Shelter & Care)',
+    BackIcon: Building2
+  },
+  {
+    id: 'sustenance',
+    title: 'Provide Essential Sustenance',
+    frontNeed: 'A widow singing two shifts in a bhajan ashram earns at most ₹18 a day.',
+    backHelp: 'Daily milk and vegetables, and a monthly ration of atta, rice, pulses, oil and essentials.',
+    image: '/images/need-nutrition.jpg',
+    donateProgram: 'Matri Seva Community',
+    BackIcon: Utensils
+  },
+  {
+    id: 'healthcare',
+    title: 'Healthcare & Surgeries',
+    frontNeed: 'Many live with TB, asthma, cataract, joint problems and other illnesses, with no way to pay for treatment.',
+    backHelp: 'Free OPD, medicines, tests, surgeries and hospital care, with bedside attendants and 2 ambulances.',
+    image: '/images/need-healthcare.jpg',
+    donateProgram: 'Aarogyavardhan (Free Eye & Hospital Surgeries)',
+    BackIcon: HeartPulse
+  }
+];
+
+export const HowWeMakeDifference: React.FC<HowWeMakeDifferenceProps> = ({ onOpenDonate }) => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
 
-  // Trigger circular center-out reveal & counter animation on load / scroll into view
   useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
+    const el = sectionRef.current;
+    if (!el) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          timer = setTimeout(() => {
-            setIsVisible(true);
-          }, 80);
+          setIsVisible(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.18 }
+      { threshold: 0.04 }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
+    observer.observe(el);
+    // Fallback in case section is already in viewport on initial render
+    const fallback = setTimeout(() => setIsVisible(true), 600);
     return () => {
       observer.disconnect();
-      clearTimeout(timer);
+      clearTimeout(fallback);
     };
   }, []);
 
-  // Smooth cubic ease-out counter hook
   const useCountUp = (target: number, decimals: number = 2) => {
-    const [count, setCount] = useState(0);
+    const [count, setCount] = useState(target);
 
     useEffect(() => {
       if (!isVisible) return;
-      const duration = 1600; // ms
+      const duration = 1200;
       const startTime = performance.now();
 
       const animate = (now: number) => {
@@ -79,234 +114,216 @@ export const HowWeMakeDifference: React.FC<HowWeMakeDifferenceProps> = () => {
       id: 'rations',
       num: count1.toFixed(2),
       unit: 'Lacs',
-      title: 'Monthly Rations',
-      desc: 'Flour, rice, lentils & pure cooking oil.',
+      desc: 'widow mothers fed through monthly ration distribution',
       icon: Utensils
     },
     {
       id: 'milk',
       num: count2.toFixed(2),
       unit: 'Lacs',
-      title: 'Milk & Vegetables',
-      desc: 'Fresh cow milk & greens delivered daily.',
+      desc: 'units of milk and vegetables distributed',
       icon: Milk
     },
     {
       id: 'medical',
       num: count3.toFixed(2),
       unit: 'Lacs',
-      title: 'Free Healthcare',
-      desc: 'Doctor clinics & chronic prescription medicines.',
+      desc: 'medical assistance given free of cost',
       icon: Stethoscope
     },
     {
       id: 'surgeries',
       num: count4.toFixed(2),
       unit: 'Lacs',
-      title: 'Surgeries & Sight',
-      desc: 'Cataract lens implants & hospital surgeries.',
+      desc: 'free surgeries, transplants and hospitalisations',
       icon: Eye
     },
     {
       id: 'bedside',
       num: count5.toFixed(2),
       unit: 'Lacs',
-      title: 'Bedside Seva',
-      desc: 'Compassionate home visits & spiritual companionship.',
+      desc: 'home visits',
       icon: Home
     }
   ];
 
+  const toggleFlip = (id: string) => {
+    setFlippedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
-    <section 
+    <section
       id="how-we-make-a-difference"
       ref={sectionRef}
-      className="w-full relative overflow-hidden bg-[#f8fafc]"
+      className="w-full relative overflow-hidden bg-[#F4F6FA]"
     >
-      {/* Circular Center-Out Reveal Wrapper: Opens from a circle at the exact center to fill the complete section */}
       <div
-        className="w-full bg-[#405527] py-5 sm:py-7 lg:py-6 px-0 text-white overflow-hidden relative lg:min-h-screen lg:flex lg:flex-col lg:justify-center"
-        style={{
-          background: 'radial-gradient(circle at 50% 50%, #49632d 0%, #405527 65%, #364820 100%)',
-          clipPath: isVisible ? 'circle(150% at 50% 50%)' : 'circle(0% at 50% 50%)',
-          WebkitClipPath: isVisible ? 'circle(150% at 50% 50%)' : 'circle(0% at 50% 50%)',
-          transition: 'clip-path 1.45s cubic-bezier(0.22, 1, 0.36, 1), -webkit-clip-path 1.45s cubic-bezier(0.22, 1, 0.36, 1)',
-          willChange: 'clip-path'
-        }}
+        className="w-full text-[#18181b] overflow-hidden relative bg-[#F5F5F2]"
       >
-        <div
-          className="w-full px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto flex flex-col justify-between space-y-4 sm:space-y-5 lg:space-y-6"
-          style={{
-            transform: isVisible ? 'scale(1)' : 'scale(0.9)',
-            opacity: isVisible ? 1 : 0,
-            transition: 'transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.08s, opacity 0.85s ease-out 0.08s'
-          }}
-        >
-        
-        {/* =========================================================================
-            HEADER: White Heading + 1-Line Impact Philosophy (No top eyebrow)
-            ========================================================================= */}
-        <div className="text-center max-w-3xl mx-auto space-y-1 relative -translate-y-4 sm:-translate-y-6 lg:-translate-y-8">
-          <h2 
-            style={{ fontSize: '24px' }}
-            className="!text-[24px] font-normal tracking-[-0.015em] !text-white font-heading m-0 leading-tight"
-          >
-            How we make a difference?
-          </h2>
+        {/* Viewport-fitted Top Block: Header + 3 Flip Cards */}
+        <div className="w-full px-6 sm:px-10 max-w-6xl mx-auto py-12 sm:py-14 lg:min-h-[calc(100dvh-72px)] lg:flex lg:flex-col lg:justify-center space-y-8 sm:space-y-10">
 
-          <p className="text-[#d4e3cb] text-xs sm:text-[13px] font-sans font-normal leading-relaxed m-0 max-w-xl mx-auto">
-            A decade of sacred seva in holy Vrindavan — transforming acute vulnerability into lifelong dignity, food & healthcare.
-          </p>
-        </div>
-
-        {/* =========================================================================
-            3 PILLARS: Icons & Graphics matched to heading names, 18px font size (50% reduction)
-            ========================================================================= */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 items-center w-full">
-          
-          {/* Pillar 1: Build & Support Ashrams -> Handmade Animated Ashram Sanctuary Graphic */}
-          <div className="flex flex-col items-center text-center space-y-2.5">
-            <div className="space-y-1 max-w-sm">
-              <h3 
-                className="!text-white tracking-tight leading-snug m-0 font-heading"
-                style={{ 
-                  color: '#ffffff',
-                  fontFamily: "'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-                  fontSize: '18px',
-                  fontWeight: 400,
-                  lineHeight: '1.3'
-                }}
-              >
-                Build & Support Ashrams
-              </h3>
-              <p className="text-[#e2edd9] text-xs sm:text-[12.5px] leading-relaxed font-sans m-0">
-                Safe residential ashram sanctuaries providing 24/7 loving care, warm bedding, and spiritual peace for destitute elderly mothers.
-              </p>
-            </div>
-
-            {/* Handmade Animated Ashram Sanctuary Graphic */}
-            <div className="pt-0.5 flex items-center justify-center">
-              <AshramSanctuaryGraphic className="w-20 h-20 sm:w-22 sm:h-22 lg:w-24 lg:h-24" />
-            </div>
+          {/* Header */}
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <h2
+              style={{ fontSize: '24px', color: '#18181b' }}
+              className="!text-[24px] sm:!text-[26px] font-normal tracking-[-0.02em] !text-[#18181b] leading-snug font-heading m-0"
+            >
+              How we make a difference
+            </h2>
+            <p className="text-slate-600 text-[16px] font-sans font-normal leading-relaxed m-0 max-w-xl mx-auto">
+              The urgent need in Vrindavan and how our trust serves every mother.
+            </p>
           </div>
 
-          {/* Pillar 2: Provide Essential Sustenance -> Handmade Animated Annapurna Graphic */}
-          <div className="flex flex-col items-center text-center space-y-2.5">
-            {/* Handmade Animated Annapurna Sustenance Graphic */}
-            <div className="pb-0.5 flex items-center justify-center">
-              <SustenanceNourishmentGraphic className="w-20 h-20 sm:w-22 sm:h-22 lg:w-24 lg:h-24" />
-            </div>
-
-            <div className="space-y-1 max-w-sm">
-              <h3 
-                className="!text-white tracking-tight leading-snug m-0 font-heading"
-                style={{ 
-                  color: '#ffffff',
-                  fontFamily: "'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-                  fontSize: '18px',
-                  fontWeight: 400,
-                  lineHeight: '1.3'
-                }}
-              >
-                Provide Essential Sustenance
-              </h3>
-              <p className="text-[#e2edd9] text-xs sm:text-[12.5px] leading-relaxed font-sans m-0">
-                Daily fresh sattvic meals, door-to-door monthly ration kits, and pure cow milk to over 1,200 mothers living across Vrindavan.
-              </p>
-            </div>
-          </div>
-
-          {/* Pillar 3: Healthcare & Surgeries -> Handmade Animated Healthcare & Vision Graphic */}
-          <div className="flex flex-col items-center text-center space-y-2.5">
-            <div className="space-y-1 max-w-sm">
-              <h3 
-                className="!text-white tracking-tight leading-snug m-0 font-heading"
-                style={{ 
-                  color: '#ffffff',
-                  fontFamily: "'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-                  fontSize: '18px',
-                  fontWeight: 400,
-                  lineHeight: '1.3'
-                }}
-              >
-                Healthcare & Surgeries
-              </h3>
-              <p className="text-[#e2edd9] text-xs sm:text-[12.5px] leading-relaxed font-sans m-0">
-                Free doctor consultations, chronic prescription medicines, and sponsored cataract surgeries restoring sight and independence.
-              </p>
-            </div>
-
-            {/* Handmade Animated Healthcare & Vision Surgery Graphic */}
-            <div className="pt-0.5 flex items-center justify-center">
-              <HealthcareSurgeriesGraphic className="w-20 h-20 sm:w-22 sm:h-22 lg:w-24 lg:h-24" />
-            </div>
-          </div>
-
-        </div>
-
-        {/* =========================================================================
-            BOTTOM STRIP: Eyebrow 'OUR IMPACT' + 5 Sleek Impact Metrics Joined with 1px Right Partition
-            ========================================================================= */}
-        <div className="pt-4 sm:pt-5 border-t border-white/20">
-          {/* Eyebrow: OUR IMPACT */}
-          <div className="flex items-center justify-center gap-3 mb-3 sm:mb-3.5">
-            <div className="w-8 h-[1px] bg-white/40"></div>
-            <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.24em] font-semibold text-white/90 font-sans">
-              OUR IMPACT
-            </span>
-            <div className="w-8 h-[1px] bg-white/40"></div>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-0 w-full items-stretch">
-            {stats.map((stat, idx) => {
-              const IconComp = stat.icon;
+          {/* 3 Interactive Flip Cards (Inset Photo + Bottom Title & Circular Arrow) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 w-full">
+            {FLIP_CARDS.map((card) => {
+              const isFlipped = Boolean(flippedIds[card.id]);
+              const BackIcon = card.BackIcon;
               return (
-                <div 
-                  key={stat.id}
-                  className={`px-3 sm:px-4 lg:px-5 py-2.5 flex flex-col justify-between space-y-2 transition-colors ${
-                    idx === stats.length - 1 ? 'border-r-0' : 'border-r border-white/20'
-                  }`}
+                <div
+                  key={card.id}
+                  onClick={() => toggleFlip(card.id)}
+                  onMouseEnter={() => setFlippedIds((prev) => ({ ...prev, [card.id]: true }))}
+                  onMouseLeave={() => setFlippedIds((prev) => ({ ...prev, [card.id]: false }))}
+                  className="group h-[390px] sm:h-[405px] cursor-pointer select-none"
+                  style={{ perspective: '1400px' }}
                 >
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-md bg-white/10 flex items-center justify-center text-white shrink-0">
-                        <IconComp className="w-3.5 h-3.5 stroke-[1] text-white" />
+                  <div
+                    className="relative w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    style={{
+                      transformStyle: 'preserve-3d',
+                      transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)'
+                    }}
+                  >
+                    {/* FRONT: Yellow Frame + Inset Rounded Photo + Bottom Title & Navy Circle Arrow */}
+                    <div
+                      className="absolute inset-0 rounded-[20px] bg-[#FACC15] p-1.5 border border-[#eab308] shadow-md flex flex-col justify-between"
+                      style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+                    >
+                      {/* Inset Rounded Photo with Front Need Text overlaid at bottom */}
+                      <div className="relative flex-1 w-full rounded-[15px] overflow-hidden">
+                        <img
+                          src={card.image}
+                          alt={card.title}
+                          className={`w-full h-full object-cover object-[center_15%] transition-transform duration-700 ${card.imageClass || 'group-hover:scale-105'}`}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                        <p className="absolute bottom-3.5 left-3.5 right-3.5 text-[16px] text-white font-sans leading-snug m-0 drop-shadow-sm">
+                          {card.frontNeed}
+                        </p>
                       </div>
+
+                      {/* Bottom Yellow Bar: Title + Circular Navy Arrow */}
+                      <div className="px-2.5 pt-2.5 pb-1.5 flex items-center justify-between gap-2">
+                        <h3
+                          style={{ fontWeight: 400 }}
+                          className="text-[16px] sm:text-[17px] font-normal text-[#18181b] font-heading m-0 leading-snug whitespace-nowrap truncate"
+                        >
+                          {card.title}
+                        </h3>
+                        <span className="w-9 h-9 rounded-full bg-white text-[#18181b] flex items-center justify-center shrink-0 shadow-xs transition-transform duration-300 group-hover:scale-105">
+                          <ArrowRight className="w-4 h-4" />
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* BACK: On Hover / Tap — Light Grey (#F4F6FA) Card with How We Help */}
+                    <div
+                      className="absolute inset-0 rounded-[20px] overflow-hidden bg-[#F4F6FA] text-[#18181b] border border-[#003896]/15 shadow-xl p-5 flex flex-col justify-between"
+                      style={{
+                        backfaceVisibility: 'hidden',
+                        WebkitBackfaceVisibility: 'hidden',
+                        transform: 'rotateY(180deg)'
+                      }}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="px-3 py-1 rounded-full bg-[#FACC15] text-[#18181b] text-[11px] font-bold uppercase tracking-wider">
+                          How We Help
+                        </span>
+                        <RotateCw className="w-4 h-4 text-[#003896]" />
+                      </div>
+
+                      <div className="flex flex-col items-center text-center space-y-2.5 my-auto py-2">
+                        <BackIcon className="w-11 h-11 text-[#003896] stroke-[1.5]" />
+                        <h3
+                          style={{ fontWeight: 400 }}
+                          className="text-lg sm:text-xl font-normal text-[#003896] font-heading m-0 leading-snug"
+                        >
+                          {card.title}
+                        </h3>
+                        <p className="text-[16px] text-slate-700 font-sans leading-relaxed m-0">
+                          {card.backHelp}
+                        </p>
+                      </div>
+
+                      <div className="pt-2.5 border-t border-[#003896]/15 flex justify-center">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenDonate?.('indian', card.donateProgram);
+                          }}
+                          className="btn-donate text-[13px] font-semibold cursor-pointer"
+                        >
+                          <span>Support This Seva (80G)</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* OUR IMPACT (At the bottom of How we make a difference) */}
+          <div className="pt-8 sm:pt-10 w-full">
+            <div className="flex items-center justify-center gap-3 mb-5">
+              <div className="w-10 h-[1px] bg-[#003896]/50"></div>
+              <span className="text-xs uppercase tracking-[0.24em] font-bold text-[#003896] font-sans">
+                OUR IMPACT
+              </span>
+              <div className="w-10 h-[1px] bg-[#003896]/50"></div>
+            </div>
+
+            <div className="rounded-2xl bg-[#003896] border border-[#002878] overflow-hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-white/20 w-full items-stretch shadow-lg">
+              {stats.map((stat) => {
+                const IconComp = stat.icon;
+                return (
+                  <div
+                    key={stat.id}
+                    className="px-5 py-4 sm:py-5 flex flex-col justify-start space-y-2.5"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <IconComp className="w-5 h-5 text-[#FACC15] shrink-0" />
                       <div className="flex items-baseline gap-1">
-                        <span 
-                          style={{ color: '#ffffff' }}
-                          className="text-xl sm:text-2xl lg:text-[24px] font-light tracking-tight !text-white font-heading"
+                        <span
+                          style={{ color: '#FACC15' }}
+                          className="text-2xl sm:text-[26px] font-bold tracking-tight !text-[#FACC15] font-heading"
                         >
                           {stat.num}
                         </span>
-                        <span 
+                        <span
                           style={{ color: '#ffffff' }}
-                          className="text-xs font-semibold !text-white font-sans opacity-90"
+                          className="text-xs font-semibold !text-white font-sans"
                         >
                           {stat.unit}
                         </span>
                       </div>
                     </div>
 
-                    <div 
+                    <p
                       style={{ color: '#ffffff' }}
-                      className="text-xs font-semibold !text-white tracking-wide font-sans m-0 truncate"
+                      className="!text-white/90 text-[16px] leading-snug font-sans m-0 pt-2 border-t border-white/15"
                     >
-                      {stat.title}
-                    </div>
+                      {stat.desc}
+                    </p>
                   </div>
-
-                  <p 
-                    style={{ color: '#ffffff' }}
-                    className="!text-white/80 text-[11px] leading-snug font-sans m-0 truncate pt-1 border-t border-white/10"
-                  >
-                    {stat.desc}
-                  </p>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
-        </div>
 
         </div>
       </div>

@@ -1,5 +1,15 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, X, Calendar, Clock, User } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  X,
+  Calendar,
+  Clock,
+  User,
+  FileText,
+  Download,
+  ExternalLink,
+} from 'lucide-react';
 
 interface ArticleItem {
   id: string;
@@ -14,6 +24,12 @@ interface ArticleItem {
   excerpt: string;
   content: string[];
   image: string;
+}
+
+interface NewsletterItem {
+  title: string;
+  subtitle: string;
+  href: string;
 }
 
 const BLOG_ARTICLES: ArticleItem[] = [
@@ -38,6 +54,25 @@ const BLOG_ARTICLES: ArticleItem[] = [
     image: '/images/blogs/blog-selfless-service.jpg',
   },
   {
+    id: 'embracing-love-and-care',
+    title: 'Embracing Love and Care: My Wonderful Experiences at the Yogananda Trust, Vrindavan',
+    category: 'Seva Pilgrimage',
+    dotColor: 'bg-[#c89317]',
+    pillClass: 'bg-amber-50 text-[#b45309] border-amber-200',
+    accentBorder: 'border-t-[#c89317]',
+    date: 'Feb 16',
+    readTime: '5 min read',
+    author: 'Pihu, Volunteer',
+    excerpt:
+      'One of the most wonderful experiences I have had in my life are those attached to the Yogananda Trust at Vrindavan through Ananda Sangha.',
+    content: [
+      'One of the most wonderful experiences I have had in my life are those attached to the Yogananda Trust at Vrindavan. As a follower of Yogananda I was extremely fortunate to be introduced to the work and activities of this trust through Ananda Sangha. My first experience was to help organise a trip taking interested individuals to the Ashrams in Vrindavan to spend quality time with the elderly mothers and babas.',
+      'The first trip to the various ashrams dissolved all apprehensions I may have had! All the residents were lovingly cared for by staff who literally treat each of them as family members. It was a delight to see that they all practiced energisation exercises, enjoyed fresh daily prasad, went to Katyayani Mandir during Durga Puja, and sang bhajans with harmoniums.',
+      'Behind the scenes, the Trust looks after physiotherapy, emergency medical needs until their last breath, and even sacred Vedic last rites—along with clean bedding, sarees, and round-the-clock care. Whenever you can, take a trip to the Ashrams in Vrindavan, or volunteer remotely to connect with them.',
+    ],
+    image: '/images/blogs/blog-embracing-love.webp',
+  },
+  {
     id: 'making-old-woman-cry',
     title: 'Why I am happy about making this old woman cry?',
     category: 'Circle of Love',
@@ -58,25 +93,6 @@ const BLOG_ARTICLES: ArticleItem[] = [
     image: '/images/blogs/blog-old-woman-cry.jpg',
   },
   {
-    id: 'embracing-love-and-care',
-    title: 'Embracing Love and Care: My Wonderful Experiences at the Yogananda Trust, Vrindavan',
-    category: 'Seva Pilgrimage',
-    dotColor: 'bg-[#c89317]',
-    pillClass: 'bg-amber-50 text-[#b45309] border-amber-200',
-    accentBorder: 'border-t-[#c89317]',
-    date: 'Feb 16',
-    readTime: '5 min read',
-    author: 'Pihu, Volunteer',
-    excerpt:
-      'One of the most wonderful experiences I have had in my life are those attached to the Yogananda Trust at Vrindavan through Ananda Sangha.',
-    content: [
-      'One of the most wonderful experiences I have had in my life are those attached to the Yogananda Trust at Vrindavan. As a follower of Yogananda I was extremely fortunate to be introduced to the work and activities of this trust through Ananda Sangha. My first experience was to help organise a trip taking interested individuals to the Ashrams in Vrindavan to spend quality time with the elderly mothers and babas.',
-      'The first trip to the various ashrams dissolved all apprehensions I may have had! All the residents were lovingly cared for by staff who literally treat each of them as family members. It was a delight to see that they all practiced energisation exercises, enjoyed fresh daily prasad, went to Katyayani Mandir during Durga Puja, and sang bhajans with harmoniums.',
-      'Behind the scenes, the Trust looks after physiotherapy, emergency medical needs until their last breath, and even sacred Vedic last rites—along with clean bedding, sarees, and round-the-clock care. Whenever you can, take a trip to the Ashrams in Vrindavan, or volunteer remotely to connect with them.',
-    ],
-    image: '/images/blogs/blog-embracing-love.webp',
-  },
-  {
     id: 'channelling-love-phone',
     title: 'Channelling Love Over the Phone',
     category: 'Circle of Love',
@@ -85,7 +101,7 @@ const BLOG_ARTICLES: ArticleItem[] = [
     accentBorder: 'border-t-[#003896]',
     date: 'Aug 18',
     readTime: '6 min read',
-    author: 'Yogananda Trust Editorial',
+    author: 'Yogananda Trust',
     excerpt:
       '53 loving hearts connect every week via video calls with widow mothers in Vrindavan—conveying that “You are my own Maa, and I care for you.”',
     content: [
@@ -100,12 +116,12 @@ const BLOG_ARTICLES: ArticleItem[] = [
     id: 'difference-15-min-call',
     title: 'What Difference Can a 15-Minute Video Call Make?',
     category: 'Community Impact',
-    dotColor: 'bg-[#047857]',
-    pillClass: 'bg-emerald-50 text-[#047857] border-emerald-200',
-    accentBorder: 'border-t-[#047857]',
+    dotColor: 'bg-[#002878]',
+    pillClass: 'bg-[#F4F6FA] text-[#002878] border-[#003896]/20',
+    accentBorder: 'border-t-[#002878]',
     date: 'Aug 19',
     readTime: '4 min read',
-    author: 'Yogananda Trust Editorial',
+    author: 'Yogananda Trust',
     excerpt:
       'From dressing up with a bindi for her weekly video call to singing joyful bhajans—how 15 minutes of companionship transforms an abandoned mother’s life.',
     content: [
@@ -115,24 +131,43 @@ const BLOG_ARTICLES: ArticleItem[] = [
     ],
     image: '/images/blogs/blog-video-call.webp',
   },
+];
+
+const NEWSLETTERS: NewsletterItem[] = [
   {
-    id: 'aarogyavardhan-5000-surgeries',
-    title: 'Restoring Light: Aarogyavardhan Surpasses 5,000 Free Cataract Surgeries',
-    category: 'Healthcare',
-    dotColor: 'bg-[#047857]',
-    pillClass: 'bg-emerald-50 text-[#047857] border-emerald-200',
-    accentBorder: 'border-t-[#047857]',
-    date: 'Oct 12',
-    readTime: '4 min read',
-    author: 'Aarogyavardhan Medical Team',
-    excerpt:
-      'Through dedicated mobile screening camps and surgical hospital partners, preventable blindness has been reversed for thousands of elderly destitute mothers.',
-    content: [
-      'In holy Vrindavan, cataracts historically represented a life sentence of darkness and dependence for destitute elderly Matas living alone without family support.',
-      'Through the Aarogyavardhan initiative, our surgical team has completed over 5,000 successful phacoemulsification cataract surgeries with intraocular lens (IOL) implants—100% free of cost.',
-      'Every surgery includes pre-operative blood screening, foldable lenses, ambulance transport, and 24-hour bedside hospital care.',
-    ],
-    image: '/images/aarogyavardhan.jpg',
+    title: 'Yogananda Trust Newsletter, November',
+    subtitle: 'Vrindavan Edition · PDF',
+    href: '/newsletters/YOGANANDA_TRUST_VRINDAVAN_NEWSLETTER_NOVEMBER-1.pdf',
+  },
+  {
+    title: 'Vrindavan Newsletter, October 2022',
+    subtitle: 'October 2022 · PDF',
+    href: '/newsletters/VRINDAVAN_NEWSLETTER_OCT-2022.pdf',
+  },
+  {
+    title: 'Vrindavan Newsletter, September 2022',
+    subtitle: 'September 2022 · PDF',
+    href: '/newsletters/VRINDAVAN_NEWSLETTER_SEP_2022.pdf',
+  },
+  {
+    title: 'Vrindavan Newsletter, August 2022',
+    subtitle: 'August 10, 2022 · PDF',
+    href: '/newsletters/VRINDAVAN_NEWSLETTER_August-10th-2022.pdf',
+  },
+  {
+    title: 'Newsletter, May–June',
+    subtitle: 'May–June Edition · PDF',
+    href: '/newsletters/newsletter-may-june.pdf',
+  },
+  {
+    title: 'Newsletter, January',
+    subtitle: 'January Edition · PDF',
+    href: '/newsletters/January-Newsletter.pdf',
+  },
+  {
+    title: 'Newsletter, June 2021',
+    subtitle: 'June 2021 · PDF',
+    href: '/newsletters/pypct-june-2021-newsletter.pdf',
   },
 ];
 
@@ -153,8 +188,8 @@ export const NewsAndBlogsPage: React.FC = () => {
   return (
     <div className="bg-white min-h-screen text-[#18181b]">
       {/* 1. Featured Blog + Latest Post Sidebar */}
-      <section className="pt-28 sm:pt-32 pb-12 px-4 bg-gradient-to-b from-[#f4f8fe] via-[#f8fbff] to-white border-b border-blue-100/80">
-        <div className="site-container">
+      <section className="pt-24 sm:pt-28 pb-12 sm:pb-14 min-h-[450px] lg:min-h-[500px] flex items-center px-4 bg-gradient-to-b from-[#f4f8fe] via-[#f8fbff] to-white border-b border-blue-100/80">
+        <div className="site-container w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Left 8 Cols: Large Featured Card */}
             <article
@@ -164,8 +199,9 @@ export const NewsAndBlogsPage: React.FC = () => {
               <img
                 src={featuredArticle.image}
                 alt={featuredArticle.title}
-                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                className="absolute inset-0 w-full h-full object-cover object-[center_22%] transition-transform duration-700 group-hover:scale-105"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent" />
 
               <div className="relative z-10 h-full flex flex-col justify-end p-6 sm:p-9 space-y-3">
                 <div>
@@ -177,11 +213,14 @@ export const NewsAndBlogsPage: React.FC = () => {
                 <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-white leading-tight font-heading m-0 max-w-2xl group-hover:text-amber-300 transition-colors drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
                   {featuredArticle.title}
                 </h1>
-                <div className="flex items-center justify-between gap-4 pt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
-                  <div className="flex items-center gap-3 text-xs text-white font-sans">
-                    <span className="font-semibold text-amber-300">{featuredArticle.date}</span>
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-white font-sans">
+                    <span className="inline-flex items-center gap-1 font-semibold">
+                      <User className="w-3.5 h-3.5 text-amber-300" />
+                      {featuredArticle.author}
+                    </span>
                     <span>•</span>
-                    <span>{featuredArticle.readTime}</span>
+                    <span className="font-semibold text-amber-300">{featuredArticle.date}</span>
                   </div>
                   <span className="text-xs font-bold text-amber-300 group-hover:translate-x-1 transition-transform">
                     Read Story →
@@ -212,7 +251,7 @@ export const NewsAndBlogsPage: React.FC = () => {
                       <img
                         src={post.image}
                         alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                     <div className="min-w-0 space-y-1">
@@ -222,10 +261,12 @@ export const NewsAndBlogsPage: React.FC = () => {
                       <h3 className="text-sm font-bold text-[#0f172a] group-hover:text-[#003896] transition-colors leading-snug line-clamp-2 m-0 font-heading">
                         {post.title}
                       </h3>
-                      <div className="flex items-center gap-2 text-[11px] text-slate-500 font-sans">
-                        <span className="font-medium text-[#e65100]">{post.date}</span>
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500 font-sans">
+                        <span className="font-semibold text-[#0f172a] truncate max-w-[140px]">
+                          {post.author}
+                        </span>
                         <span>•</span>
-                        <span>{post.readTime}</span>
+                        <span className="font-medium text-[#e65100]">{post.date}</span>
                       </div>
                     </div>
                   </div>
@@ -239,7 +280,6 @@ export const NewsAndBlogsPage: React.FC = () => {
       {/* 2. Stories & Reflections 3-Column Grid + Prev/Next Arrows & Pagination */}
       <section className="py-10 sm:py-14 px-4 bg-gradient-to-b from-white to-[#f4f8fe]/60">
         <div className="site-container space-y-8">
-          {/* Header Row with Circular Carousel Arrows */}
           <div className="flex items-center justify-between gap-4">
             <div className="space-y-1">
               <span className="text-[11px] font-bold uppercase tracking-widest text-[#e65100]">
@@ -248,6 +288,9 @@ export const NewsAndBlogsPage: React.FC = () => {
               <h2 className="text-xl sm:text-2xl font-bold text-[#003896] font-heading m-0">
                 Stories &amp; Reflections
               </h2>
+              <p className="text-xs sm:text-sm text-[#475569] m-0 font-sans">
+                Real blog posts and updates from Vrindavan, newest first.
+              </p>
             </div>
 
             <div className="flex items-center gap-2.5">
@@ -270,7 +313,6 @@ export const NewsAndBlogsPage: React.FC = () => {
             </div>
           </div>
 
-          {/* 3-Column Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
             {paginatedPosts.map((article) => (
               <article
@@ -283,7 +325,7 @@ export const NewsAndBlogsPage: React.FC = () => {
                     <img
                       src={article.image}
                       alt={article.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
 
@@ -303,13 +345,15 @@ export const NewsAndBlogsPage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-blue-100/70 flex items-center justify-between text-xs font-sans">
-                  <div className="flex items-center gap-2 text-slate-500">
-                    <span className="font-semibold text-[#003896]">{article.date}</span>
+                <div className="pt-4 mt-4 border-t border-blue-100/70 flex items-center justify-between gap-2 text-xs font-sans">
+                  <div className="min-w-0 flex items-center gap-1.5 text-slate-500">
+                    <span className="font-semibold text-[#0f172a] truncate max-w-[150px]">
+                      {article.author}
+                    </span>
                     <span>•</span>
-                    <span>{article.readTime}</span>
+                    <span className="font-semibold text-[#003896] shrink-0">{article.date}</span>
                   </div>
-                  <span className="font-bold text-[#e65100] group-hover:translate-x-0.5 transition-transform">
+                  <span className="font-bold text-[#e65100] group-hover:translate-x-0.5 transition-transform shrink-0">
                     Read →
                   </span>
                 </div>
@@ -361,6 +405,67 @@ export const NewsAndBlogsPage: React.FC = () => {
         </div>
       </section>
 
+      {/* 3. News & Newsletters Archive (Locally Hosted PDFs) */}
+      <section className="py-12 sm:py-16 px-4 bg-[#F4F6FA] border-t border-slate-200/80">
+        <div className="site-container space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 border-b border-slate-200/80">
+            <div className="lg:col-span-6">
+              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
+                News &amp; Newsletters
+              </h2>
+            </div>
+            <div className="lg:col-span-6 lg:flex lg:justify-end">
+              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
+                A joyful look at the lives of our mothers and everything happening in Vrindavan. Download or read our archived Trust newsletters below.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-slate-200/80 divide-y divide-slate-200/80 overflow-hidden shadow-xs">
+            {NEWSLETTERS.map((nl) => (
+              <div
+                key={nl.href}
+                className="px-5 sm:px-6 py-4 hover:bg-[#f4f8fe]/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#f4f8fe] text-[#003896] flex items-center justify-center shrink-0">
+                    <FileText className="w-5 h-5" />
+                  </div>
+                  <div className="space-y-0.5 min-w-0">
+                    <h3 className="text-sm sm:text-base font-bold text-[#0f172a] leading-snug font-heading m-0">
+                      {nl.title}
+                    </h3>
+                    <span className="block text-xs sm:text-[13px] font-medium text-[#64748b] font-sans">
+                      {nl.subtitle}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center sm:justify-end gap-4 shrink-0 pl-13 sm:pl-0">
+                  <a
+                    href={nl.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#003896] hover:text-[#002878] no-underline"
+                  >
+                    <span>Read PDF</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={nl.href}
+                    download
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F4F6FA] hover:bg-[#003896] text-[#003896] hover:text-white text-xs sm:text-[13px] font-semibold transition-colors no-underline"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Full Article Reader Modal */}
       {selectedArticle && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#001a4d]/75 backdrop-blur-xs">
@@ -400,7 +505,7 @@ export const NewsAndBlogsPage: React.FC = () => {
                 <img
                   src={selectedArticle.image}
                   alt={selectedArticle.title}
-                  className="w-full max-h-[360px] object-cover"
+                  className="w-full max-h-[360px] object-cover object-[center_20%]"
                 />
               </div>
 

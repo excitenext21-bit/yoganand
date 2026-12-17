@@ -119,7 +119,7 @@ export const DonationModal: React.FC<DonationModalProps> = ({
 
     // Invoke Razorpay Checkout
     initiateRazorpayCheckout({
-      amount: portalType === 'indian' ? amount * 100 : amount * 85 * 100,
+      amount: amount * 100,
       currency: portalType === 'indian' ? 'INR' : 'USD',
       name: 'Paramhansa Yogananda Trust',
       description: `Seva Contribution: ${selectedProgram}`,
@@ -250,11 +250,11 @@ export const DonationModal: React.FC<DonationModalProps> = ({
               onClick={() => { setPortalType('foreign'); setAmount(50); }}
               className={`py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer border-0 ${
                 portalType === 'foreign'
-                  ? 'bg-[#e65100] text-white shadow-xs font-bold'
+                  ? 'bg-[#facc15] text-[#0f172a] shadow-xs font-bold'
                   : 'text-slate-600 hover:text-slate-900 bg-transparent font-semibold'
               }`}
             >
-              <Globe className={`w-3.5 h-3.5 ${portalType === 'foreign' ? 'text-amber-200' : 'text-[#e65100]'}`} />
+              <Globe className={`w-3.5 h-3.5 ${portalType === 'foreign' ? 'text-[#003896]' : 'text-[#e65100]'}`} />
               <span>Foreign Donors ($ FCRA)</span>
             </button>
           </div>
@@ -444,8 +444,8 @@ export const DonationModal: React.FC<DonationModalProps> = ({
                 </button>
 
                 <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-500 font-medium">
-                  <span className="flex items-center gap-1 text-emerald-700 font-semibold">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> {portalType === 'indian' ? '80G Tax Deductible' : 'FCRA Verified'}
+                  <span className="flex items-center gap-1 text-[#003896] font-semibold">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#003896]" /> {portalType === 'indian' ? '80G Tax Deductible' : 'FCRA Verified'}
                   </span>
                   <span className="text-slate-300">•</span>
                   <span>256-Bit SSL Encrypted</span>
@@ -504,12 +504,12 @@ export const DonationModal: React.FC<DonationModalProps> = ({
 
           {paymentStep === 'success' && generatedReceipt && (
             <div className="py-6 space-y-5 text-center">
-              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-md">
+              <div className="w-14 h-14 rounded-full bg-[#F4F6FA] text-[#003896] flex items-center justify-center mx-auto shadow-md">
                 <CheckCircle className="w-8 h-8" />
               </div>
 
               <div className="space-y-1">
-                <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                <span className="text-xs font-bold text-[#003896] uppercase tracking-wider bg-[#F4F6FA] px-3 py-1 rounded-full border border-[#003896]/20">
                   Payment Captured Successfully
                 </span>
                 <h4 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 pt-1">

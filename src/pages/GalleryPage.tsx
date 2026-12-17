@@ -23,49 +23,49 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onOpenDonate }) => {
       id: 'g-1',
       title: 'Devotional Smiles at Matri Seva Ashram',
       category: 'Matri Seva',
-      image: '/images/hero-seva.jpg',
+      image: '/images/fb-ashram-smiling.jpg',
       location: 'Chaitanya Vihar, Vrindavan',
-      description: 'Elderly Mataji welcoming morning visitors with traditional folded hands and radiant peace.'
+      description: 'Elderly Mataji smiling warmly inside the Matri Seva Ashram room in Vrindavan.'
     },
     {
       id: 'g-2',
-      title: 'Warm Sattvic Meals at Annapurna Seva',
+      title: 'Warm Sattvic Meals & Aarti Prasad',
       category: 'Annapurna',
-      image: '/images/matri-seva.jpg',
-      location: 'Ashram Dining Hall',
-      description: 'Fresh rotis, dal, and seasonal vegetables served hot daily to resident mothers.'
+      image: '/images/fb-aarti-prasad.jpg',
+      location: 'Ashram Altar & Dining Hall',
+      description: 'Daily prayers and wholesome prasad meals prepared and offered lovingly to mothers.'
     },
     {
       id: 'g-3',
-      title: 'Free Surgical Eye Consultation at Aarogyavardhan',
+      title: 'Free Medical Check-Ups at Aarogyavardhan',
       category: 'Healthcare',
-      image: '/images/aarogyavardhan.jpg',
-      location: 'Charitable Medical Clinic',
-      description: 'Specialist ophthalmologist conducting vision screenings before cataract surgery.'
+      image: '/images/fb-medical-care.jpg',
+      location: 'Charitable Healthcare Outreach',
+      description: 'Trust health workers monitoring mothers’ blood pressure and providing free follow-up care.'
     },
     {
       id: 'g-4',
-      title: 'Flower Garland Crafting in Circle of Love',
+      title: 'Festivals & Marigold Celebrations in Vrindavan',
       category: 'Festivals',
-      image: '/images/circle-of-love.jpg',
-      location: 'Prayer Sanctuary',
-      description: 'Matajis stringing marigold garlands for evening kirtans and temple offerings.'
+      image: '/images/fb-festivals-garlands.jpg',
+      location: 'Vrindavan Ashram Courtyard',
+      description: 'Ashram mothers wearing fresh marigold garlands celebrating together with our seva team.'
     },
     {
       id: 'g-5',
-      title: 'Sacred Gau Seva at Vrindavan Gaushala',
+      title: 'Daily Pashu Seva in Vrindavan',
       category: 'Pashu Seva',
-      image: '/images/pashu-seva.jpg',
-      location: 'Trust Gaushala Complex',
-      description: 'Resident cows and calves receiving morning fresh green fodder and loving care.'
+      image: '/images/pashu-real-cows-2.jpg',
+      location: 'Vrindavan Lanes',
+      description: 'Trust feeders caring daily for stray cows and bulls across the streets of Vrindavan.'
     },
     {
       id: 'g-6',
-      title: 'Fresh Bread & Vegetable Distribution',
+      title: 'Monthly Ration Distribution for Mothers',
       category: 'Annapurna',
-      image: '/images/meal-heals.jpg',
+      image: '/images/fb-ration-seva.jpg',
       location: 'Community Ration Point',
-      description: 'Delivering weekly grocery kits to independent mothers residing across Vrindavan.'
+      description: 'Delivering monthly ration packs to independent mothers residing across Vrindavan.'
     }
   ];
 
@@ -78,9 +78,9 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onOpenDonate }) => {
   return (
     <div className="bg-slate-50 min-h-screen">
       {/* Top Banner */}
-      <section className="bg-gradient-to-r from-[#002878] via-[#003896] to-[#002878] text-white pt-28 sm:pt-32 pb-16 px-4">
+      <section className="bg-gradient-to-r from-[#002878] via-[#003896] to-[#002878] text-white pt-24 sm:pt-28 pb-12 sm:pb-14 min-h-[450px] lg:min-h-[500px] flex items-center px-4">
         <div className="site-container text-center max-w-3xl mx-auto space-y-4">
-          <h1 className="text-[36px] font-normal text-white tracking-tight">
+          <h1 className="wonder-load-1 text-3xl sm:text-5xl lg:text-[44px] xl:text-[48px] font-black tracking-[-0.02em] text-white leading-[1.08] font-heading m-0">
             Documentary Seva Gallery
           </h1>
           <p className="text-blue-100 text-sm sm:text-base leading-relaxed">

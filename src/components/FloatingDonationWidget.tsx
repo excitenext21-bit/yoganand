@@ -6,15 +6,15 @@ interface FloatingDonationWidgetProps {
 }
 
 const QUICK_TIERS = [
-  { amount: '₹500', program: 'Meal Heals (Daily Hot Sattvic Meals)', desc: 'Feeds 20 destitute Matas a hot meal' },
-  { amount: '₹1,500', program: 'Aarogyavardhan Healthcare & Free Surgeries', desc: '1 Month medicines & clinical care' },
-  { amount: '₹3,000', program: 'Matri Seva Ashram (Shelter & Care)', desc: 'Full 1-Month Mata adoption & shelter' },
-  { amount: '₹6,000', program: 'Aarogyavardhan Cataract Surgery', desc: 'Complete cataract lens surgery for 1 Mata' },
+  { label: 'Adopt a Mother', amount: '₹10,000', program: 'Adopt a Mother (1 mother / month)', desc: 'Everything one mother needs for a month' },
+  { label: 'Anna Seva', amount: '₹7,500', program: 'Anna Seva (Monthly Ration)', desc: 'Complete monthly ration kit' },
+  { label: 'Nitya Aahar Seva', amount: '₹5,000', program: 'Nitya Aahar Seva (Daily Milk & Vegetables)', desc: 'Daily fresh milk and vegetables' },
+  { label: 'Any amount', amount: 'Any amount', program: 'General Seva Fund', desc: 'Contribute any amount towards seva' },
 ];
 
 export const FloatingDonationWidget: React.FC<FloatingDonationWidgetProps> = ({ onOpenDonate }) => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [selectedTierIdx, setSelectedTierIdx] = useState(2);
+  const [selectedTierIdx, setSelectedTierIdx] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -87,21 +87,24 @@ export const FloatingDonationWidget: React.FC<FloatingDonationWidgetProps> = ({ 
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block font-sans">
                 Select Seva Sponsorship
               </span>
-              <div className="grid grid-cols-4 gap-1.5">
+              <div className="grid grid-cols-2 gap-1.5">
                 {QUICK_TIERS.map((tier, idx) => {
                   const isSelected = idx === selectedTierIdx;
                   return (
                     <button
-                      key={tier.amount}
+                      key={tier.label}
                       type="button"
                       onClick={() => setSelectedTierIdx(idx)}
-                      className={`py-1.5 px-1 rounded-lg text-xs font-bold font-sans transition-all cursor-pointer border ${
+                      className={`py-2 px-2.5 rounded-lg text-left font-sans transition-all cursor-pointer border ${
                         isSelected
-                          ? 'bg-[#e65100] text-white border-[#e65100] shadow-2xs'
+                          ? 'bg-[#003896] text-white border-[#003896] shadow-2xs'
                           : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
                       }`}
                     >
-                      {tier.amount}
+                      <span className="block text-[11px] font-semibold leading-tight truncate">{tier.label}</span>
+                      <span className={`block text-xs font-bold mt-0.5 ${isSelected ? 'text-[#FACC15]' : 'text-[#003896]'}`}>
+                        {tier.amount}
+                      </span>
                     </button>
                   );
                 })}
@@ -122,8 +125,12 @@ export const FloatingDonationWidget: React.FC<FloatingDonationWidgetProps> = ({ 
                 }}
                 className="w-full btn-donate py-2.5 px-4 text-xs font-bold shadow-md cursor-pointer flex items-center justify-center gap-2"
               >
-                <Heart className="w-3.5 h-3.5 fill-white" />
-                <span>Donate {activeTier.amount} (Indian 80G)</span>
+                <Heart className="w-3.5 h-3.5 fill-[#0f172a]" />
+                <span>
+                  {activeTier.amount === 'Any amount'
+                    ? 'Donate Now (Indian 80G)'
+                    : `Donate ${activeTier.amount} (Indian 80G)`}
+                </span>
               </button>
 
               <button
@@ -141,7 +148,7 @@ export const FloatingDonationWidget: React.FC<FloatingDonationWidgetProps> = ({ 
 
             {/* Trust Footer */}
             <div className="pt-1 border-t border-slate-100 flex items-center justify-center gap-1.5 text-[10px] text-slate-500 font-sans">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#003896]" />
               <span>Instant 80G Tax Receipt via Razorpay</span>
             </div>
           </div>
@@ -153,14 +160,14 @@ export const FloatingDonationWidget: React.FC<FloatingDonationWidgetProps> = ({ 
           onClick={() => setIsDrawerOpen((prev) => !prev)}
           aria-expanded={isDrawerOpen}
           aria-label="Toggle Quick Donate Drawer"
-          className="group relative flex flex-col items-center justify-center gap-2 py-3.5 px-2.5 rounded-l-2xl bg-gradient-to-b from-[#e65100] to-[#c63f00] hover:from-[#f55a05] hover:to-[#d84315] text-white shadow-[0_8px_25px_rgba(230,81,0,0.4)] border border-r-0 border-white/25 cursor-pointer transition-all duration-300"
+          className="group relative flex flex-col items-center justify-center gap-2 py-3.5 px-2.5 rounded-l-2xl bg-[#facc15] hover:bg-[#eab308] text-[#0f172a] shadow-[0_8px_25px_rgba(250,204,21,0.4)] border border-r-0 border-[#eab308]/40 cursor-pointer transition-all duration-300"
         >
           <ChevronLeft
-            className={`w-3.5 h-3.5 text-amber-200 transition-transform duration-300 ${
+            className={`w-3.5 h-3.5 text-[#003896] transition-transform duration-300 ${
               isDrawerOpen ? 'rotate-180' : 'group-hover:-translate-x-0.5'
             }`}
           />
-          <Heart className="w-4 h-4 fill-white animate-pulse" />
+          <Heart className="w-4 h-4 fill-[#0f172a] animate-pulse" />
           <span
             className="text-[11px] font-bold uppercase tracking-[0.2em] font-sans select-none"
             style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}

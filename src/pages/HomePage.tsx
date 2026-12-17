@@ -52,7 +52,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         />
       </section>
 
-      {/* Heart of Seva & Devotional Programs */}
+      {/* Heart of Seva & Sacred Impact Calculator */}
       <section id="heart-of-seva">
         <HeartOfSeva onOpenDonate={(type) => onOpenDonate(type)} />
       </section>

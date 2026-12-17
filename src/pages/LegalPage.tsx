@@ -84,12 +84,12 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
   return (
     <div className="bg-slate-50 min-h-screen">
       {/* Top Banner */}
-      <section className="bg-gradient-to-r from-[#002878] via-[#003896] to-[#002878] text-white pt-28 sm:pt-32 pb-16 px-4">
+      <section className="bg-gradient-to-r from-[#002878] via-[#003896] to-[#002878] text-white pt-24 sm:pt-28 pb-12 sm:pb-14 min-h-[450px] lg:min-h-[500px] flex items-center px-4">
         <div className="site-container text-center max-w-3xl mx-auto space-y-4">
           <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mx-auto border border-white/20 text-amber-300">
             <IconComponent className="w-6 h-6" />
           </div>
-          <h1 className="text-[36px] font-normal text-white tracking-tight">
+          <h1 className="wonder-load-1 text-3xl sm:text-5xl lg:text-[44px] xl:text-[48px] font-black tracking-[-0.02em] text-white leading-[1.08] font-heading m-0">
             {activeContent.title}
           </h1>
           <p className="text-blue-100 text-xs sm:text-sm">

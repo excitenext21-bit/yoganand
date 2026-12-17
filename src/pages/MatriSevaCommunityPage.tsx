@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { SevaPhotoShowcase } from '../components/SevaPhotoShowcase';
 import {
   Utensils,
   Stethoscope,
@@ -8,7 +9,15 @@ import {
   Flame,
   Ambulance,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   BookOpen,
+  RotateCw,
+  Sun,
+  HandHeart,
+  Brain,
+  ShieldCheck,
+  SmilePlus,
 } from 'lucide-react';
 
 interface MatriSevaCommunityPageProps {
@@ -17,173 +26,243 @@ interface MatriSevaCommunityPageProps {
 
 const COMMUNITY_STATS = [
   {
-    number: '3,150+',
-    label: 'Aged Widows Served',
-    desc: 'Receiving personalized doorstep care across Vrindavan & Radhakund.',
+    number: '3,100+',
+    label: 'aged widows served',
     figureColor: 'text-[#003896]',
-    dotColor: 'bg-[#003896]',
+    barGradient: 'from-[#003896] to-[#38bdf8]',
   },
   {
     number: '38.15L+',
-    label: 'Nitya Aahar Units',
-    desc: 'Daily fresh milk and vegetable packs distributed across 6 centers.',
+    label: 'Nitya Aahar daily units',
     figureColor: 'text-[#e65100]',
-    dotColor: 'bg-[#e65100]',
+    barGradient: 'from-[#e65100] to-[#facc15]',
   },
   {
     number: '3.49L+',
-    label: 'Anna Seva Kits',
-    desc: 'Monthly ration kits with atta, rice, pulses, oil & daily essentials.',
+    label: 'Anna Seva ration kits',
     figureColor: 'text-[#002878]',
-    dotColor: 'bg-[#002878]',
+    barGradient: 'from-[#002878] to-[#0d4cb5]',
   },
   {
     number: '2x Weekly',
-    label: 'Home Visits',
-    desc: 'Community Care Assistants visiting 20–25 mothers daily for chores & love.',
+    label: 'personal home visits',
     figureColor: 'text-[#c89317]',
-    dotColor: 'bg-[#c89317]',
+    barGradient: 'from-[#c89317] to-[#facc15]',
   },
 ];
 
-const ASHRAM_WITHOUT_WALLS_SERVICES = [
+const PHOTO_SLIDES = [
+  {
+    image: '/images/portfolio-community.jpg',
+    caption: 'Daily milk, fresh vegetables and monthly rations for over 3,100 elderly mothers',
+  },
+  {
+    image: '/images/fb-bedside-care.jpg',
+    caption: 'Twice-weekly home visits bringing warmth, chores help and companionship',
+  },
+  {
+    image: '/images/circle-of-love-hero.jpg',
+    caption: 'Morning yoga, energisation exercises and joyful community gatherings',
+  },
+  {
+    image: '/images/aalo-maa.jpg',
+    caption: 'Complete free medical, surgical and hospital bedside care whenever needed',
+  },
+  {
+    image: '/images/deepali-maa.jpg',
+    caption: 'An ashram without walls where every mother belongs to one loving family',
+  },
+  {
+    image: '/images/fb-shelter-steps.jpg',
+    caption: 'Independent living in rented rooms supported directly by the Trust',
+  },
+];
+
+const FLIP_COMMUNITY_SERVICES = [
   {
     icon: Utensils,
-    color: 'text-[#003896]',
-    bgTint: 'bg-blue-50',
     title: 'Daily Distribution of Milk and Vegetables',
-    desc: 'Fresh milk and nutritious seasonal vegetables distributed every morning across 6 centers in Vrindavan and Radhakund, tracked via QR-enabled ID cards.',
+    backText: 'Given out every day at our 6 distribution centres across Vrindavan.',
+    image: '/images/portfolio-community.jpg',
   },
   {
     icon: Heart,
-    color: 'text-[#e65100]',
-    bgTint: 'bg-orange-50',
     title: 'Monthly Distribution of Ration',
-    desc: 'Complete monthly ration kits including atta, rice, pulses, sugar, mustard oil, tea, cumin, turmeric, salt, soybean bari, and washing essentials.',
+    backText:
+      'Atta, rice, pulses, sugar, mustard oil, tea, cumin, turmeric, salt, soybean bari, and washing soap and powder.',
+    image: '/images/fb-ration-seva.jpg',
   },
   {
     icon: Users,
-    color: 'text-[#c89317]',
-    bgTint: 'bg-amber-50',
-    title: 'Home Visits, Active Aging & Need-Based Care',
-    desc: 'Field Sevaks visit 3,100+ mothers twice a week, assisting infirm mothers with cooking, cleaning, laundry, and joyful companionship.',
+    title: 'Home Visits, Active Ageing & Need-Based Care',
+    backText: 'A visit twice a week, active ageing and care for whatever each mother needs.',
+    image: '/images/fb-bedding-clothing-seva.jpg',
   },
   {
     icon: Home,
-    color: 'text-[#003896]',
-    bgTint: 'bg-blue-50',
     title: 'Provision of Rent When Needed',
-    desc: 'Direct monthly rental stipends, clothing, footwear, and clean water support so mothers living in rented rooms enjoy safety and stability.',
+    backText: 'Help with rent when needed, so every mother has a safe place to live.',
+    image: '/images/fb-shelter-steps.jpg',
   },
   {
     icon: Stethoscope,
-    color: 'text-[#e65100]',
-    bgTint: 'bg-orange-50',
     title: 'Free Medical Assistance',
-    desc: 'Complete OPD consultations, surgeries, implants, eye care, physiotherapy, medications, and 24-hour bedside hospital attendants at zero cost.',
+    backText: 'OPD, medicines, surgeries and hospital care at no cost.',
+    image: '/images/aarogyavardhan-hero.jpg',
   },
   {
     icon: Flame,
-    color: 'text-[#c89317]',
-    bgTint: 'bg-amber-50',
     title: 'Sacred Vedic Funeral Rites',
-    desc: 'Dignified Vedic last rites on the banks of the holy Yamuna with Hari kirtan, Gita paath, 13th-day bhojan, and annual Mahalaya tarpan.',
+    backText: 'Prayers and Vedic rituals on the bank of the Yamuna.',
+    image: '/images/healing-prayer-hero.jpg',
   },
 ];
 
 const BOUNDARYLESS_PILLARS = [
   {
-    num: '01',
-    title: 'Providing Basic Necessities',
-    accent: 'text-[#003896]',
-    desc: 'At the core of our program is the commitment to meeting daily needs—supplying fresh milk, seasonal vegetables, and complete monthly rations so every mother enjoys balanced nourishment.',
+    icon: Utensils,
+    title: 'Providing basic necessities',
+    desc: 'Daily milk and vegetables, and a monthly ration, so every mother eats healthy, balanced meals.',
   },
   {
-    num: '02',
-    title: 'Comprehensive Medical Support',
-    accent: 'text-[#e65100]',
-    desc: 'From hospital transport, admissions, and OPD consultations to pre- and post-operative care, our medical team removes every financial barrier to timely healthcare.',
+    icon: Stethoscope,
+    title: 'Comprehensive medical support',
+    desc: 'Free medical care, from taking mothers to hospital and helping with admission and consultations, to care before and after surgery.',
   },
   {
-    num: '03',
-    title: 'Companionship, Yoga & Housing Support',
-    accent: 'text-[#c89317]',
-    desc: 'Twice-weekly home visits, help with cooking and laundry, yoga and recreational games, plus direct rental stipends restore safety, dignity, and enduring joy.',
+    icon: Heart,
+    title: 'Companionship, yoga & housing support',
+    desc: 'Our staff visit every mother twice a week and spend time with her like family, helping with cooking, cleaning and washing. Games and yoga bring joy and keep body and mind healthy, and we help with rent when a mother needs it.',
+  },
+];
+
+const DAILY_SERVICE_FLOW = [
+  {
+    icon: Sun,
+    title: 'Active ageing & milk distribution',
+    desc: 'From 9 to 11 am, our care assistants lead the mothers in yoga, energisation, healing prayers and mantra chanting. Then they give out milk and vegetables, and the monthly ration, at our 6 distribution centres.',
+  },
+  {
+    icon: Users,
+    title: '20–25 personal home visits',
+    desc: 'Each care assistant then visits 20–25 mothers at home every day. They check on each mother, help the infirm with chores, and sit and talk with them.',
+  },
+  {
+    icon: Home,
+    title: 'Rent & independent living',
+    desc: 'Mothers live in their own rented rooms, and the Trust helps with rent where needed.',
+  },
+  {
+    icon: Ambulance,
+    title: 'Daily hospital schedule',
+    desc: "Our hospital assistants bring mothers to the OPD in the Trust's ambulance or e-rickshaw, register them, take them to the doctor, arrange tests and medicines, and deliver medicines home if needed. A Trust bedside attendant stays 24 hours a day with any mother who is admitted.",
   },
 ];
 
 const KEY_INITIATIVES = [
   {
-    title: 'Nitya Aahar Seva (Daily Milk & Vegetables)',
-    accentColor: 'text-[#003896]',
-    borderColor: 'border-l-[#003896]',
-    dotColor: 'bg-[#003896]',
+    icon: Utensils,
+    metric: '38,15,610+ Units',
+    image: '/images/portfolio-community.jpg',
+    title: 'Nitya Aahar Seva (daily milk and vegetables)',
     points: [
-      'Over 38,15,610 units distributed (1 unit = 1–2 days of fresh vegetables for one mother).',
-      'Serving 3,100+ community beneficiaries daily.',
-      '6 dedicated distribution centers across Vrindavan.',
-      'Distribution recorded through QR code-enabled ID cards issued to mothers.',
+      '38,15,610+ units given out to date (1 unit = 1–2 days of vegetables for one person).',
+      '6 distribution centres across Vrindavan. Every handout is recorded on QR-code ID cards.',
     ],
   },
   {
-    title: 'Anna Seva (Monthly Ration Distribution)',
-    accentColor: 'text-[#e65100]',
-    borderColor: 'border-l-[#e65100]',
-    dotColor: 'bg-[#e65100]',
+    icon: Heart,
+    metric: '3,49,525+ Units',
+    image: '/images/fb-ration-oil-seva.jpg',
+    title: 'Anna Seva (monthly ration)',
     points: [
-      'Over 3,49,525 monthly ration kits distributed (1 unit = 1 full month ration).',
-      'Serving 3,100+ mothers across 6 distribution centers.',
-      'Includes atta, rice, pulses, sugar, mustard oil, tea, cumin, turmeric, salt, soybean bari & soap.',
-      'Transparent QR-enabled tracking for every beneficiary.',
+      "3,49,525+ units given out to date (1 unit = 1 month's ration for one person).",
+      'Recorded on QR-code ID cards.',
     ],
   },
   {
-    title: 'Free Medical Care',
-    accentColor: 'text-[#c89317]',
-    borderColor: 'border-l-[#c89317]',
-    dotColor: 'bg-[#c89317]',
+    icon: Stethoscope,
+    metric: '24x7 Care & Ambulances',
+    image: '/images/aarogyavardhan-hero.jpg',
+    title: 'Free medical care',
     points: [
-      'Includes OPD, hospitalization, surgeries, transplants, eye care, physiotherapy, cancer & heart treatment.',
-      'Provides trained 24-hour bedside attendants to homeless, hospitalized mothers.',
-      '2 ambulances on 24x7 duty to transport mothers safely to hospitals.',
-      'Complete hospital assistance from registration and documentation to discharge.',
+      'OPD, hospital stays, surgeries, transplants, eye care, physiotherapy, and treatment for cancer, heart conditions and organ failure.',
+      'Trained bedside attendants, weekly health surveys, 2 ambulances on 24x7 duty, and full help from registration to discharge.',
     ],
   },
   {
-    title: 'Community Home Visits & Need-Based Care',
-    accentColor: 'text-[#003896]',
-    borderColor: 'border-l-[#003896]',
-    dotColor: 'bg-[#003896]',
+    icon: Home,
+    metric: 'Twice-Weekly Home Care',
+    image: '/images/fb-bedside-care.jpg',
+    title: 'Community home visits & need-based care',
     points: [
-      '3,100 mothers visited twice every week by Trust’s field Sevaks.',
-      'Sevaks help infirm mothers with household chores such as cooking and cleaning.',
-      'Home delivery of milk, vegetables, rations, and medicines for bedridden mothers.',
-      'Rent, clothing, footwear, and clean water provided as needed.',
+      'Every mother is visited twice a week. Sevaks help infirm mothers with cooking and cleaning, and share a family bond with each one.',
+      'Home medical care, plus rent, clothing, footwear and water as needed. Milk, vegetables, rations and medicines are delivered home to infirm mothers.',
     ],
   },
   {
-    title: 'Active Aging Initiative',
-    accentColor: 'text-[#e65100]',
-    borderColor: 'border-l-[#e65100]',
-    dotColor: 'bg-[#e65100]',
+    icon: Sun,
+    metric: 'Daily Active Ageing',
+    image: '/images/circle-of-love-hero.jpg',
+    title: 'Active ageing initiative',
     points: [
-      'Yoga, energization exercises, and gentle breathing sessions.',
-      'Brain games for active cognitive function and memory stimulation.',
-      'Daily prayers, Satsangs, scripture reading, chanting, and meditation.',
-      'Painting, Antakshari, and joyful group tea get-togethers.',
+      'Yoga and energisation, brain games, daily prayers and satsangs, breathing exercises, scripture reading, chanting, meditation, painting, antakshari and group tea.',
     ],
   },
   {
-    title: 'Conducting Last Rites & Rituals',
-    accentColor: 'text-[#c89317]',
-    borderColor: 'border-l-[#c89317]',
-    dotColor: 'bg-[#c89317]',
+    icon: Flame,
+    metric: 'Sacred Yamuna Rites',
+    image: '/images/healing-prayer-hero.jpg',
+    title: 'Conducting last rites & rituals',
     points: [
-      'Near family, if any, is contacted; prayers, Hari kirtan, Mahamantra jaap & Gita paath are offered.',
-      'Vedic rituals conducted by a priest on the bank of the holy Yamuna river.',
-      '13th-day memorial bhojan offered with reverence to elderly mothers.',
-      'Six-monthly havan and annual Mahalaya tarpan & shraadh for departed souls.',
+      'Family is contacted where possible. Prayers, Hari kirtan, Mahamantra jaap and Gita paath are offered, and a priest performs the Vedic rituals on the bank of the Yamuna.',
+      'On the 13th day, food is offered to an elderly mother. A havan is held every six months, and a tarpan and shraadh ceremony every year at Mahalaya for all departed souls.',
     ],
+  },
+];
+
+const IMPACT_POINTS = [
+  {
+    icon: HandHeart,
+    text: 'Begging greatly reduced in the areas we serve.',
+    color: 'text-[#003896]',
+    bar: 'from-[#003896] to-[#38bdf8]',
+  },
+  {
+    icon: Brain,
+    text: "A clear improvement in the mothers' physical, mental and emotional health through active ageing.",
+    color: 'text-[#e65100]',
+    bar: 'from-[#e65100] to-[#facc15]',
+  },
+  {
+    icon: Home,
+    text: 'Thousands of elderly women live with dignity and independence, thanks to daily and monthly food and help with rent.',
+    color: 'text-[#002878]',
+    bar: 'from-[#002878] to-[#0d4cb5]',
+  },
+  {
+    icon: ShieldCheck,
+    text: 'Women who once felt helpless now feel secure and empowered.',
+    color: 'text-[#c89317]',
+    bar: 'from-[#c89317] to-[#facc15]',
+  },
+  {
+    icon: SmilePlus,
+    text: 'A rise in happiness: widows and abandoned women have found love and care like family.',
+    color: 'text-[#003896]',
+    bar: 'from-[#003896] to-[#38bdf8]',
+  },
+  {
+    icon: Stethoscope,
+    text: 'Much better health, thanks to free medical care and medicines.',
+    color: 'text-[#e65100]',
+    bar: 'from-[#e65100] to-[#facc15]',
+  },
+  {
+    icon: Heart,
+    text: 'A greater sense of belonging, security, trust, dignity and respect.',
+    color: 'text-[#003896]',
+    bar: 'from-[#003896] to-[#38bdf8]',
   },
 ];
 
@@ -192,34 +271,32 @@ const COMMUNITY_STORIES = [
     name: 'Aalo Maa',
     image: '/images/aalo-maa.jpg',
     quote:
-      'I had a ruptured urinary system. I would drink water and pee immediately. I came to Vrindavan and lived under a neem tree. One day, a Sevak took me to the Ashram. After hearing my story, they took me to a hospital in Gurgaon for treatment.',
-    body: 'My parents didn’t help me. My mother tried to poison me out of worry and shame. Who would take care of a sick person? I have no one else in the world except for the staff of the Yogananda Trust. They are my mother, my father, my everything.',
+      'I came to Vrindavan and lived under a neem tree. One day, a sevak took me to the ashram. After hearing my story, they took me to a hospital in Gurgaon for treatment. I have no one else in the world except the staff of the Yogananda Trust. They are my mother, my father, my everything.',
   },
   {
     name: 'Deepali Maa',
     image: '/images/deepali-maa.jpg',
     quote:
-      'An Ashram without walls is what I feel the Yogananda Trust is. It feels like one big family. They treat me like their own.',
-    body: 'I am assured of my daily supply of milk, vegetables and even my monthly ration. They take me to the hospital, get my OPD card made and bring me medicines. I wouldn’t get admission to the hospital if it weren’t for them.',
+      "An ashram without walls is what I feel the Yogananda Trust is. It feels like one big family. They treat me like their own. I am assured of my daily milk, vegetables and monthly ration. They take me to the hospital, get my OPD card made and bring me medicines. I wouldn't get admitted to the hospital if it weren't for them.",
   },
 ];
 
 const FAQS = [
   {
     q: 'Who does this program serve?',
-    a: 'Matri Seva (Community) serves infirm and elderly widow mothers above the age of 60 living in humble rented rooms across Vrindavan and Radhakund who have been abandoned by family and face severe economic hardship.',
+    a: 'Elderly, abandoned mothers and sadhus living in their own rooms across Vrindavan and Radhakund.',
   },
   {
-    q: 'How do widow mothers enroll?',
-    a: 'Our field Sevaks visit widow mothers in and around Vrindavan and Radhakund daily. Community Seva is provided to those widow mothers who have special needs or meet our vulnerability and age criteria.',
+    q: 'How do widow mothers enrol?',
+    a: 'Our field sevaks visit widow mothers in and around Vrindavan and Radhakund every day.',
   },
   {
     q: 'What support is delivered to mothers in the community?',
-    a: 'Every enrolled mother receives daily fresh milk and vegetables, a complete monthly ration kit, twice-weekly home visits from Care Assistants, rental assistance when needed, and 100% free medical, surgical, and bedside hospital care.',
+    a: 'Daily milk and vegetables, a monthly ration, home visits twice a week, help with rent when needed, free medical care and dignified last rites.',
   },
   {
-    q: 'How can I contribute toward a mother’s monthly community care?',
-    a: 'Your tax-exempt (80G) contribution directly funds monthly ration kits, fresh milk and vegetables, home-visit assistance, and emergency medical treatments for mothers in Vrindavan and Radhakund.',
+    q: "How can I contribute toward a mother's monthly community care?",
+    a: 'Choose Nitya Aahar Seva (daily milk and vegetables) or Anna Seva (monthly ration) on our Donate page. All donations are tax-exempt under Section 80G.',
   },
 ];
 
@@ -227,29 +304,30 @@ export const MatriSevaCommunityPage: React.FC<MatriSevaCommunityPageProps> = ({
   onOpenDonate,
 }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [openInitiative, setOpenInitiative] = useState<number | null>(0);
+  const [activeInitIndex, setActiveInitIndex] = useState(0);
+  const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
 
   const toggleFaq = (idx: number) => {
     setOpenFaq((prev) => (prev === idx ? null : idx));
   };
 
-  const toggleInitiative = (idx: number) => {
-    setOpenInitiative((prev) => (prev === idx ? null : idx));
+  const toggleFlip = (title: string) => {
+    setFlippedCards((prev) => ({ ...prev, [title]: !prev[title] }));
   };
+
+  const activeInit = KEY_INITIATIVES[activeInitIndex];
 
   return (
     <div className="bg-white min-h-screen text-[#18181b]">
-      {/* 1. Hero Section — Dual-Wave Serene Sky-Blue Editorial Banner */}
-      <section className="relative w-full bg-[#bae6fd] text-[#0f172a] overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-14 min-h-[450px] lg:min-h-[500px] flex items-center">
-        {/* Desktop Right-Side Photo with Layered Dual-Wave Divider (starts from top) */}
+      {/* 1. Hero Section — Theme Golden Yellow Editorial Banner */}
+      <section className="relative w-full bg-[#facc15] text-[#0f172a] overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-14 min-h-[450px] lg:min-h-[500px] flex items-center">
         <div className="hidden lg:block absolute inset-y-0 right-0 w-[52%] pointer-events-none bg-transparent overflow-hidden">
           <img
             src="/images/matriseva-community-hero.jpg"
-            alt="Smiling elderly Mata supported by Matri Seva Community Program"
-            className="w-full h-full object-cover object-[center_18%] pl-20 xl:pl-24"
+            alt="Smiling elderly Mother supported by Matri Seva Community Program"
+            className="w-full h-full object-cover object-[0%_18%] pl-20 xl:pl-24"
           />
 
-          {/* Layered Dual-Wave SVG Masking the Left Edge of the Photo */}
           <svg
             viewBox="0 0 320 600"
             preserveAspectRatio="none"
@@ -258,29 +336,27 @@ export const MatriSevaCommunityPage: React.FC<MatriSevaCommunityPageProps> = ({
           >
             <path
               d="M 0,0 L 175,0 C 235,95 95,180 120,285 C 145,390 215,495 145,600 L 0,600 Z"
-              fill="#7dd3fc"
+              fill="#eab308"
             />
             <path
               d="M 0,0 L 140,0 C 195,95 55,185 82,290 C 108,395 165,495 95,600 L 0,600 Z"
-              fill="#bae6fd"
+              fill="#facc15"
             />
           </svg>
         </div>
 
-        {/* Content Container Aligned to Navigation */}
         <div className="px-4 sm:px-6 lg:px-8 w-full relative z-10">
           <div className="site-container">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              {/* Left Column: Bold Headline, Copy & CTA Button */}
               <div className="lg:col-span-6 space-y-5 max-w-xl">
-                <h1 className="wonder-load-1 text-3xl sm:text-5xl lg:text-[46px] xl:text-[50px] font-black uppercase tracking-[-0.02em] text-[#0f172a] leading-[1.08] font-heading m-0">
+                <h1 className="wonder-load-1 text-3xl sm:text-5xl lg:text-[44px] xl:text-[48px] font-black tracking-[-0.02em] text-[#0f172a] leading-[1.08] font-heading m-0">
                   Restoring Hope &amp;
                   <br />
                   Dignity For Widows
                 </h1>
 
-                <p className="wonder-load-2 text-[#0f172a]/85 text-sm sm:text-[15.5px] leading-relaxed font-sans m-0">
-                  Serving 3,150+ aged widows across Vrindavan and Radhakund as an Ashram Without Walls—delivering daily milk, vegetables, monthly rations, twice-weekly home visits, rent support, and free medical care.
+                <p className="wonder-load-2 text-[#0f172a]/85 text-[16px] sm:text-[17px] leading-relaxed font-sans m-0">
+                  Across Vrindavan and Radhakund, 3,100+ elderly mothers receive personal care in their own homes.
                 </p>
 
                 <div className="wonder-load-3 pt-4">
@@ -294,12 +370,11 @@ export const MatriSevaCommunityPage: React.FC<MatriSevaCommunityPageProps> = ({
                 </div>
               </div>
 
-              {/* Mobile / Tablet Visual Fallback */}
-              <div className="lg:hidden relative rounded-2xl overflow-hidden shadow-xl h-[300px] sm:h-[360px] border-4 border-[#7dd3fc]">
+              <div className="lg:hidden relative rounded-2xl overflow-hidden shadow-xl h-[300px] sm:h-[360px] border-4 border-[#eab308]">
                 <img
                   src="/images/matriseva-community-hero.jpg"
-                  alt="Smiling elderly Mata supported by Matri Seva Community Program"
-                  className="w-full h-full object-cover object-[center_18%]"
+                  alt="Smiling elderly Mother supported by Matri Seva Community Program"
+                  className="w-full h-full object-cover object-[35%_18%]"
                 />
               </div>
             </div>
@@ -307,270 +382,119 @@ export const MatriSevaCommunityPage: React.FC<MatriSevaCommunityPageProps> = ({
         </div>
       </section>
 
-      {/* 2. Architectural Joined Metric Strip (Distinct from Ashram's boxless bar) */}
-      <section className="bg-white py-10 sm:py-12 px-4">
-        <div className="site-container">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#003896]/15 rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-[#003896]/15 bg-[#f4f8fe]/60">
+      {/* 2. Merged Stats + Minimalist Photo Slider Section (Single Viewport Showcase) */}
+      <section className="py-8 sm:py-10 lg:min-h-[calc(100dvh-76px)] lg:flex lg:items-center px-4 bg-[#F4F6FA] border-b border-slate-200/70">
+        <div className="max-w-5xl mx-auto w-full space-y-7">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-8 text-center pb-6 border-b border-slate-200/80">
             {COMMUNITY_STATS.map((stat) => (
-              <div
-                key={stat.label}
-                className="p-6 sm:p-7 space-y-2.5 hover:bg-white transition-colors duration-200"
-              >
-                <div className="flex items-center gap-2">
-                  <span className={`w-2 h-2 rounded-full ${stat.dotColor}`} />
-                  <span className="text-sm font-bold text-[#0f172a] font-heading">
-                    {stat.label}
-                  </span>
-                </div>
-                <div className={`main-heading !font-normal tracking-[-0.02em] leading-[1.15] font-heading ${stat.figureColor}`}>
+              <div key={stat.label} className="group flex flex-col items-center space-y-2 pt-1">
+                <div
+                  className={`h-[2px] w-14 rounded-full bg-gradient-to-r ${stat.barGradient} transition-all duration-300 group-hover:w-20`}
+                />
+                <div
+                  className={`main-heading !font-normal tracking-[-0.02em] leading-[1.15] font-heading ${stat.figureColor}`}
+                >
                   {stat.number}
                 </div>
-                <p className="text-sm text-[#475569] leading-relaxed font-sans m-0">
-                  {stat.desc}
+                <p className="text-[14px] sm:text-[15px] font-medium text-[#0f172a] leading-snug font-sans m-0 max-w-[190px]">
+                  {stat.label}
                 </p>
               </div>
             ))}
           </div>
+
+          <SevaPhotoShowcase slides={PHOTO_SLIDES} label="community photo" />
         </div>
       </section>
 
-      {/* 3. Our Ashram Without Walls — 2-Column Service Grid (Left 8) + Tall Feature Photo (Right 4) */}
-      <section className="py-10 sm:py-14 px-4 bg-white">
-        <div className="site-container space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 border-b border-slate-200/80">
-            <div className="lg:col-span-6">
-              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
-                Our Ashram Without Walls
-                <span className="block text-[#64748b] font-light">
-                  serving 3,150 aged widows
-                </span>
-              </h2>
-            </div>
-            <div className="lg:col-span-6 lg:flex lg:justify-end">
-              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
-                Personalized doorstep care across Vrindavan and Radhakund—bringing nourishment, companionship, medical aid, and dignity right to their rented rooms.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Left 8 Cols: 2x3 Clean Service Cards */}
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {ASHRAM_WITHOUT_WALLS_SERVICES.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="bg-[#fbfaf8] rounded-2xl p-5 sm:p-6 border border-slate-200/80 hover:bg-white hover:border-[#003896]/30 transition-colors space-y-3"
-                  >
-                    <div className={`w-10 h-10 rounded-xl ${item.bgTint} flex items-center justify-center`}>
-                      <Icon className={`w-5 h-5 ${item.color}`} strokeWidth={1.6} />
-                    </div>
-                    <h3 className="text-sm font-bold text-[#0f172a] font-heading leading-snug m-0">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-[#475569] leading-relaxed m-0 font-sans">
-                      {item.desc}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Right 4 Cols: Tall Anchored Photo */}
-            <div className="lg:col-span-4 relative min-h-[340px] lg:min-h-0 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
-              <img
-                src="/images/matri-seva.jpg"
-                alt="Matri Seva Community doorstep care in Vrindavan"
-                className="lg:absolute lg:inset-0 w-full h-full object-cover object-center"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Serving Without Boundaries — Editorial Numbered Rows */}
-      <section className="py-12 sm:py-16 px-4 bg-[#fbfaf8] border-y border-slate-200/70">
-        <div className="site-container space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 border-b border-slate-200/80">
-            <div className="lg:col-span-6">
-              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
-                Serving without boundaries,
-                <span className="block text-[#64748b] font-light">
-                  like one loving family
-                </span>
-              </h2>
-            </div>
-            <div className="lg:col-span-6 lg:flex lg:justify-end">
-              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
-                Enhancing physical, emotional, and spiritual well-being across the community so no elderly mother is denied care due to economic circumstances.
-              </p>
-            </div>
-          </div>
-
-          <div className="divide-y divide-slate-200/80">
-            {BOUNDARYLESS_PILLARS.map((pillar) => (
-              <div
-                key={pillar.num}
-                className="group py-6 sm:py-7 px-4 sm:px-6 -mx-4 sm:-mx-6 rounded-2xl grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center transition-all duration-300 hover:bg-white hover:shadow-xs border-l-2 border-transparent hover:border-l-[#003896]"
-              >
-                <div className="lg:col-span-5 flex items-center gap-4 transition-transform duration-300 group-hover:translate-x-1.5">
-                  <span className={`text-2xl sm:text-3xl font-light tabular-nums font-heading transition-transform duration-300 group-hover:scale-110 ${pillar.accent}`}>
-                    {pillar.num}
-                  </span>
-                  <h3 className="text-base sm:text-lg font-bold text-[#0f172a] group-hover:text-[#003896] transition-colors duration-300 font-heading m-0">
-                    {pillar.title}
-                  </h3>
-                </div>
-                <div className="lg:col-span-7">
-                  <p className="text-sm sm:text-[15px] text-[#475569] group-hover:text-[#0f172a] transition-colors duration-300 leading-relaxed m-0 font-sans">
-                    {pillar.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. How We Serve Daily (3-Step Horizontal Flow) + Full-Width Hospital Banner */}
+      {/* 3. Gapless 6 Flip Cards — Our ashram without walls, serving 3,100+ aged widows */}
       <section className="py-12 sm:py-16 px-4 bg-white">
         <div className="site-container space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 border-b border-slate-200/80">
-            <div className="lg:col-span-6">
-              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
-                How we serve the
-                <span className="block text-[#64748b] font-light">
-                  community mothers daily
-                </span>
-              </h2>
-            </div>
-            <div className="lg:col-span-6 lg:flex lg:justify-end">
-              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
-                From morning active ageing and milk distribution to neighborhood home visits and 24-hour hospital assistance.
-              </p>
-            </div>
+          <div className="text-center max-w-2xl mx-auto">
+            <h2
+              style={{ fontSize: '24px', color: '#18181b' }}
+              className="!text-[24px] sm:!text-[26px] font-normal tracking-[-0.02em] !text-[#18181b] font-heading leading-snug m-0"
+            >
+              Our ashram without walls, serving 3,100+ aged widows
+            </h2>
           </div>
 
-          {/* 4-Column Joined Architectural Daily Care Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#003896]/15 divide-y sm:divide-y-0 sm:divide-x divide-[#003896]/15 bg-[#fbfaf8]/80">
-            <div className="px-6 py-8 sm:px-7 sm:py-10 flex flex-col items-center text-center hover:bg-white transition-colors duration-200">
-              <Utensils className="w-7 h-7 text-[#003896]" strokeWidth={1.5} />
-              <span className="mt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[#003896] font-sans">
-                9:00 AM – 11:00 AM
-              </span>
-              <h3 className="mt-2 mb-2.5 text-sm font-bold text-[#0f172a] font-heading leading-snug">
-                Active Ageing &amp; Milk Distribution
-              </h3>
-              <p className="text-sm text-[#475569] leading-relaxed m-0 font-sans">
-                Community Care Assistants guide mothers through Yoga, Energization, Healing Prayers, and Mantra chanting before distributing fresh milk and vegetables.
-              </p>
-            </div>
-
-            <div className="px-6 py-8 sm:px-7 sm:py-10 flex flex-col items-center text-center hover:bg-white transition-colors duration-200">
-              <Users className="w-7 h-7 text-[#e65100]" strokeWidth={1.5} />
-              <span className="mt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e65100] font-sans">
-                11:00 AM Onwards
-              </span>
-              <h3 className="mt-2 mb-2.5 text-sm font-bold text-[#0f172a] font-heading leading-snug">
-                20–25 Personal Home Visits
-              </h3>
-              <p className="text-sm text-[#475569] leading-relaxed m-0 font-sans">
-                Each Care Assistant personally visits 20–25 mothers in their assigned neighborhoods, assisting infirm mothers with chores and sharing warm companionship.
-              </p>
-            </div>
-
-            <div className="px-6 py-8 sm:px-7 sm:py-10 flex flex-col items-center text-center hover:bg-white transition-colors duration-200">
-              <Home className="w-7 h-7 text-[#c89317]" strokeWidth={1.5} />
-              <span className="mt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[#c89317] font-sans">
-                Ongoing Support
-              </span>
-              <h3 className="mt-2 mb-2.5 text-sm font-bold text-[#0f172a] font-heading leading-snug">
-                Rent &amp; Independent Living
-              </h3>
-              <p className="text-sm text-[#475569] leading-relaxed m-0 font-sans">
-                Mothers reside in their own rented rooms across Vrindavan and Radhakund, with the Yogananda Trust supporting monthly rents wherever needed.
-              </p>
-            </div>
-
-            <div className="px-6 py-8 sm:px-7 sm:py-10 flex flex-col items-center text-center hover:bg-white transition-colors duration-200">
-              <Ambulance className="w-7 h-7 text-[#002878]" strokeWidth={1.5} />
-              <span className="mt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[#002878] font-sans">
-                24x7 Hospital Duty
-              </span>
-              <h3 className="mt-2 mb-2.5 text-sm font-bold text-[#0f172a] font-heading leading-snug">
-                Daily Hospital Schedule
-              </h3>
-              <p className="text-sm text-[#475569] leading-relaxed m-0 font-sans">
-                Trust ambulances &amp; E-rickshaws handle OPD visits, tests, medicine delivery, and 24-hour Bedside Care Attendants for the full hospital stay.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Key Initiatives Under the Community Program — 2-Column Left-Accented Card Grid */}
-      <section className="py-12 sm:py-16 px-4 bg-[#fbfaf8] border-t border-slate-200/70">
-        <div className="site-container space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 border-b border-slate-200/80">
-            <div className="lg:col-span-6">
-              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
-                Key Initiatives
-                <span className="block text-[#64748b] font-light">
-                  under the Community program
-                </span>
-              </h2>
-            </div>
-            <div className="lg:col-span-6 lg:flex lg:justify-end">
-              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
-                Six integrated pillars of nourishment, doorstep seva, active ageing, free medical treatment, and sacred Vedic final rites.
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            {KEY_INITIATIVES.map((init, idx) => {
-              const isOpen = openInitiative === idx;
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-l border-slate-200/80 rounded-2xl overflow-hidden shadow-xs">
+            {FLIP_COMMUNITY_SERVICES.map((card) => {
+              const Icon = card.icon;
+              const isFlipped = Boolean(flippedCards[card.title]);
               return (
                 <div
-                  key={init.title}
-                  className={`bg-white rounded-2xl border border-slate-200/80 border-l-4 ${init.borderColor} transition-colors duration-200 overflow-hidden`}
+                  key={card.title}
+                  onClick={() => toggleFlip(card.title)}
+                  onMouseEnter={() => setFlippedCards((prev) => ({ ...prev, [card.title]: true }))}
+                  onMouseLeave={() => setFlippedCards((prev) => ({ ...prev, [card.title]: false }))}
+                  className="group h-[310px] sm:h-[325px] cursor-pointer select-none border-r border-b border-slate-200/80 bg-[#F4F6FA]"
+                  style={{ perspective: '1400px' }}
                 >
-                  <button
-                    type="button"
-                    onClick={() => toggleInitiative(idx)}
-                    aria-expanded={isOpen}
-                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-slate-50/70 transition-colors"
+                  <div
+                    className="relative w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    style={{
+                      transformStyle: 'preserve-3d',
+                      transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+                    }}
                   >
-                    <div className="flex items-center gap-4">
-                      <span className={`text-sm font-bold tabular-nums font-heading ${init.accentColor}`}>
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <h3 className="text-base sm:text-lg font-bold text-[#0f172a] font-heading m-0">
-                        {init.title}
-                      </h3>
+                    {/* FRONT */}
+                    <div
+                      className="absolute inset-0 bg-[#F4F6FA] flex flex-col justify-between"
+                      style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+                    >
+                      <div className="relative flex-1 w-full overflow-hidden bg-white">
+                        <img
+                          src={card.image}
+                          alt={card.title}
+                          className="w-full h-full object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
+                        />
+                      </div>
+
+                      <div className="px-4 py-3.5 flex items-center justify-between gap-3 bg-[#F4F6FA]">
+                        <h3
+                          style={{ fontWeight: 400 }}
+                          className="text-[16px] sm:text-[17px] font-normal text-[#18181b] font-heading m-0 leading-snug"
+                        >
+                          {card.title}
+                        </h3>
+                        <span className="w-8 h-8 rounded-full bg-white border border-slate-200 text-[#003896] flex items-center justify-center shrink-0 shadow-2xs transition-colors group-hover:bg-[#FACC15] group-hover:border-[#FACC15] group-hover:text-[#18181b]">
+                          <RotateCw className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
                     </div>
-                    <ChevronDown
-                      className={`w-5 h-5 shrink-0 transition-transform duration-300 ${init.accentColor} ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-6 pb-6 pt-1 border-t border-slate-100">
-                      <ul className="space-y-2.5 m-0 p-0 list-none text-sm text-[#475569] leading-relaxed font-sans pt-3">
-                        {init.points.map((pt) => (
-                          <li key={pt} className="flex items-start gap-3">
-                            <span
-                              className={`mt-2 w-1.5 h-1.5 rounded-sm shrink-0 ${init.dotColor}`}
-                              aria-hidden="true"
-                            />
-                            <span>{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
+
+                    {/* BACK */}
+                    <div
+                      className="absolute inset-0 bg-[#F4F6FA] p-6 sm:p-7 flex flex-col justify-between"
+                      style={{
+                        backfaceVisibility: 'hidden',
+                        WebkitBackfaceVisibility: 'hidden',
+                        transform: 'rotateY(180deg)',
+                      }}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="w-8 h-1 rounded-full bg-[#FACC15]" />
+                        <RotateCw className="w-4 h-4 text-[#003896]/70" />
+                      </div>
+
+                      <div className="flex flex-col items-center text-center space-y-3 my-auto py-2">
+                        <Icon className="w-9 h-9 text-[#003896]" strokeWidth={1.5} />
+                        <h3
+                          style={{ fontWeight: 400 }}
+                          className="text-[18px] sm:text-[19px] font-normal text-[#003896] font-heading m-0 leading-snug"
+                        >
+                          {card.title}
+                        </h3>
+                        <p className="text-[16px] text-slate-600 font-sans leading-relaxed m-0">
+                          {card.backText}
+                        </p>
+                      </div>
+
+                      <div className="h-2" />
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
@@ -578,23 +502,245 @@ export const MatriSevaCommunityPage: React.FC<MatriSevaCommunityPageProps> = ({
         </div>
       </section>
 
-      {/* 7. Stories of Change (Aalo Maa & Deepali Maa) */}
-      <section className="py-12 sm:py-16 px-4 bg-[#f4f8fe]">
-        <div className="site-container space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 border-b border-slate-200/80">
+      {/* 4. Serving without boundaries, like one loving family (Theme Blue, 1px Dividers) */}
+      <section className="py-14 sm:py-16 px-4 bg-[#003896] text-white">
+        <div className="site-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-8 border-b border-white/20">
             <div className="lg:col-span-6">
-              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
-                Stories of Change
-                <span className="block text-[#64748b] font-light">
-                  from our Community Mothers
-                </span>
+              <h2
+                style={{ color: '#ffffff' }}
+                className="main-heading !font-normal tracking-[-0.02em] !text-white font-heading leading-[1.2] m-0"
+              >
+                Serving without boundaries,
+                <br className="hidden sm:block" /> like one loving family
               </h2>
             </div>
-            <div className="lg:col-span-6 lg:flex lg:justify-end">
-              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
-                Real journeys of survival, healing, and newfound family love across Vrindavan and Radhakund.
+            <div className="lg:col-span-6">
+              <p className="text-blue-100/90 text-[16px] leading-relaxed m-0 font-sans">
+                Matri Seva cares for elderly, abandoned mothers and
+                <br className="hidden sm:block" /> sadhus across Vrindavan and Radhakund as one family.
               </p>
             </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/20">
+            {BOUNDARYLESS_PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.title}
+                  className="py-7 md:pt-9 md:pb-2 md:px-8 first:md:pl-0 last:md:pr-0 space-y-3.5"
+                >
+                  <Icon className="w-8 h-8 text-[#FACC15]" strokeWidth={1.6} />
+                  <h3
+                    style={{ color: '#ffffff', fontWeight: 400 }}
+                    className="text-[19px] font-normal !text-white font-heading m-0"
+                  >
+                    {pillar.title}
+                  </h3>
+                  <p className="text-[16px] text-blue-100/85 leading-relaxed m-0 font-sans">
+                    {pillar.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. How we serve the community mothers daily (Light Grey #F4F6FA, Sleek Icons, 1px Partitions) */}
+      <section className="py-12 sm:py-16 px-4 bg-[#F4F6FA]">
+        <div className="site-container space-y-8">
+          <div className="pb-4 border-b border-slate-200">
+            <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
+              How we serve the community mothers daily
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+            {DAILY_SERVICE_FLOW.map((step) => {
+              const StepIcon = step.icon;
+              return (
+                <div
+                  key={step.title}
+                  className="group py-6 sm:px-6 lg:first:pl-0 lg:last:pr-0 space-y-3.5"
+                >
+                  <div className="w-11 h-11 flex items-center justify-start text-[#003896] transition-transform duration-300 group-hover:scale-110">
+                    <StepIcon className="w-9 h-9" strokeWidth={1.45} />
+                  </div>
+                  <h3
+                    style={{ fontWeight: 400 }}
+                    className="text-[18px] font-normal text-[#003896] font-heading leading-snug m-0"
+                  >
+                    {step.title}
+                  </h3>
+                  <p className="text-[16px] text-[#334155] leading-relaxed font-sans m-0">
+                    {step.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Key Initiatives — Architectural Magazine Spread with Horizontal Pill Tabs */}
+      <section className="py-12 sm:py-16 px-4 bg-white">
+        <div className="site-container space-y-9">
+          {/* Header + Clean Horizontal Selector Pills */}
+          <div className="space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.18] m-0">
+                Key initiatives under the Community program
+              </h2>
+              <span className="text-xs font-bold tracking-[0.2em] text-[#003896] font-sans shrink-0">
+                {String(activeInitIndex + 1).padStart(2, '0')} / {String(KEY_INITIATIVES.length).padStart(2, '0')}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1">
+              {KEY_INITIATIVES.map((init, idx) => {
+                const Icon = init.icon;
+                const isActive = idx === activeInitIndex;
+                return (
+                  <button
+                    key={init.title}
+                    type="button"
+                    onClick={() => setActiveInitIndex(idx)}
+                    className={`w-full text-left flex items-center gap-3 py-3.5 px-1 bg-transparent border-0 border-b-2 transition-all duration-300 cursor-pointer group ${
+                      isActive
+                        ? 'border-[#003896]'
+                        : 'border-slate-200/80 hover:border-[#FACC15]'
+                    }`}
+                  >
+                    <span
+                      className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                        isActive
+                          ? 'bg-[#FACC15] text-[#003896]'
+                          : 'bg-[#F4F6FA] text-[#003896]/70 group-hover:text-[#003896]'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" strokeWidth={1.75} />
+                    </span>
+                    <span
+                      className={`text-[14.5px] font-sans leading-snug transition-colors ${
+                        isActive
+                          ? 'text-[#003896] font-semibold'
+                          : 'text-[#475569] font-normal group-hover:text-[#0f172a]'
+                      }`}
+                    >
+                      {init.title}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Open Magazine Spread: Uncovered Portrait Left + Clean Typography Right */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-2">
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[16/10] rounded-3xl overflow-hidden shadow-lg bg-[#F4F6FA]">
+                <img
+                  key={activeInit.image}
+                  src={activeInit.image}
+                  alt={activeInit.title}
+                  className="w-full h-full object-cover object-[center_20%] transition-all duration-700"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 lg:pl-4 space-y-5">
+              <h3
+                style={{ fontWeight: 400 }}
+                className="text-[24px] sm:text-[28px] font-normal text-[#0f172a] font-heading m-0 leading-snug"
+              >
+                {activeInit.title}
+              </h3>
+
+              <div className="w-12 h-0.5 bg-[#003896] rounded-full" />
+
+              <ul className="space-y-3.5 m-0 p-0 list-none text-[16px] sm:text-[17px] text-[#334155] leading-relaxed font-sans">
+                {activeInit.points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-3">
+                    <span className="w-2 h-2 rounded-full bg-[#FACC15] ring-2 ring-[#FACC15]/30 mt-2.5 shrink-0" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="pt-2 flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveInitIndex((prev) => (prev === 0 ? KEY_INITIATIVES.length - 1 : prev - 1))
+                  }
+                  aria-label="Previous initiative"
+                  className="w-9 h-9 rounded-full bg-[#FACC15] hover:bg-[#eab308] border border-[#FACC15] text-[#003896] flex items-center justify-center transition-all shadow-xs cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveInitIndex((prev) => (prev + 1) % KEY_INITIATIVES.length)}
+                  aria-label="Next initiative"
+                  className="w-9 h-9 rounded-full bg-[#FACC15] hover:bg-[#eab308] border border-[#FACC15] text-[#003896] flex items-center justify-center transition-all shadow-xs cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Impact of Matri Seva Community */}
+      <section className="bg-[#f4f8fe] overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="lg:col-span-5 relative min-h-[360px] lg:min-h-0 overflow-hidden">
+            <img
+              src="/images/fb-veg-milk-seva.jpg"
+              alt="Smiling elderly community mother cared for by Yogananda Trust"
+              className="lg:absolute lg:inset-0 w-full h-full object-cover object-[center_20%]"
+            />
+          </div>
+
+          <div className="lg:col-span-7 py-10 sm:py-12 px-4 sm:px-8 lg:px-12 flex flex-col justify-center space-y-6">
+            <div className="pb-4 border-b border-slate-200/80">
+              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
+                Impact
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
+              {IMPACT_POINTS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.text} className="group space-y-2 pt-1">
+                    <div
+                      className={`h-[1.5px] w-14 rounded-full bg-gradient-to-r ${item.bar} transition-all duration-300 group-hover:w-full`}
+                    />
+                    <div className="flex items-start gap-2.5">
+                      <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${item.color}`} />
+                      <p className="text-[15px] sm:text-[16px] text-[#334155] leading-relaxed m-0 font-sans">
+                        {item.text}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Stories of Change (Aalo Maa & Deepali Maa) */}
+      <section className="py-12 sm:py-14 px-4 bg-[#F4F6FA]">
+        <div className="site-container space-y-8">
+          <div className="pb-4 border-b border-slate-200">
+            <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
+              Stories of change from our community mothers
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -613,19 +759,16 @@ export const MatriSevaCommunityPage: React.FC<MatriSevaCommunityPageProps> = ({
                 <div className="p-6 sm:p-7 space-y-3 flex flex-col justify-center">
                   <div className="flex items-center gap-2 text-[#003896]">
                     <BookOpen className="w-4 h-4 shrink-0" />
-                    <h3 className="text-lg font-bold text-[#0f172a] font-heading m-0">
+                    <h3 className="text-[19px] font-normal text-[#0f172a] font-heading m-0">
                       {story.name}
                     </h3>
                   </div>
                   <blockquote
                     style={{ fontFamily: "'Fraunces', Georgia, serif" }}
-                    className="text-sm text-[#0f172a] italic leading-relaxed m-0"
+                    className="text-[16px] text-[#334155] italic leading-relaxed m-0"
                   >
                     &ldquo;{story.quote}&rdquo;
                   </blockquote>
-                  <p className="text-xs sm:text-[13.5px] text-[#475569] leading-relaxed m-0 font-sans">
-                    {story.body}
-                  </p>
                 </div>
               </div>
             ))}
@@ -633,35 +776,26 @@ export const MatriSevaCommunityPage: React.FC<MatriSevaCommunityPageProps> = ({
         </div>
       </section>
 
-      {/* 8. FAQ Section — Matching Matri Seva Ashram Editorial Arch + Border-Only Accordion */}
+      {/* 8. FAQs */}
       <section className="py-10 sm:py-12 px-4 bg-white">
         <div className="site-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 mb-8 border-b border-slate-200/80">
-            <div className="lg:col-span-6">
-              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
-                FAQs
-              </h2>
-            </div>
-            <div className="lg:col-span-6 lg:flex lg:justify-end">
-              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
-                Everything you need to know about our Community Seva program in Vrindavan &amp; Radhakund.
-              </p>
-            </div>
+          <div className="pb-5 mb-8 border-b border-slate-200/80">
+            <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
+              FAQs
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left Column: Anchored Portrait */}
-            <div className="lg:col-span-5 bg-[#003896] border border-[#002878]/80 rounded-[30px] pt-6 sm:pt-8 px-6 sm:px-8 overflow-hidden flex items-end justify-center min-h-[320px] sm:min-h-[380px]">
-              <div className="w-full max-w-[360px] aspect-[512/640] rounded-t-[34px] overflow-hidden shadow-[0_16px_28px_rgba(0,40,120,0.14)] bg-white">
+            <div className="lg:col-span-5 bg-[#003896] border border-[#002878]/80 rounded-[30px] pt-6 sm:pt-8 px-6 sm:px-8 overflow-hidden flex items-end justify-center min-h-[300px] sm:min-h-[360px]">
+              <div className="w-full max-w-[340px] aspect-[512/640] rounded-t-[34px] overflow-hidden shadow-[0_16px_28px_rgba(0,40,120,0.14)] bg-white">
                 <img
-                  src="/images/circle-of-love.jpg"
+                  src="/images/fb-mothers-prayer-circle.jpg"
                   alt="Community mothers cared for by Paramhansa Yogananda Trust"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-[center_20%]"
                 />
               </div>
             </div>
 
-            {/* Right Column: Interactive Accordion (Bottom Borders Only) */}
             <div className="lg:col-span-7 divide-y divide-slate-200/80 border-b border-slate-200/80">
               {FAQS.map((faq, idx) => {
                 const isOpen = openFaq === idx;
@@ -673,7 +807,7 @@ export const MatriSevaCommunityPage: React.FC<MatriSevaCommunityPageProps> = ({
                       aria-expanded={isOpen}
                       className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                     >
-                      <span className="text-base sm:text-lg font-semibold text-[#0f172a] font-heading">
+                      <span className="text-[17px] sm:text-[18px] font-semibold text-[#0f172a] font-heading">
                         {faq.q}
                       </span>
                       <ChevronDown
@@ -683,7 +817,7 @@ export const MatriSevaCommunityPage: React.FC<MatriSevaCommunityPageProps> = ({
                       />
                     </button>
                     {isOpen && (
-                      <div className="pb-5 pr-8 text-sm sm:text-[15px] text-[#334155] leading-relaxed font-sans">
+                      <div className="pb-5 pr-8 text-[16px] text-[#334155] leading-relaxed font-sans">
                         {faq.a}
                       </div>
                     )}

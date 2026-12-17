@@ -8,6 +8,7 @@ import { FloatingDonationWidget } from './components/FloatingDonationWidget';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { NeedAndUrgencyPage } from './pages/NeedAndUrgencyPage';
+import { OurWorkPage } from './pages/OurWorkPage';
 import { MatriSevaAshramPage } from './pages/MatriSevaAshramPage';
 import { MatriSevaCommunityPage } from './pages/MatriSevaCommunityPage';
 import { AarogyavardhanPage } from './pages/AarogyavardhanPage';
@@ -15,6 +16,7 @@ import { MealHealsPage } from './pages/MealHealsPage';
 import { ProgramDetailPage } from './pages/ProgramDetailPage';
 import { PashuSevaPage } from './pages/PashuSevaPage';
 import { HeartOfSevaPage } from './pages/HeartOfSevaPage';
+import { CircleOfLovePage } from './pages/CircleOfLovePage';
 import { InPersonSevaPage } from './pages/InPersonSevaPage';
 import { HealingPrayerPage } from './pages/HealingPrayerPage';
 import { ImpactCalculatorPage } from './pages/ImpactCalculatorPage';
@@ -138,6 +140,8 @@ export function App() {
           />
           <Route path="/about" element={<AboutPage onOpenDonate={handleOpenDonate} />} />
           <Route path="/need-and-urgency" element={<NeedAndUrgencyPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/work" element={<OurWorkPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/our-work" element={<OurWorkPage onOpenDonate={handleOpenDonate} />} />
           <Route path="/work/matri-seva-ashram" element={<MatriSevaAshramPage onOpenDonate={handleOpenDonate} />} />
           <Route path="/matri-seva-ashram" element={<MatriSevaAshramPage onOpenDonate={handleOpenDonate} />} />
           <Route path="/matriseva-ashram" element={<MatriSevaAshramPage onOpenDonate={handleOpenDonate} />} />
@@ -151,7 +155,7 @@ export function App() {
           <Route path="/programs/:slug" element={<ProgramDetailPage onOpenDonate={handleOpenDonate} />} />
           <Route path="/pashu-seva" element={<PashuSevaPage onOpenDonate={handleOpenDonate} />} />
           <Route path="/heart-of-seva" element={<HeartOfSevaPage onOpenDonate={handleOpenDonate} />} />
-          <Route path="/heart-of-seva/circle-of-love" element={<HeartOfSevaPage onOpenDonate={handleOpenDonate} />} />
+          <Route path="/heart-of-seva/circle-of-love" element={<CircleOfLovePage onOpenDonate={handleOpenDonate} />} />
           <Route path="/heart-of-seva/in-person-seva" element={<InPersonSevaPage onOpenDonate={handleOpenDonate} />} />
           <Route path="/heart-of-seva/healing-prayer" element={<HealingPrayerPage onOpenDonate={handleOpenDonate} />} />
           <Route path="/heart-of-seva/impact-calculator" element={<ImpactCalculatorPage onOpenDonate={handleOpenDonate} />} />

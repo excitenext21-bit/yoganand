@@ -14,7 +14,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({ onOpenDona
   return (
     <div className="bg-white min-h-screen">
       {/* Top Banner */}
-      <section className="bg-gradient-to-r from-[#002878] via-[#003896] to-[#002878] text-white pt-28 sm:pt-32 pb-16 px-4">
+      <section className="bg-gradient-to-r from-[#002878] via-[#003896] to-[#002878] text-white pt-24 sm:pt-28 pb-12 sm:pb-14 min-h-[450px] lg:min-h-[500px] flex items-center px-4">
         <div className="site-container max-w-4xl mx-auto space-y-4">
           <Link
             to="/#programs"
@@ -23,7 +23,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({ onOpenDona
             <ArrowLeft className="w-3.5 h-3.5" /> Back to All Seva Programs
           </Link>
 
-          <h1 className="text-[36px] font-normal text-white tracking-tight">
+          <h1 className="wonder-load-1 text-3xl sm:text-5xl lg:text-[44px] xl:text-[48px] font-black tracking-[-0.02em] text-white leading-[1.08] font-heading m-0">
             {program.title}
           </h1>
 
@@ -68,7 +68,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailPageProps> = ({ onOpenDona
                 <ul className="space-y-2.5">
                   {program.details.map((detail, index) => (
                     <li key={index} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#003896] shrink-0 mt-0.5" />
                       <span>{detail}</span>
                     </li>
                   ))}

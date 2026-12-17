@@ -12,7 +12,7 @@ export const CreativeLoader: React.FC<CreativeLoaderProps> = ({ onLoadingComplet
   const [isMounted, setIsMounted] = useState(true);
 
   const givingAffirmations = [
-    "When you serve a destitute Mata, you serve the Divine Mother.",
+    "When you serve a destitute Mother, you serve the Divine Mother.",
     "Your compassion transforms loneliness into lifelong dignity.",
     "The Sacred Power of Giving • Vrindavan & Radhakund"
   ];

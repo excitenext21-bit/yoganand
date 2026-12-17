@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
 import { 
-  Sparkles, 
-  Check,
-  ChevronRight,
   ArrowUpRight
 } from 'lucide-react';
 
@@ -10,134 +7,30 @@ interface HeartOfSevaProps {
   onOpenDonate: (portalType: 'indian' | 'foreign', programName?: string) => void;
 }
 
-interface ImpactTier {
-  threshold: number;
-  label: string;
-  badge?: string;
-  category: string;
-  title: string;
+interface SevaOption {
+  id: string;
+  name: string;
   desc: string;
-  items: string[];
-  image: string;
-  imageAlt: string;
-  accentColor: string;
-  gradient: string;
-  lightBg: string;
-  borderColor: string;
-  textColor: string;
-  pillActive: string;
+  fullDesc: string;
+  amount: number | null;
+  amountLabel: string;
 }
 
-const IMPACT_TIERS: ImpactTier[] = [
-  {
-    threshold: 500,
-    label: '₹500',
-    category: 'Essential Healthcare',
-    title: 'Monthly Chronic Medical Aid',
-    desc: 'Covers essential monthly blood pressure, diabetes, and joint mobility prescriptions for 1 elderly Mata.',
-    items: [
-      'Full 30-day chronic medication kit',
-      'Free doctor consultation & health vitals check',
-      'Doorstep medical attendant follow-up'
-    ],
-    image: '/images/aarogyavardhan-hero.jpg',
-    imageAlt: 'Doctor providing free healthcare to Mata',
-    accentColor: '#0284c7',
-    gradient: 'from-sky-500 to-blue-600',
-    lightBg: 'bg-sky-50/70',
-    borderColor: 'border-sky-300',
-    textColor: 'text-sky-700',
-    pillActive: 'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md shadow-sky-500/25 ring-2 ring-sky-400/50'
-  },
-  {
-    threshold: 1500,
-    label: '₹1,500',
-    category: 'Nutrition & Daily Sustenance',
-    title: 'Monthly Wholesome Rations & Fresh A2 Milk',
-    desc: 'Supplies a full 30-day nutrition kit with wheat flour, rice, lentils, pure mustard oil, vegetables, and daily cow milk.',
-    items: [
-      '15kg grains, pulses, spices & cooking oil',
-      'Daily 500ml pure fresh A2 cow milk',
-      'Seasonal fruits & bedside nutritional support'
-    ],
-    image: '/images/meal-heals-hero.jpg',
-    imageAlt: 'Daily hot meal and ration seva',
-    accentColor: '#059669',
-    gradient: 'from-emerald-500 to-teal-600',
-    lightBg: 'bg-emerald-50/70',
-    borderColor: 'border-emerald-300',
-    textColor: 'text-emerald-700',
-    pillActive: 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/25 ring-2 ring-emerald-400/50'
-  },
-  {
-    threshold: 3000,
-    label: '₹3,000',
-    badge: 'Most Needed',
-    category: 'Sacred Mata Adoption',
-    title: 'Complete Monthly Mata Adoption',
-    desc: 'Covers everything an elderly Mata needs to live in peace and sacred dignity: food, medicines, warm clothes, and room shelter.',
-    items: [
-      'Complete monthly nutrition kit & daily milk',
-      'Full medical checkups, prescriptions & diagnostics',
-      'Room rental assistance & warm seasonal bedding'
-    ],
-    image: '/images/matriseva-ashram-hero-new.jpg',
-    imageAlt: 'Destitute Mata smiling peacefully in Vrindavan',
-    accentColor: '#d97706',
-    gradient: 'from-amber-500 via-orange-500 to-amber-600',
-    lightBg: 'bg-amber-50/70',
-    borderColor: 'border-amber-300',
-    textColor: 'text-amber-800',
-    pillActive: 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white shadow-md shadow-amber-500/30 ring-2 ring-amber-400/50'
-  },
-  {
-    threshold: 6000,
-    label: '₹6,000',
-    category: 'Sight & Critical Healthcare',
-    title: 'Vision Restoration & Surgical Care',
-    desc: 'Funds specialized micro-incision cataract surgery with lens implants or inpatient hospitalization with zero out-of-pocket cost.',
-    items: [
-      'Micro-incision cataract surgery with IOL lens',
-      'Hospital transport, meals & inpatient nursing',
-      'Lifelong follow-up care & protective eyeglasses'
-    ],
-    image: '/images/aarogyavardhan-hero.jpg',
-    imageAlt: 'Cataract eye surgery restoring vision',
-    accentColor: '#6366f1',
-    gradient: 'from-indigo-600 to-purple-600',
-    lightBg: 'bg-indigo-50/70',
-    borderColor: 'border-indigo-300',
-    textColor: 'text-indigo-700',
-    pillActive: 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-500/25 ring-2 ring-indigo-400/50'
-  },
-  {
-    threshold: 12000,
-    label: '₹12,000',
-    category: 'Multi-Mata Pillar',
-    title: 'Full Lifelong Sustenance for 4 Matas',
-    desc: 'Transforms the lives of an entire household of 4 elderly Matas, ensuring they never face hunger, isolation, or abandonment again.',
-    items: [
-      'Full food, milk & healthcare kits for 4 Matas',
-      'Monthly doctor visits & emergency medical reserve',
-      'Companion care, sacred festivals & spiritual seva'
-    ],
-    image: '/images/circle-of-love-hero.jpg',
-    imageAlt: 'Group of elderly Matas in Vrindavan',
-    accentColor: '#e11d48',
-    gradient: 'from-rose-500 to-pink-600',
-    lightBg: 'bg-rose-50/70',
-    borderColor: 'border-rose-300',
-    textColor: 'text-rose-700',
-    pillActive: 'bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-md shadow-rose-500/25 ring-2 ring-rose-400/50'
-  }
+const SEVA_OPTIONS: SevaOption[] = [
+  { id: 'adopt', name: 'Adopt a Mother', desc: 'everything one mother needs for a month', fullDesc: 'Everything one mother needs for a month: wholesome meals, daily milk, medical care, clothing, and loving shelter.', amount: 10000, amountLabel: '₹10,000' },
+  { id: 'nitya-aahar', name: 'Nitya Aahar Seva', desc: 'daily milk and vegetables', fullDesc: 'Daily fresh A2 cow milk and seasonal vegetables delivered to elderly mothers across Vrindavan and Radhakund.', amount: 5000, amountLabel: '₹5,000' },
+  { id: 'anna', name: 'Anna Seva', desc: 'monthly ration', fullDesc: 'Complete monthly ration kit including wheat flour, rice, lentils, cooking oil, and essential groceries.', amount: 7500, amountLabel: '₹7,500' },
+  { id: 'vastra', name: 'Vastra Seva', desc: 'clothing', fullDesc: 'Clean sarees, blouses, petticoats, and warm seasonal clothing for elderly mothers.', amount: 5000, amountLabel: '₹5,000' },
+  { id: 'shayan', name: 'Shayan Seva', desc: 'bedding', fullDesc: 'Clean, comfortable mattresses, sheets, and warm winter blankets for restful sleep.', amount: 2000, amountLabel: '₹2,000' },
+  { id: 'paduka', name: 'Paduka Seva', desc: 'footwear', fullDesc: 'Comfortable, supportive footwear to protect elderly mothers as they walk.', amount: 1500, amountLabel: '₹1,500' },
+  { id: 'aarogyavardhan', name: 'Aarogyavardhan Seva', desc: 'medical care', fullDesc: 'Free OPD consultations, chronic prescriptions, diagnostic tests, surgeries, and hospital care.', amount: 2000, amountLabel: '₹2,000' },
+  { id: 'pashu', name: 'Pashu Seva', desc: 'feed the animals', fullDesc: "Two nutritious meals every day for Vrindavan's street dogs, cows, bulls, and monkeys.", amount: null, amountLabel: 'Any amount' },
 ];
 
 export const HeartOfSeva: React.FC<HeartOfSevaProps> = ({ onOpenDonate }) => {
-  const [sliderValue, setSliderValue] = useState<number>(3000);
+  const [selectedSevaId, setSelectedSevaId] = useState<string>('adopt');
 
-  // Find corresponding tier based on slider value
-  const currentTier = 
-    [...IMPACT_TIERS].reverse().find(t => sliderValue >= t.threshold) || IMPACT_TIERS[0];
+  const selectedSeva = SEVA_OPTIONS.find(s => s.id === selectedSevaId) || SEVA_OPTIONS[0];
 
   return (
     <section id="heart-of-seva" className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-white via-slate-50/60 to-white border-b border-slate-200">
@@ -149,60 +42,22 @@ export const HeartOfSeva: React.FC<HeartOfSevaProps> = ({ onOpenDonate }) => {
           
           <div className="w-full bg-white rounded-[24px] sm:rounded-[36px] shadow-xl border border-slate-200/70 p-5 sm:p-8 lg:p-12">
             
-            {/* Top Bar: Eyebrow Tag + Segmented Tier Tabs */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-5 mb-6 sm:mb-8 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span className="text-[11px] sm:text-xs uppercase tracking-[0.2em] font-bold text-slate-800 font-sans">
-                  SACRED IMPACT CALCULATOR
-                </span>
-              </div>
-
-              {/* Fast Tier Selector Pills - Each Tab in Different Color */}
-              <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-                {IMPACT_TIERS.map((tier) => {
-                  const isSelected = currentTier.threshold === tier.threshold;
-                  return (
-                    <button
-                      key={tier.threshold}
-                      type="button"
-                      onClick={() => setSliderValue(tier.threshold)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 border ${
-                        isSelected
-                          ? `${tier.pillActive} border-transparent font-bold scale-[1.03]`
-                          : `${tier.lightBg} ${tier.borderColor} ${tier.textColor} hover:brightness-95`
-                      }`}
-                    >
-                      <span>{tier.label}</span>
-                      {tier.badge && (
-                        <span className={`text-[9px] uppercase font-bold px-1.5 py-0.2 rounded-full ${
-                          isSelected ? 'bg-white/25 text-white' : 'bg-white/80 text-slate-900'
-                        }`}>
-                          {tier.badge}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
             {/* Main 2-Column Bento Layout */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               
               {/* Left Column: Heading, Subtext, Calculator Tier & Controls, Action Buttons, Stats */}
               <div className="lg:col-span-7 flex flex-col justify-between space-y-5 sm:space-y-6">
                 
-                {/* Section Headline matching standardized 24px font properties */}
+                {/* Section Headline matching standardized font properties */}
                 <div className="space-y-2">
-                  <h2 
-                    style={{ fontSize: '24px' }}
-                    className="!text-[24px] font-normal tracking-[-0.015em] text-[#18181b] leading-snug m-0 font-heading"
+                  <h2
+                    style={{ fontSize: '24px', color: '#18181b' }}
+                    className="!text-[24px] sm:!text-[26px] font-normal tracking-[-0.02em] !text-[#18181b] leading-snug m-0 font-heading"
                   >
                     A sacred way to serve &amp; restore dignity
                   </h2>
-                  <p className="text-[#444444] text-xs sm:text-sm leading-relaxed font-sans m-0 max-w-lg">
-                    See how your monthly pledge directly provides wholesome nutrition, free medical surgeries, and loving shelter for Vrindavan's elderly Matas.
+                  <p className="text-slate-600 text-[16px] font-sans font-normal leading-relaxed m-0 max-w-lg">
+                    Help us extend care and expand our services. Choose a seva:
                   </p>
                 </div>
 
@@ -210,113 +65,60 @@ export const HeartOfSeva: React.FC<HeartOfSevaProps> = ({ onOpenDonate }) => {
                 <div className="bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-100 space-y-3">
                   
                   <div className="flex items-baseline gap-2 pt-1">
-                    <span className={`text-3xl sm:text-4xl font-extrabold font-heading tracking-tight leading-none bg-gradient-to-r ${currentTier.gradient} bg-clip-text text-transparent`}>
-                      ₹{sliderValue.toLocaleString('en-IN')}
-                    </span>
-                    <span className="text-xs text-slate-500 font-sans font-medium">
-                      / monthly sacred pledge
+                    <span className="text-[24px] sm:text-[29px] font-extrabold font-heading tracking-tight leading-none text-[#003896]">
+                      {selectedSeva.amountLabel}
                     </span>
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 font-heading m-0 leading-snug">
-                    {currentTier.title}
+                  <h3 className="text-base sm:text-lg font-bold text-[#003896] font-heading m-0 leading-snug">
+                    {selectedSeva.name}
                   </h3>
 
-                  <p className="text-[#444444] text-xs sm:text-[13px] leading-relaxed font-sans m-0">
-                    {currentTier.desc}
+                  <p className="text-[#444444] text-[16px] leading-relaxed font-sans m-0">
+                    {selectedSeva.fullDesc}
                   </p>
 
-                  {/* Checklist of deliverables */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-200/60">
-                    {currentTier.items.map((item, idx) => (
-                      <div key={idx} className="flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-700 font-sans">
-                        <div 
-                          className="w-4 h-4 rounded-full text-white flex items-center justify-center shrink-0"
-                          style={{ backgroundColor: currentTier.accentColor }}
+                  {/* Direct Seva Options Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-200/60">
+                    {SEVA_OPTIONS.map((seva) => {
+                      const isSevaActive = selectedSevaId === seva.id;
+                      return (
+                        <button
+                          key={seva.id}
+                          type="button"
+                          onClick={() => setSelectedSevaId(seva.id)}
+                          className={`text-left px-3.5 py-2.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                            isSevaActive
+                              ? 'bg-[#003896] text-white border-[#003896] shadow-xs'
+                              : 'bg-white hover:bg-[#F4F6FA] text-[#18181b] border-slate-200/80'
+                          }`}
                         >
-                          <Check className="w-2.5 h-2.5 stroke-[1]" />
-                        </div>
-                        <span className="font-medium truncate">{item}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Interactive Slider */}
-                  <div className="pt-2">
-                    <input
-                      type="range"
-                      min="500"
-                      max="15000"
-                      step="500"
-                      value={sliderValue}
-                      onChange={(e) => setSliderValue(Number(e.target.value))}
-                      className="w-full h-2 bg-gradient-to-r from-sky-400 via-emerald-400 via-amber-400 via-indigo-500 to-rose-500 rounded-lg appearance-none cursor-pointer focus:outline-none accent-slate-900"
-                    />
-                    <div className="flex justify-between items-center text-[10px] text-slate-500 font-sans pt-1">
-                      <span>₹500 / mo</span>
-                      <span className="text-slate-400">← Drag slider to explore impact →</span>
-                      <span>₹15,000+ / mo</span>
-                    </div>
+                          <span className={`text-[16px] font-semibold font-sans truncate ${isSevaActive ? 'text-white' : 'text-[#18181b]'}`}>
+                            {seva.name}
+                          </span>
+                          <span className={`text-xs font-bold font-sans shrink-0 px-2 py-0.5 rounded-md ${
+                            isSevaActive
+                              ? 'bg-[#FACC15] text-[#18181b]'
+                              : 'bg-[#F4F6FA] text-[#003896]'
+                          }`}>
+                            {seva.amountLabel}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
 
                 </div>
 
-                {/* Two Action Buttons - Dynamic Color Matching Selected Tier */}
-                <div className="flex flex-wrap items-center gap-3 pt-1">
+                {/* Donate Now Button (same style as Hero section, right-aligned) */}
+                <div className="pt-1 flex justify-end">
                   <button
                     type="button"
-                    onClick={() => onOpenDonate('indian', currentTier.title)}
-                    className="bg-white hover:bg-slate-50 text-[#18181b] rounded-full pl-5 pr-2 py-2 shadow-xs border border-slate-200/70 inline-flex items-center gap-3.5 transition-all cursor-pointer group select-none"
+                    onClick={() => onOpenDonate('indian', `${selectedSeva.name} (${selectedSeva.desc})`)}
+                    className="btn-donate text-[13px] font-semibold cursor-pointer"
                   >
-                    <span className="text-xs sm:text-sm font-medium font-sans">
-                      Pledge ₹{sliderValue.toLocaleString('en-IN')} Monthly
-                    </span>
-                    <span className="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center group-hover:scale-105 transition-transform">
-                      <ChevronRight className="w-4 h-4" />
-                    </span>
+                    <span>Donate Now</span>
                   </button>
-
-                  <button
-                    type="button"
-                    onClick={() => onOpenDonate('indian')}
-                    className="px-5 py-2.5 rounded-full border border-slate-300 hover:border-slate-400 text-slate-700 font-medium text-xs sm:text-sm hover:bg-slate-50 transition-all cursor-pointer"
-                  >
-                    <span>One-Time Seva Gift</span>
-                  </button>
-                </div>
-
-                {/* Bottom 3 Metrics with vertical divider lines (exact match to 15,2K | 4,5K | ∞) */}
-                <div className="flex items-center gap-6 sm:gap-8 pt-4 border-t border-slate-100">
-                  <div>
-                    <span className="text-xl sm:text-2xl font-extrabold text-[#18181b] font-heading block">
-                      1,500+
-                    </span>
-                    <span className="text-[11px] text-slate-500 font-sans">
-                      Matas in Care
-                    </span>
-                  </div>
-
-                  <div className="h-8 border-r border-slate-200"></div>
-
-                  <div>
-                    <span className="text-xl sm:text-2xl font-extrabold text-[#18181b] font-heading block">
-                      3,200+
-                    </span>
-                    <span className="text-[11px] text-slate-500 font-sans">
-                      Daily Fresh Meals
-                    </span>
-                  </div>
-
-                  <div className="h-8 border-r border-slate-200"></div>
-
-                  <div>
-                    <span className="text-xl sm:text-2xl font-extrabold text-[#18181b] font-heading block">
-                      100%
-                    </span>
-                    <span className="text-[11px] text-slate-500 font-sans">
-                      Direct Seva
-                    </span>
-                  </div>
                 </div>
 
               </div>
@@ -330,42 +132,36 @@ export const HeartOfSeva: React.FC<HeartOfSevaProps> = ({ onOpenDonate }) => {
                 </div>
 
                 {/* Floating Sparkles & Accent Dots */}
-                <span className="absolute top-28 right-[48%] text-emerald-600 text-base font-bold select-none z-20">✦</span>
-                <span className="absolute bottom-24 right-[42%] text-emerald-600 text-sm font-bold select-none z-20">✦</span>
+                <span className="absolute top-28 right-[48%] text-[#003896] text-base font-bold select-none z-20">✦</span>
+                <span className="absolute bottom-24 right-[42%] text-[#003896] text-sm font-bold select-none z-20">✦</span>
                 <div className="w-2.5 h-2.5 rounded-full bg-cyan-400/80 absolute bottom-16 right-16 z-20"></div>
                 <div className="w-2 h-2 rounded-full bg-purple-400/80 absolute top-8 right-12 z-20"></div>
 
                 {/* Bento Card 1: Top-Left (Pastel Sky Blue Background) */}
-                <div className="absolute top-2 left-0 w-[52%] aspect-4/5 rounded-[28px] overflow-hidden bg-[#89d0ec] shadow-md border-4 border-white z-10 group">
+                <div className="absolute top-2 left-0 w-[52%] aspect-4/5 rounded-[28px] overflow-hidden bg-[#89d0ec] shadow-md border-2 border-white z-10 group">
                   <img 
                     src="/images/in-person-seva-hero.jpg" 
-                    alt="Mata in Vrindavan" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    alt="Mother in Vrindavan" 
+                    className="w-full h-full object-cover object-[85%_20%] group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
 
                 {/* Bento Card 2: Top-Right (Pastel Lilac Background, Shifted Lower) */}
-                <div className="absolute top-14 right-0 w-[47%] aspect-4/5 rounded-[28px] overflow-hidden bg-[#b8a5ea] shadow-md border-4 border-white z-10 group">
+                <div className="absolute top-14 right-0 w-[47%] aspect-4/5 rounded-[28px] overflow-hidden bg-[#b8a5ea] shadow-md border-2 border-white z-10 group">
                   <img 
                     src="/images/healing-prayer-hero.jpg" 
-                    alt="Mata with peaceful smile" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    alt="Mother with peaceful smile" 
+                    className="w-full h-full object-cover object-right group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
 
                 {/* Bento Card 3: Bottom-Left (Pastel Sage Green Background) */}
-                <div className="absolute bottom-0 left-6 w-[52%] aspect-4/3 rounded-[28px] overflow-hidden bg-[#77a884] shadow-md border-4 border-white z-10 group">
+                <div className="absolute bottom-0 left-6 w-[52%] aspect-4/3 rounded-[28px] overflow-hidden bg-[#77a884] shadow-md border-2 border-white z-10 group">
                   <img 
                     src="/images/matriseva-community-hero.jpg" 
-                    alt="Mata with warm meal and tea" 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    alt="Mother with warm meal and tea" 
+                    className="w-full h-full object-cover object-[0%_20%] group-hover:scale-105 transition-transform duration-500"
                   />
-                </div>
-
-                {/* Floating Lavender Pill Badge (Bottom-Right with rings icon) */}
-                <div className="bg-[#b8a5ea] text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5 absolute bottom-10 right-2 sm:right-6 z-20 text-xs font-bold">
-                  <Sparkles className="w-4 h-4 fill-white" />
-                  <span>Matri Seva</span>
                 </div>
 
               </div>

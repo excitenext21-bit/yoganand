@@ -67,10 +67,10 @@ export const initialPrograms: ProgramItem[] = [
   {
     id: 'prog-1',
     slug: 'matri-seva-ashram',
-    title: 'Matri Seva (Ashram)',
+    title: 'Matri Seva Ashram',
     category: 'Matri Seva',
-    tagline: 'A Sanctum of Lifelong Shelter, Care & Spiritual Peace',
-    description: 'Providing safe, dignified residential living, comfortable bedding, and round-the-clock loving care for elderly Matas who have no family or home.',
+    tagline: 'A family away from home',
+    description: 'A family away from home. Infirm mothers live in our 4 ashrams with food, clothing, free medical care, kirtan, meditation and round-the-clock care.',
     image: '/images/portfolio-ashram.jpg',
     impactMetric: '280+ Mothers',
     beneficiariesCount: '280 Residents',
@@ -85,7 +85,7 @@ export const initialPrograms: ProgramItem[] = [
     mediaGallery: [
       { type: 'video', src: '/videos/gallery-video-1.mp4', poster: '/images/trust_matas/mata_b5.jpg', caption: 'Sacred Ashram Life & Joyful Sisterhood' },
       { type: 'video', src: '/videos/gallery-video-2.mp4', poster: '/images/trust_matas/bhakti_manaa_maa.jpg', caption: 'Morning & Evening Devotional Kirtan' },
-      { type: 'image', src: '/images/hero-seva.jpg', caption: 'Warm Ashram Courtyard in Vrindavan' },
+      { type: 'image', src: '/images/fb-ashram-smiling.jpg', caption: 'Warm Ashram Life in Vrindavan' },
       { type: 'image', src: '/images/trust_matas/bhakti_manaa_maa.jpg', caption: 'Bhakti Manaa Maa at Matri Seva Ashram' },
       { type: 'image', src: '/images/trust_matas/mata_b1.jpg', caption: 'Peaceful Daily Living Quarters' }
     ]
@@ -93,12 +93,12 @@ export const initialPrograms: ProgramItem[] = [
   {
     id: 'prog-2',
     slug: 'matri-seva-community',
-    title: 'Matri Seva (Community)',
+    title: 'Matri Seva Community',
     category: 'Matri Seva',
-    tagline: 'Supporting Matas Right in Their Rented Rooms Across Vrindavan',
-    description: 'Over 1,200 elderly Matas choose to reside independently in humble quarters across Vrindavan and Radhakund. We deliver monthly rations, fresh milk, vegetables, and living stipends directly to their doorsteps.',
+    tagline: 'Our ashram without walls',
+    description: 'Our ashram without walls. Mothers in their own rooms receive daily milk and vegetables, monthly rations, home visits, help with rent and free medical care.',
     image: '/images/portfolio-community.jpg',
-    impactMetric: '1,200+ Matas',
+    impactMetric: '1,200+ Mothers',
     beneficiariesCount: '1,200+ Registered',
     monthlyGoal: 850000,
     raisedAmount: 764000,
@@ -112,7 +112,7 @@ export const initialPrograms: ProgramItem[] = [
       { type: 'video', src: '/videos/gallery-video-3.mp4', poster: '/images/trust_matas/mata_ration_seva.jpg', caption: 'Doorstep Monthly Ration & Care Delivery' },
       { type: 'image', src: '/images/trust_matas/mata_ration_seva.jpg', caption: 'Monthly Grocery & Grain Kits' },
       { type: 'image', src: '/images/trust_matas/deepa_maa.jpg', caption: 'Deepa Maa Receiving Community Support' },
-      { type: 'image', src: '/images/circle-of-love.jpg', caption: 'Community Gathering & Garland Crafting' }
+      { type: 'image', src: '/images/fb-bhajan-hall.jpg', caption: 'Community Kirtan & Satsang Gathering' }
     ]
   },
   {
@@ -120,9 +120,9 @@ export const initialPrograms: ProgramItem[] = [
     slug: 'aarogyavardhan',
     title: 'Aarogyavardhan',
     category: 'Healthcare',
-    tagline: 'Free Multispecialty Medical, Bedside & Surgical Care',
-    description: 'Committed to making comprehensive healthcare completely free for elderly Matas and sadhus. Covers regular OPD consultations, chronic medicines for diabetes and hypertension, major surgeries, and cancer treatments.',
-    image: '/images/portfolio-aarogya.jpg',
+    tagline: 'Free healthcare in and around Vrindavan',
+    description: 'Free healthcare for all the destitute in and around Vrindavan, from OPD and medicines to surgeries, transplants and hospital stays.',
+    image: '/images/fb-medical-care.jpg',
     impactMetric: '5,600+ Surgeries & OPDs',
     beneficiariesCount: '5,600+ Patients',
     monthlyGoal: 600000,
@@ -134,8 +134,8 @@ export const initialPrograms: ProgramItem[] = [
       'Emergency bedside hospice and palliative care'
     ],
     mediaGallery: [
-      { type: 'video', src: '/videos/gallery-video-4.mp4', poster: '/images/aarogyavardhan.jpg', caption: 'Restoring Vision & Health in Vrindavan' },
-      { type: 'image', src: '/images/aarogyavardhan.jpg', caption: 'Aarogyavardhan Clinic Doctor Consultation' },
+      { type: 'video', src: '/videos/gallery-video-4.mp4', poster: '/images/need-healthcare.jpg', caption: 'Restoring Health in Vrindavan' },
+      { type: 'image', src: '/images/need-healthcare.jpg', caption: 'Aarogyavardhan Bedside Medical Care' },
       { type: 'image', src: '/images/trust_matas/anupama_maa.jpg', caption: 'Post-Surgery Recovery & Care' },
       { type: 'image', src: '/images/trust_matas/aalo_maa.jpg', caption: 'Aalo Maa After Successful Treatment' }
     ]
@@ -143,25 +143,25 @@ export const initialPrograms: ProgramItem[] = [
   {
     id: 'prog-4',
     slug: 'pashu-seva',
-    title: 'Pashu Seva (Animal Care)',
+    title: 'Pashu Seva',
     category: 'Animal Welfare',
-    tagline: 'Sacred Cow Seva & Stray Animal Rescue in Holy Vrindavan',
-    description: 'Extending compassion to Vrindavan’s sacred cows, abandoned calves, and street animals. We provide daily fresh green fodder, veterinary medical treatments, and shelter for injured animals.',
-    image: '/images/pashu-seva-hero.jpg',
-    impactMetric: '480+ Animals Daily',
-    beneficiariesCount: '480 Animals',
+    tagline: 'Two meals every day',
+    description: "Two meals every day for Vrindavan's street dogs, cows, bulls and monkeys.",
+    image: '/images/seva-9.jpg',
+    impactMetric: '521 Animals Daily',
+    beneficiariesCount: '163 Dogs, 72 Cows, 36 Bulls & 250 Monkeys',
     monthlyGoal: 250000,
     raisedAmount: 215000,
     details: [
-      'Daily fresh green grass, jaggery, and fodder for Gaushala cows',
-      'On-call veterinary medical emergency care',
-      'Sterilization, vaccination, and rabies prevention',
-      'Winter protective coats and bedding for street animals'
+      'Two nutritious meals served every day without a break',
+      'Caring for 163 stray dogs, 72 cows, 36 bulls and 250 monkeys',
+      'Staff driving feeding rounds across Vrindavan streets daily',
+      'A lasting bond of trust formed since the lockdown'
     ],
     mediaGallery: [
-      { type: 'image', src: '/images/pashu-seva.jpg', caption: 'Sacred Gau Seva at Trust Gaushala' },
-      { type: 'image', src: '/images/hero-seva.jpg', caption: 'Matas Caring for Ashram Calves' },
-      { type: 'image', src: '/images/matri-seva.jpg', caption: 'Daily Fresh Green Fodder & Care' }
+      { type: 'image', src: '/images/pashu-real-monkeys.jpg', caption: 'Hand-feeding street monkeys across Vrindavan' },
+      { type: 'image', src: '/images/pashu-real-dogs.jpg', caption: 'Daily meals for Vrindavan street dogs and monkeys' },
+      { type: 'image', src: '/images/pashu-real-cows-2.jpg', caption: 'Nourishing stray cows and bulls every day' }
     ]
   },
   {
@@ -169,24 +169,23 @@ export const initialPrograms: ProgramItem[] = [
     slug: 'meal-heals',
     title: 'Meal Heals',
     category: 'Nutrition',
-    tagline: 'Pure, Sattvic Daily Nutrition Prepared with Devotion',
-    description: 'Hot, hygienic, nutritious vegetarian meals cooked fresh in our ashram kitchen every morning. Delivered to elderly mothers, disabled sadhus, and pilgrimage seekers who cannot cook for themselves.',
-    image: '/images/portfolio-meal-heals.jpg',
-    impactMetric: '3,200+ Meals Daily',
-    beneficiariesCount: '3,200 Daily Plates',
+    tagline: 'Nutritious meals outside AIIMS, New Delhi',
+    description: 'Free, nutritious meals with healing prayers and friendship for patients and caregivers outside AIIMS, New Delhi.',
+    image: '/images/meal-heals-real-serving.png',
+    impactMetric: '650+ Meals Daily',
+    beneficiariesCount: '650+ Patients & Caregivers Daily',
     monthlyGoal: 400000,
     raisedAmount: 391000,
     details: [
-      'Pure ghee, pulses, grains, and seasonal vegetables',
-      'Special soft, low-spice diets for elderly mothers',
-      'Hygienic stainless-steel delivery containers',
-      'Festival special feast distributions'
+      'Free, nutritious meals outside AIIMS, New Delhi',
+      "Paramhansa Yogananda's healing prayers offered daily",
+      'Emotional support, friendship and a listening ear',
+      'Simple breathing & energisation techniques to ease anxiety'
     ],
     mediaGallery: [
-      { type: 'video', src: '/videos/gallery-video-3.mp4', poster: '/images/meal-heals.jpg', caption: 'Serving Warm Sattvic Meals Daily' },
-      { type: 'image', src: '/images/meal-heals.jpg', caption: 'Fresh Hot Rotis, Dal & Vegetables' },
-      { type: 'image', src: '/images/trust_matas/mata_feeding_seva.jpg', caption: 'Annapurna Seva Courtyard Meal Distribution' },
-      { type: 'image', src: '/images/matri-seva.jpg', caption: 'Serving Meals with Love & Reverence' }
+      { type: 'image', src: '/images/meal-heals-real-queue.png', caption: 'Serving Patients & Caregivers Outside AIIMS, New Delhi' },
+      { type: 'image', src: '/images/meal-heals-real-prayer.png', caption: 'Daily Healing Prayers Outside AIIMS' },
+      { type: 'image', src: '/images/meal-heals-real-care.png', caption: 'Listening & Emotional Friendship for Visiting Families' }
     ]
   }
 ];
@@ -194,47 +193,47 @@ export const initialPrograms: ProgramItem[] = [
 export const donorTestimonials: DonorTestimonial[] = [
   {
     id: 'donor-1',
-    donorName: 'Rajeshwari & Vivek Malhotra',
-    location: 'New Delhi, India',
-    role: 'Monthly Patron Donors',
-    quote: 'Visiting the Vrindavan Ashram changed our family forever. Seeing the Matas smile with dignity, receive hot meals, and live in spotless rooms showed us that every rupee reaches the mothers directly.',
-    impactHighlight: 'Sponsoring 4 Matas monthly since 2020',
-    programSupported: 'Matri Seva (Ashram)',
-    initials: 'RM',
-    supportedSince: '2020'
+    donorName: 'Shalini Kumar',
+    location: '',
+    role: 'Donor',
+    quote: 'There is much that goes on behind the scenes to look after such a large number of elderly people. I would encourage everyone to visit and support this most worthy trust. The blessings you get are tremendous.',
+    impactHighlight: '',
+    programSupported: 'Matri Seva',
+    initials: 'SK',
+    supportedSince: ''
   },
   {
     id: 'donor-2',
-    donorName: 'Dr. Arvind Krishnan',
-    location: 'Bengaluru, India',
-    role: 'Aarogyavardhan Medical Patron',
-    quote: 'As a physician, I am deeply impressed by Aarogyavardhan. From cataract surgeries to doorstep chronic medicines, the Trust delivers hospital-grade care with genuine warmth and full 80G transparency.',
-    impactHighlight: 'Sponsored 25+ cataract surgeries',
-    programSupported: 'Aarogyavardhan',
-    initials: 'AK',
-    supportedSince: '2021'
+    donorName: 'Neelam Shahani',
+    location: '',
+    role: 'Donor',
+    quote: 'Our mothers now have their basic needs met and a home filled with joy, security and respect. The funds are used very properly for their welfare.',
+    impactHighlight: '',
+    programSupported: 'Matri Seva',
+    initials: 'NS',
+    supportedSince: ''
   },
   {
     id: 'donor-3',
-    donorName: 'Meera & Sanjay Kapoor',
-    location: 'San Jose, California (USA)',
-    role: 'International FCRA Supporters',
-    quote: 'Contributing from abroad through the FCRA portal was effortless, and receiving photos and updates of the mothers we support fills our home with Paramhansa Yogananda-ji’s spirit of selfless seva.',
-    impactHighlight: 'Annual Meal Heals & Community Sponsors',
-    programSupported: 'Matri Seva (Community)',
-    initials: 'MK',
-    supportedSince: '2019'
+    donorName: 'Saiganesh Sairaman',
+    location: '',
+    role: 'Donor',
+    quote: 'Everyone at the trust works not just with integrity and transparency, but with enormous compassion and commitment to service.',
+    impactHighlight: '',
+    programSupported: 'Matri Seva',
+    initials: 'SS',
+    supportedSince: ''
   },
   {
     id: 'donor-4',
-    donorName: 'Priya Nair',
-    location: 'Mumbai, India',
-    role: 'Festival & Meal Heals Donor',
-    quote: 'We celebrate our parents’ anniversaries by sponsoring Meal Heals and Pashu Seva in Vrindavan. The Trust team shares timely receipts and genuine gratitude from the ashram.',
-    impactHighlight: '1,000+ Sattvic meals sponsored',
-    programSupported: 'Meal Heals & Pashu Seva',
-    initials: 'PN',
-    supportedSince: '2022'
+    donorName: 'Minal',
+    location: '',
+    role: 'Donor',
+    quote: "I want them to be happy and live with dignity in the twilight years of their life. I am often told how the money is spent on the mothers' wellbeing.",
+    impactHighlight: '',
+    programSupported: 'Matri Seva',
+    initials: 'M',
+    supportedSince: ''
   }
 ];
 
@@ -301,7 +300,7 @@ export const officeLocations = {
     title: 'Head Office (Vrindavan)',
     type: 'Head Office & Seva Kendra',
     address: '235 Radha Niwas, Near Old Bus Stand, Vrindavan - 281121',
-    phone: '+91 8433147393 / +91 86509 11000',
+    phone: '+91 84331 47393 / +91 86509 11000',
     email: 'communication@yoganandatrust.org',
     hours: 'Monday – Sunday: 8:00 AM – 7:00 PM',
     mapUrl: 'https://www.google.com/maps/place/Radha+Niwas,+Mathura+-+Vrindavan+Marg,+Gaura+Nagar+Colony,+Vrindavan,+Uttar+Pradesh+281121/@27.5756659,77.6936576,17z/data=!4m10!1m2!2m1!1s235+Radha+Niwas,+Near+Old+Bus+Stand,+Vrindavan+-+281121!3m6!1s0x39736e325e70f83b:0x6c54812cc825f207!8m2!3d27.5756612!4d77.6962325!15sCjcyMzUgUmFkaGEgTml3YXMsIE5lYXIgT2xkIEJ1cyBTdGFuZCwgVnJpbmRhdmFuIC0gMjgxMTIxkgEUcmVzaWRlbnRpYWxfYnVpbGRpbmfgAQA!16s%2Fg%2F11c5bl0tsw?entry=ttu',
@@ -311,7 +310,7 @@ export const officeLocations = {
     title: 'Registered Office (New Delhi)',
     type: 'Registered Legal Office',
     address: '4th Floor, Gopal Das Bhawan, 28, Barakhamba Road, New Delhi - 110001',
-    phone: '+91 8433147393 / +91 86509 11000',
+    phone: '+91 84331 47393 / +91 86509 11000',
     email: 'communication@yoganandatrust.org',
     hours: 'Monday – Friday: 9:30 AM – 6:00 PM',
     mapUrl: 'https://maps.google.com/?q=4th+Floor+Gopal+Das+Bhawan+28+Barakhamba+Road+New+Delhi+110001',

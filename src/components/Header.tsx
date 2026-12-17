@@ -77,13 +77,11 @@ export const Header: React.FC<HeaderProps> = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // When not scrolled on Home hero, navigation text and logo are white; on Heart of Seva dark-photo left heroes, use white logo
+  // When not scrolled on Home hero or dark-photo left heroes, use white logo
   const isLightText = !scrolled && pathname === '/';
   const isWhiteLogo =
     !scrolled &&
     (pathname === '/' ||
-      pathname === '/heart-of-seva' ||
-      pathname === '/heart-of-seva/circle-of-love' ||
       pathname === '/heart-of-seva/healing-prayer');
 
   const navLinkClass = `py-1 transition-colors font-semibold ${
@@ -235,7 +233,7 @@ export const Header: React.FC<HeaderProps> = () => {
                             <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-0 group-hover/item:opacity-100 group-hover/item:translate-x-1 transition-all" />
                           </div>
                           <p className="text-[11.5px] leading-snug font-sans m-0 pt-1 break-words line-clamp-2 max-w-full text-[#444444]">
-                            Addressing abandonment, hunger &amp; urgent medical care for elderly Matas.
+                            Addressing abandonment, hunger &amp; urgent medical care for elderly Mothers.
                           </p>
                         </div>
                       </Link>
@@ -253,13 +251,14 @@ export const Header: React.FC<HeaderProps> = () => {
               onMouseEnter={handleWorkEnter}
               onMouseLeave={handleWorkLeave}
             >
-              <button 
-                onClick={() => setWorkDropdownOpen(!workDropdownOpen)}
-                className={dropdownTriggerClass}
+              <Link
+                to="/work"
+                onClick={() => setWorkDropdownOpen(false)}
+                className={`${dropdownTriggerClass} no-underline`}
               >
                 <span>Our Work</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 text-slate-500 ${workDropdownOpen ? 'rotate-180' : ''}`} />
-              </button>
+              </Link>
               
               {workDropdownOpen && (
                 <div 
@@ -276,8 +275,8 @@ export const Header: React.FC<HeaderProps> = () => {
                           workHoverItem === 'ashram' ? '/images/matriseva-ashram-hero-new.jpg?v=2' :
                           workHoverItem === 'community' ? '/images/matriseva-community-hero.jpg' :
                           workHoverItem === 'health' ? '/images/aarogyavardhan-hero.jpg' :
-                          workHoverItem === 'pashu' ? '/images/pashu-seva-hero.jpg' :
-                          '/images/meal-heals-hero.jpg'
+                          workHoverItem === 'pashu' ? '/images/pashu-real-cows-2.jpg' :
+                          '/images/meal-heals-real-launch.png'
                         } 
                         alt="Our Work Seva in Vrindavan"
                         className="absolute inset-0 w-full h-full object-cover transition-all duration-500 transform group-hover/img:scale-105"
@@ -295,8 +294,8 @@ export const Header: React.FC<HeaderProps> = () => {
                         </span>
                         <p className="text-white text-xs font-semibold leading-snug drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] font-sans m-0">
                           {
-                            workHoverItem === 'ashram' ? '280+ Destitute Matas in Ashram Haven' :
-                            workHoverItem === 'community' ? '1,200+ Matas Supported in Rented Rooms' :
+                            workHoverItem === 'ashram' ? '280+ Destitute Mothers in Ashram Haven' :
+                            workHoverItem === 'community' ? '1,200+ Mothers Supported in Rented Rooms' :
                             workHoverItem === 'health' ? '5,600+ Cataract & Hospital Surgeries' :
                             workHoverItem === 'pashu' ? 'Lifelong Sanctuary for Abandoned Cows' :
                             '3,200+ Fresh Plates Daily in Holy Dham'
@@ -308,7 +307,7 @@ export const Header: React.FC<HeaderProps> = () => {
                             workHoverItem === 'community' ? 'Monthly Groceries, Milk & Rent Stipend' :
                             workHoverItem === 'health' ? 'Free OPD, Diabetes & Heart Medicines' :
                             workHoverItem === 'pashu' ? 'Spacious Fodder & Medical Sanctuary' :
-                            'Pure Ghee Nutrition for Needy Matas'
+                            'Pure Ghee Nutrition for Needy Mothers'
                           }
                         </p>
                       </div>
@@ -336,7 +335,7 @@ export const Header: React.FC<HeaderProps> = () => {
                             Matri Seva Ashram (Shelter)
                           </p>
                           <p className="text-[11px] leading-snug font-sans m-0 pt-0.5 text-slate-500">
-                            Safe residential living for destitute Matas.
+                            Safe residential living for destitute Mothers.
                           </p>
                         </div>
                         <ChevronRight className="w-3 h-3 opacity-0 group-hover/item:opacity-100 transition-opacity shrink-0" />
@@ -353,7 +352,7 @@ export const Header: React.FC<HeaderProps> = () => {
                             : 'bg-transparent border-transparent hover:bg-slate-50'
                         }`}
                       >
-                        <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 bg-emerald-100 text-emerald-700">
+                        <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 bg-[#F4F6FA] text-[#003896]">
                           <ShoppingBag className="w-3.5 h-3.5" />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -361,7 +360,7 @@ export const Header: React.FC<HeaderProps> = () => {
                             Matri Seva Community (Rations)
                           </p>
                           <p className="text-[11px] leading-snug font-sans m-0 pt-0.5 text-slate-500">
-                            Monthly dry rations and stipends to 1,200+ Matas.
+                            Monthly dry rations and stipends to 1,200+ Mothers.
                           </p>
                         </div>
                         <ChevronRight className="w-3 h-3 opacity-0 group-hover/item:opacity-100 transition-opacity shrink-0" />
@@ -455,13 +454,14 @@ export const Header: React.FC<HeaderProps> = () => {
               onMouseEnter={handleHeartEnter}
               onMouseLeave={handleHeartLeave}
             >
-              <button 
-                onClick={() => setHeartDropdownOpen(!heartDropdownOpen)}
-                className={dropdownTriggerClass}
+              <Link
+                to="/heart-of-seva"
+                onClick={() => setHeartDropdownOpen(false)}
+                className={`${dropdownTriggerClass} no-underline`}
               >
                 <span>Heart Of Seva</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 text-slate-500 ${heartDropdownOpen ? 'rotate-180' : ''}`} />
-              </button>
+              </Link>
 
               {heartDropdownOpen && (
                 <div 
@@ -597,15 +597,15 @@ export const Header: React.FC<HeaderProps> = () => {
                         onMouseEnter={() => setHeartHoverItem('calculator')}
                         className={`p-2 rounded-xl transition-all duration-150 flex items-center gap-2.5 group/item border ${
                           heartHoverItem === 'calculator'
-                            ? 'bg-emerald-50/90 border-emerald-200/90 shadow-2xs'
+                            ? 'bg-[#F4F6FA] border-[#003896]/20 shadow-2xs'
                             : 'bg-transparent border-transparent hover:bg-slate-50'
                         }`}
                       >
-                        <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 bg-emerald-100 text-emerald-700">
+                        <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 bg-[#F4F6FA] text-[#003896]">
                           <Calculator className="w-3.5 h-3.5" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-[12.5px] font-bold font-sans m-0 leading-tight text-slate-900 group-hover/item:text-emerald-700">
+                          <p className="text-[12.5px] font-bold font-sans m-0 leading-tight text-slate-900 group-hover/item:text-[#003896]">
                             Sacred Impact Calculator
                           </p>
                           <p className="text-[11px] leading-snug font-sans m-0 pt-0.5 text-slate-500">
@@ -695,6 +695,50 @@ export const Header: React.FC<HeaderProps> = () => {
               ↳ Need &amp; Urgency
             </Link>
             <Link 
+              to="/work" 
+              onClick={() => setMobileMenuOpen(false)}
+              className="block w-full text-left py-2 px-3 rounded-lg font-medium hover:bg-blue-50 text-slate-800"
+            >
+              Our Work
+            </Link>
+            <div className="pl-3 space-y-0.5">
+              <Link 
+                to="/work/matri-seva-ashram" 
+                onClick={() => setMobileMenuOpen(false)}
+                className="block w-full text-left py-1 pl-4 pr-3 rounded-lg text-xs hover:bg-blue-50 text-[#444444]"
+              >
+                ↳ Matri Seva Ashram
+              </Link>
+              <Link 
+                to="/work/matri-seva-community" 
+                onClick={() => setMobileMenuOpen(false)}
+                className="block w-full text-left py-1 pl-4 pr-3 rounded-lg text-xs hover:bg-blue-50 text-[#444444]"
+              >
+                ↳ Matri Seva Community
+              </Link>
+              <Link 
+                to="/work/aarogyavardhan" 
+                onClick={() => setMobileMenuOpen(false)}
+                className="block w-full text-left py-1 pl-4 pr-3 rounded-lg text-xs hover:bg-blue-50 text-[#444444]"
+              >
+                ↳ Aarogyavardhan Healthcare
+              </Link>
+              <Link 
+                to="/pashu-seva" 
+                onClick={() => setMobileMenuOpen(false)}
+                className="block w-full text-left py-1 pl-4 pr-3 rounded-lg text-xs hover:bg-blue-50 text-[#444444]"
+              >
+                ↳ Pashu Seva
+              </Link>
+              <Link 
+                to="/work/meal-heals" 
+                onClick={() => setMobileMenuOpen(false)}
+                className="block w-full text-left py-1 pl-4 pr-3 rounded-lg text-xs hover:bg-blue-50 text-[#444444]"
+              >
+                ↳ Meal Heals
+              </Link>
+            </div>
+            <Link 
               to="/heart-of-seva" 
               onClick={() => setMobileMenuOpen(false)}
               className="block w-full text-left py-2 px-3 rounded-lg font-medium hover:bg-blue-50 text-slate-800"
@@ -726,7 +770,7 @@ export const Header: React.FC<HeaderProps> = () => {
               <Link 
                 to="/heart-of-seva/impact-calculator" 
                 onClick={() => setMobileMenuOpen(false)}
-                className="block w-full text-left py-1 pl-4 pr-3 rounded-lg text-xs font-semibold hover:bg-emerald-50 text-emerald-700"
+                className="block w-full text-left py-1 pl-4 pr-3 rounded-lg text-xs font-semibold hover:bg-[#F4F6FA] text-[#003896]"
               >
                 ↳ Sacred Impact Calculator
               </Link>

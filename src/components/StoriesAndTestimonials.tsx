@@ -6,7 +6,7 @@ interface StoriesAndTestimonialsProps {
   onOpenDonate: (portalType: 'indian' | 'foreign') => void;
 }
 
-export const StoriesAndTestimonials: React.FC<StoriesAndTestimonialsProps> = ({ onOpenDonate }) => {
+export const StoriesAndTestimonials: React.FC<StoriesAndTestimonialsProps> = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
@@ -71,10 +71,10 @@ export const StoriesAndTestimonials: React.FC<StoriesAndTestimonialsProps> = ({ 
               style={{ fontSize: '28px' }}
               className="!text-[24px] sm:!text-[28px] font-medium tracking-[-0.015em] text-[#18181b] font-heading leading-snug m-0"
             >
-              Voices of compassion from our global donor family
+              Voices of compassion from our donor family
             </h2>
             <p className="text-[#444444] text-sm sm:text-base leading-relaxed m-0 font-sans">
-              Hear from generous patrons in India and around the world whose kindness brings warm meals, medical healing, and daily joy to Vrindavan’s Matas.
+              Hear from generous patrons in India and around the world whose kindness brings warm meals, medical healing, and daily joy to Vrindavan’s Mothers.
             </p>
           </div>
 
@@ -141,11 +141,13 @@ export const StoriesAndTestimonials: React.FC<StoriesAndTestimonialsProps> = ({ 
                       {testimonial.donorName}
                     </h4>
                     <p className="text-xs sm:text-sm text-[#003896] font-semibold m-0">
-                      {testimonial.role} • {testimonial.location}
+                      {testimonial.role}{testimonial.location ? ` • ${testimonial.location}` : ''}
                     </p>
-                    <p className="text-xs text-slate-600 m-0 pt-0.5">
-                      {testimonial.impactHighlight} (Since {testimonial.supportedSince})
-                    </p>
+                    {testimonial.impactHighlight && (
+                      <p className="text-xs text-slate-600 m-0 pt-0.5">
+                        {testimonial.impactHighlight}{testimonial.supportedSince ? ` (Since ${testimonial.supportedSince})` : ''}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -168,25 +170,6 @@ export const StoriesAndTestimonials: React.FC<StoriesAndTestimonialsProps> = ({ 
               }`}
             />
           ))}
-        </div>
-
-        {/* Bottom Donate CTA */}
-        <div className="mt-10 text-center flex flex-wrap items-center justify-center gap-4">
-          <button
-            type="button"
-            onClick={() => onOpenDonate('indian')}
-            className="btn-donate text-sm font-semibold cursor-pointer"
-          >
-            <span>Donate Now (Indian 80G)</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onOpenDonate('foreign')}
-            className="py-2.5 px-6 rounded-full bg-white hover:bg-slate-50 text-[#003896] border border-[#003896]/30 hover:border-[#003896] text-sm font-semibold transition-all cursor-pointer"
-          >
-            <span>International Donors (FCRA)</span>
-          </button>
         </div>
 
       </div>

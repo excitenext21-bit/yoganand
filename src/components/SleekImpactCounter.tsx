@@ -143,7 +143,7 @@ export const SleekImpactCounter: React.FC<SleekImpactCounterProps> = () => {
 
             {/* Transparent Verified Footnote in Pure White */}
             <div style={{ color: '#ffffff' }} className="pt-2 flex items-center gap-2 text-xs !text-white font-sans">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <span className="w-2 h-2 rounded-full bg-[#FACC15] shrink-0"></span>
               <span style={{ color: '#ffffff' }}>
                 <strong style={{ color: '#ffffff' }} className="!text-white font-semibold">Over 3.3 Million</strong> acts of sacred love delivered since August 2015.
               </span>

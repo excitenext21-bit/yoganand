@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { HeartHandshake, FileText, ShieldCheck, ArrowRight } from 'lucide-react';
 
 interface VisionImpactSectionProps {
@@ -6,12 +7,13 @@ interface VisionImpactSectionProps {
 }
 
 export const VisionImpactSection: React.FC<VisionImpactSectionProps> = ({ onOpenDonate }) => {
+  const navigate = useNavigate();
   return (
-    <section className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#f4f6fb] border-t border-slate-200/80">
+    <section className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-[#FACC15] border-t border-[#eab308]">
       <div className="site-container max-w-6xl mx-auto">
         
         {/* Split Card CTA matching reference design */}
-        <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200/80 bg-white">
+        <div className="relative rounded-3xl overflow-hidden shadow-xl border border-[#eab308]/40 bg-white">
           
           {/* Top Half: 2-Column Split Content + Photo */}
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
@@ -21,14 +23,14 @@ export const VisionImpactSection: React.FC<VisionImpactSectionProps> = ({ onOpen
               
               {/* Main Heading with Theme Highlight */}
               <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#464646] font-heading leading-tight m-0">
-                We Want To Impact{' '}
-                <span className="text-[#003896]">10 Million +</span>{' '}
-                Lives By 2040
+                We want to impact{' '}
+                <span className="text-[#003896]">1 million widow mothers</span>{' '}
+                by 2040
               </h2>
 
               {/* Subtext Paragraph */}
               <p className="text-sm sm:text-[15px] text-[#444444] font-sans leading-relaxed m-0 max-w-xl">
-                Every contribution directly rescues, feeds, and provides lifelong healthcare and dignified shelter to abandoned elderly Matas in holy Vrindavan.
+                Every little bit counts. All our work is possible only because of your support. Your donations are tax-exempt under Section 80G.
               </p>
 
               {/* Action Buttons Row matching Website Theme & Standard Button Sizing */}
@@ -37,15 +39,15 @@ export const VisionImpactSection: React.FC<VisionImpactSectionProps> = ({ onOpen
                   onClick={() => onOpenDonate('indian')}
                   className="btn-donate py-2.5 px-6 text-xs sm:text-sm font-bold shadow-md hover:shadow-lg cursor-pointer flex items-center justify-center gap-2 tracking-wide uppercase transition-all duration-200 transform hover:-translate-y-0.5"
                 >
-                  <span>JOIN US !</span>
+                  <span>Donate Now</span>
                   <ArrowRight className="w-3.5 h-3.5 stroke-[1]" />
                 </button>
 
                 <button
-                  onClick={() => onOpenDonate('foreign')}
+                  onClick={() => navigate('/heart-of-seva/in-person-seva')}
                   className="py-2.5 px-5 rounded-full bg-white hover:bg-[#003896]/5 text-[#003896] hover:text-[#002878] border border-[#003896]/30 hover:border-[#003896] font-semibold text-xs sm:text-sm shadow-xs transition-all duration-200 cursor-pointer flex items-center justify-center gap-2"
                 >
-                  <span>80G &amp; FCRA Certified</span>
+                  <span>Get Involved</span>
                 </button>
               </div>
 
@@ -55,7 +57,7 @@ export const VisionImpactSection: React.FC<VisionImpactSectionProps> = ({ onOpen
             <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] lg:min-h-full bg-slate-900 overflow-hidden">
               <img
                 src="/images/vision-impact-mata.jpg"
-                alt="Loving seva and care for destitute Matas in Vrindavan"
+                alt="Loving seva and care for destitute Mothers in Vrindavan"
                 className="w-full h-full object-cover object-[center_18%] absolute inset-0"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none lg:hidden" />
@@ -88,7 +90,7 @@ export const VisionImpactSection: React.FC<VisionImpactSectionProps> = ({ onOpen
 
             {/* Pillar 3: Safe & Secure Transactions */}
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#F4F6FA] text-[#003896] flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-4 h-4 stroke-[1]" />
               </div>
               <p className="text-xs sm:text-[12.5px] text-[#444444] font-sans font-medium leading-snug m-0">

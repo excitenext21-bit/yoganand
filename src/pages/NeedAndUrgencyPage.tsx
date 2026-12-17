@@ -3,12 +3,10 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BarChart3,
-  Check,
   ChevronDown,
   FileWarning,
   HeartPulse,
   ShieldAlert,
-  Stethoscope,
   Users,
 } from 'lucide-react';
 
@@ -22,7 +20,7 @@ const CRISIS_CARDS = [
     stat: '177M',
     title: 'Elderly by 2025',
     description:
-      'As per UN projections, India’s senior population is rising rapidly without adequate geriatric care or family safety nets.',
+      "India's elderly population is expected to reach 177 million by 2025 (UN).",
     figureColor: 'text-[#003896]',
     barGradient: 'from-[#003896] to-[#38bdf8]',
     iconColor: 'text-[#003896]',
@@ -30,9 +28,9 @@ const CRISIS_CARDS = [
   {
     icon: ShieldAlert,
     stat: '1 in 6',
-    title: 'Seniors Face Abuse',
+    title: 'Seniors face abuse',
     description:
-      'According to WHO, 1 in 6 seniors above 60 experience physical, emotional, or economic abandonment and neglect.',
+      "1 in 6 people over 60 face abuse (WHO). The elderly are 8.6% of India's population and one of its most neglected communities.",
     figureColor: 'text-[#e65100]',
     barGradient: 'from-[#e65100] to-[#facc15]',
     iconColor: 'text-[#e65100]',
@@ -40,9 +38,9 @@ const CRISIS_CARDS = [
   {
     icon: Users,
     stat: '55M',
-    title: 'Widows in Dire Need',
+    title: 'Widows in dire need',
     description:
-      'Over 55 million widows across India endure severe social ostracization, loss of inheritance, and zero family support.',
+      '55 million widows in India live in dire conditions.',
     figureColor: 'text-[#002878]',
     barGradient: 'from-[#002878] to-[#0d4cb5]',
     iconColor: 'text-[#0d4cb5]',
@@ -50,9 +48,9 @@ const CRISIS_CARDS = [
   {
     icon: FileWarning,
     stat: '0.0001%',
-    title: 'State Aid Reach',
+    title: 'State aid reach',
     description:
-      'Missing identity paperwork and overwhelmed systems mean government relief reaches only a tiny fraction of destitute widows.',
+      "Government aid supports only 0.0001% of India's widows.",
     figureColor: 'text-[#c89317]',
     barGradient: 'from-[#c89317] to-[#facc15]',
     iconColor: 'text-[#c89317]',
@@ -62,72 +60,27 @@ const CRISIS_CARDS = [
 const GROUND_RESPONSE_STEPS = [
   {
     step: '01',
-    title: 'Migration & Ostracization',
+    title: 'Migration & ostracisation',
     description:
-      'Robbed of homes and inheritance, mothers from Bengal, Odisha, Nepal, and rural India arrive in holy Vrindavan seeking refuge under Lord Krishna’s feet.',
+      'Vrindavan has a high concentration of widows, who come mostly from Bengal, Bangladesh and Nepal. Many have been robbed of their homes and inheritance by family members.',
     image: '/images/migration-ostracization.jpg',
     alt: 'Elderly mothers arriving in Vrindavan seeking shelter and refuge',
   },
   {
     step: '02',
-    title: 'Severe Pension & Medical Gaps',
+    title: 'Severe pension & medical gaps',
     description:
-      'The ₹1,000/month pension cannot cover rent or treatment for untreated cataracts, tuberculosis, asthma, arthritis, cancer, or dementia.',
-    image: '/images/pension-medical-gaps.jpg',
+      "A National Commission for Women report found that they lack employable skills and survive by singing in bhajan ashrams, where two shifts earn at most ₹18 a day, or by begging. The national pension of ₹200–500 a month is not enough. Most cannot afford rent, live in small, unhygienic rooms, and suffer from TB, asthma, cataract, joint problems, blindness, cancer, organ failure, dementia and Parkinson's without proper care.",
+    image: '/images/fb-medical-care.jpg',
     alt: 'Doctor providing free medical care and health checkups to elderly mothers',
   },
   {
     step: '03',
-    title: 'Lifelong Matri Seva Rehabilitation',
+    title: 'Lifelong Matri Seva rehabilitation',
     description:
-      'Over 7.5+ years, we have rehabilitated thousands off the streets—supporting 3,200+ Matas daily with food, ashram care, and sacred Vedic final rites.',
+      'The Yogananda Trust began in Vrindavan in 2015 to bridge this gap. Through Matri Seva, thousands of elderly women who were begging and living on the streets now live with dignity and self-respect. Today 3,100+ mothers receive need-based care every day.',
     image: '/images/volunteer2.jpg',
-    alt: 'Matri Seva Program serving hot meals and love to elderly Matas in Vrindavan',
-  },
-];
-
-const VOICES_MARQUEE = [
-  {
-    quote:
-      'Before I came into contact with the Trust, I did not know where my next meal would come from. Now I live with peace and dignity.',
-    name: 'Sarojini Maa',
-    role: 'Vrindavan Ashram Resident',
-    avatar: '/images/aalo-maa.jpg',
-  },
-  {
-    quote:
-      'I arrived in Vrindavan unwell and alone. The Trust sevaks arranged my hospital treatment and gave me a loving family forever.',
-    name: 'Aalo Maa',
-    role: 'Aarogyavardhan Care',
-    avatar: '/images/bhakti-manaa-maa.jpg',
-  },
-  {
-    quote:
-      'Here at the Ashram, I sing kirtan with my sisters every day and never worry about medicine, warm bedding, or meals.',
-    name: 'Bhakti Manaa Maa',
-    role: 'Matri Seva Ashram',
-    avatar: '/images/Anupama-Maa.webp',
-  },
-  {
-    quote:
-      'Our doorstep medical vans reach mothers who cannot walk to clinics—delivering free diagnostics, cataract surgeries, and love.',
-    name: 'Aarogyavardhan Team',
-    role: 'Geriatric Medical Seva',
-    avatar: '/images/aarogyavardhan.jpg',
-  },
-  {
-    quote:
-      'Beyond physical hunger, we end the terrifying fear of dying alone by guaranteeing sacred Vedic final rites for every mother.',
-    name: 'Matri Seva Sevaks',
-    role: 'Vrindavan & Radhakund',
-    avatar: '/images/circle-of-love.jpg',
-  },
-  {
-    quote:
-      'Every donation directly funds fresh sattvic meals, chronic medicines, and safe shelter with complete transparency.',
-    name: 'Trust Caregivers',
-    role: '80G & FCRA Verified',
-    avatar: '/images/meal-heals.jpg',
+    alt: 'Matri Seva Program serving hot meals and love to elderly mothers in Vrindavan',
   },
 ];
 
@@ -135,22 +88,22 @@ const URGENCY_FAQS = [
   {
     question: 'Why do so many elderly widows migrate to Vrindavan and Radhakund?',
     answer:
-      'Many elderly widows face social ostracization and lose their homes or inheritance after their husbands pass away. Seeking spiritual solace under Lord Krishna’s feet, they migrate from Bengal, Odisha, Nepal, and Uttar Pradesh—often arriving with no savings or shelter.',
+      'Most come from Bengal, Bangladesh and Nepal, often after family members have taken their homes and inheritance, with nowhere else to go.',
   },
   {
-    question: 'Why is government assistance not enough for destitute Matas?',
+    question: 'Why is government assistance not enough for destitute mothers?',
     answer:
-      'Many mothers lack identity documents required for pensions or hospital admissions. Even when available, the ₹1,000/month national pension cannot cover rent, nutritious food, or chronic medical care, and bhajan ashrams pay at most ₹18 per day.',
+      'Government aid reaches only 0.0001% of widows, and the national pension of ₹200–500 a month does not cover rent, food or healthcare.',
   },
   {
     question: 'How does Aarogyavardhan bridge the medical care gap?',
     answer:
-      'With 69% of Vrindavan’s population unemployed or marginal workers, public healthcare is overwhelmed. Aarogyavardhan provides 100% free OPD clinics, doorstep attendants, chronic medicines, and micro-incision cataract surgeries at zero cost.',
+      'It gives free OPD, medicines, tests, surgeries and hospital care to every destitute person in and around Vrindavan, with bedside attendants and 2 ambulances.',
   },
   {
-    question: 'Are donations eligible for 80G tax exemption and FCRA support?',
+    question: 'Are donations eligible for tax exemption?',
     answer:
-      'Yes. Paramhansa Yogananda Public Charitable Trust is 80G tax-exempt for Indian donors and FCRA approved for international supporters, ensuring 100% of your contribution directly serves our mothers.',
+      'Yes. Donations are tax-exempt under Section 80G of the Income Tax Act. Foreign donors can give through the foreign donation option on our Donate page.',
   },
 ];
 
@@ -161,8 +114,18 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
   return (
     <div className="bg-white min-h-screen text-[#0f172a] font-sans">
       {/* 1. Hero Section — Editorial Split Inspired by About Us with Creative Urgency Composition */}
-      <section className="w-full bg-[#f4f8fe] text-[#0f172a] relative overflow-hidden pt-20 sm:pt-24 pb-8 sm:pb-10 border-b border-[#bfdbfe]/60">
+      <section className="w-full bg-[#f4f8fe] text-[#0f172a] relative overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-14 min-h-[450px] lg:min-h-[500px] flex items-center border-b border-[#bfdbfe]/60">
         <h1 className="sr-only">Need and Urgency — Paramhansa Yogananda Public Charitable Trust</h1>
+
+        {/* Low-opacity Facebook community photo background */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <img
+            src="/images/heart-of-seva-fb-source.jpg"
+            alt=""
+            className="w-full h-full object-cover object-[center_25%] opacity-[0.16]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#f4f8fe]/70 via-[#f4f8fe]/60 to-white/65" />
+        </div>
 
         {/* Subtle Low-Opacity Sacred Geometry Accent in Royal Blue */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-[0.045] text-[#003896]">
@@ -178,14 +141,13 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-10 items-center">
               {/* Left Column (Content & Typography) */}
               <div className="lg:col-span-5 xl:col-span-5 space-y-6">
-                <h1 className="wonder-load-1 text-3xl sm:text-5xl lg:text-[50px] xl:text-[54px] font-black tracking-[-0.03em] text-[#0f172a] leading-[1.08] font-heading m-0">
-                  Every Abandoned Mata
-                  <br />
-                  Deserves Urgent Care!
+                <h1 className="wonder-load-1 text-3xl sm:text-5xl lg:text-[44px] xl:text-[48px] font-black tracking-[-0.02em] text-[#0f172a] leading-[1.08] font-heading m-0">
+                  Every abandoned mother
+                  <span className="block text-[#003896]">deserves urgent care</span>
                 </h1>
 
                 <p className="wonder-load-2 text-[#334155] text-sm sm:text-[15px] lg:text-base leading-relaxed font-sans m-0 max-w-xl">
-                  Across India, millions of elderly citizens and widows live without income, healthcare, or shelter. In Vrindavan and Radhakund, thousands survive on meager alms—your compassion is their only lifeline.
+                  Across India, millions of elderly people and widows live without income, healthcare or family. Together, we can change that.
                 </p>
 
                 {/* Action CTA Button — Matching Home Page Button */}
@@ -215,8 +177,11 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
                     <div className="absolute bottom-0 left-0 z-20 flex items-stretch">
                       {/* Royal Blue Block: 55M Widows */}
                       <div className="bg-[#003896] text-white p-4 sm:p-5 min-w-[140px] sm:min-w-[165px] flex flex-col justify-center">
-                        <div className="text-2xl sm:text-3xl font-black leading-none font-sans">
-                          55M
+                        <div className="flex items-center gap-2">
+                          <Users style={{ strokeWidth: 2.5 }} className="w-6 h-6 text-[#FACC15] shrink-0" />
+                          <div className="text-2xl sm:text-3xl font-black leading-none font-sans">
+                            55M
+                          </div>
                         </div>
                         <div className="text-xs sm:text-[13px] text-white/95 font-semibold mt-1.5 leading-tight font-sans">
                           Widows in Dire Need
@@ -238,8 +203,11 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
                   {/* Lower Section: Saffron Accent Stat + White CTA Card */}
                   <div className="grid grid-cols-12 w-full z-20 shadow-md">
                     <div className="col-span-5 sm:col-span-4 bg-[#e65100] text-white p-4 sm:p-5 flex flex-col justify-center">
-                      <div className="text-2xl sm:text-3xl font-extrabold leading-none font-sans">
-                        69%
+                      <div className="flex items-center gap-2">
+                        <HeartPulse style={{ strokeWidth: 2.5 }} className="w-6 h-6 text-white shrink-0" />
+                        <div className="text-2xl sm:text-3xl font-extrabold leading-none font-sans">
+                          69%
+                        </div>
                       </div>
                       <div className="text-xs sm:text-[13px] text-white/95 mt-1.5 font-medium leading-tight font-sans">
                         Uninsured in Vrindavan
@@ -248,7 +216,7 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
 
                     <div className="col-span-7 sm:col-span-8 bg-white text-slate-800 p-4 sm:p-5 flex items-center justify-between gap-3 border-t sm:border-t-0 sm:border-l border-slate-100">
                       <p className="text-xs sm:text-[13px] text-slate-600 leading-snug m-0 font-medium font-sans">
-                        Immediate free meals, shelter, and surgeries—zero cost to any Mata.
+                        Immediate free meals, shelter, and surgeries—zero cost to any Mother.
                       </p>
                       <button
                         type="button"
@@ -293,7 +261,7 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
               return (
                 <div
                   key={card.stat}
-                  className="group relative flex flex-col justify-between space-y-4 pt-2"
+                  className="group relative flex flex-col justify-start space-y-4 pt-2"
                 >
                   {/* Top Gradient Accent Bar */}
                   <div className={`h-[1.5px] w-16 rounded-full bg-gradient-to-r ${card.barGradient} transition-all duration-300 group-hover:w-full`} />
@@ -318,27 +286,27 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
             })}
           </div>
 
-          {/* Open Colorful Gradient Accent Strip: ₹18/Day Survival & Direct Lifeline CTA */}
-          <div className="mt-10 pt-8 border-t border-slate-200/80 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-7 flex items-start gap-5 pl-4 border-l-4 border-[#e65100]">
+          {/* Website Theme Blue Banner Strip: ₹18/Day Survival & Direct Lifeline CTA */}
+          <div className="mt-10 rounded-2xl bg-[#003896] border border-[#002878] p-6 sm:p-8 shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7 flex items-start gap-5 pl-4 border-l-4 border-[#FACC15]">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-baseline gap-2.5">
-                  <span className="text-2xl sm:text-3xl font-black text-[#e65100] font-sans">
+                  <span className="text-2xl sm:text-3xl font-black text-[#FACC15] font-sans">
                     ₹18/Day
                   </span>
-                  <span className="text-sm font-bold uppercase tracking-wider text-[#0f172a] font-sans">
+                  <span className="text-sm font-bold uppercase tracking-wider text-white font-sans">
                     Bhajan Ashram Survival
                   </span>
                 </div>
-                <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed m-0 font-sans">
+                <p className="text-sm sm:text-[15px] text-white/90 leading-relaxed m-0 font-sans">
                   Elderly mothers migrating from Bengal, Bangladesh, and Nepal earn at most ₹18/day for two bhajan shifts while battling untreated illness.
                 </p>
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-4 bg-gradient-to-r from-[#eaf3fd] via-[#fef9ed] to-transparent px-6 py-4 rounded-full">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#002878] font-sans">
-                <HeartPulse className="w-5 h-5 text-[#e65100]" />
+            <div className="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-4">
+              <div className="flex items-center gap-2 text-sm font-bold text-white font-sans">
+                <HeartPulse style={{ strokeWidth: 2.5 }} className="w-5 h-5 text-[#FACC15]" />
                 <span>Be Their Lifeline Today</span>
               </div>
               <button
@@ -367,7 +335,7 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
             </div>
             <div className="lg:col-span-6 lg:flex lg:justify-end">
               <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
-                Over 7.5+ years, Paramhansa Yogananda Public Charitable Trust has rehabilitated thousands of mothers from street begging—now supporting 3,200+ Matas daily.
+                The Yogananda Trust began in Vrindavan in 2015, helping thousands of abandoned elderly women live with dignity—today supporting 3,100+ mothers every day.
               </p>
             </div>
           </div>
@@ -425,7 +393,7 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
                   to="/work/matri-seva-community"
                   className="btn-wonder-primary text-sm"
                 >
-                  <span>Read more about Matri Seva</span>
+                  <span>Read about Matri Seva</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -448,15 +416,15 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
             </div>
             <div className="lg:col-span-6 lg:flex lg:justify-end">
               <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
-                69% of Vrindavan’s population is unemployed or marginal workers with no income for healthcare. Our Aarogyavardhan program bridges this gap completely free of cost.
+                An estimated 69% of Vrindavan&rsquo;s population is unemployed or in marginal work, with no income for basic healthcare.
               </p>
             </div>
           </div>
 
           {/* Boxless Modern 3-Column Editorial Layout */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-8 items-start">
-            {/* Column 1: Healthcare Barriers */}
-            <div className="group space-y-5 pt-2">
+            {/* Column 1: Healthcare barriers */}
+            <div className="group space-y-4 pt-2">
               <div className="space-y-2.5">
                 <span className="block text-xs font-bold uppercase tracking-[0.14em] text-[#003896]">
                   The Reality
@@ -470,32 +438,21 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
                     69%
                   </span>
                   <span className="text-sm font-medium text-[#64748b] font-sans">
-                    uninsured / marginal
+                    unemployed or marginal work
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-[#0f172a] font-heading pt-1 m-0">
-                  Healthcare Barriers
+                  Healthcare barriers
                 </h3>
               </div>
 
-              <ul className="space-y-3 m-0 p-0 list-none text-sm text-[#334155] border-t border-slate-100 pt-4">
-                <li className="flex items-start gap-2.5">
-                  <Stethoscope className="w-4 h-4 text-[#003896] shrink-0 mt-1" />
-                  <span>Overwhelmed local geriatric infrastructure</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <ShieldAlert className="w-4 h-4 text-[#003896] shrink-0 mt-1" />
-                  <span>Zero social security safety net for widows</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <FileWarning className="w-4 h-4 text-[#003896] shrink-0 mt-1" />
-                  <span>Missing ID documents blocking hospital care</span>
-                </li>
-              </ul>
+              <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed border-t border-slate-100 pt-4 m-0 font-sans">
+                Government medical services in Vrindavan cannot meet the need. Many destitute people have no social security, and lack the documents needed for aid or even hospital admission. Too many die from illnesses and injuries that could have been treated.
+              </p>
             </div>
 
-            {/* Column 2: Aarogyavardhan Seva (Center Focus with subtle vertical hairlines) */}
-            <div className="group space-y-5 pt-2 lg:border-x lg:border-slate-200/80 lg:px-8">
+            {/* Column 2: Aarogyavardhan Seva */}
+            <div className="group space-y-4 pt-2 lg:border-x lg:border-slate-200/80 lg:px-8">
               <div className="space-y-2.5">
                 <span className="block text-xs font-bold uppercase tracking-[0.14em] text-[#c89317]">
                   Our Medical Lifeline
@@ -509,7 +466,7 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
                     ₹0 Cost
                   </span>
                   <span className="text-sm font-medium text-[#64748b] font-sans">
-                    to every Mata
+                    for all destitute
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-[#0f172a] font-heading pt-1 m-0">
@@ -517,31 +474,16 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
                 </h3>
               </div>
 
-              <ul className="space-y-3 m-0 p-0 list-none text-sm text-[#334155] border-t border-slate-100 pt-4">
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#003896] shrink-0 mt-1" />
-                  <span>Free OPD consultations &amp; diagnostic checkups</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#003896] shrink-0 mt-1" />
-                  <span>Micro-incision cataract &amp; critical surgeries</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#003896] shrink-0 mt-1" />
-                  <span>Chronic TB, asthma &amp; joint prescriptions</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#003896] shrink-0 mt-1" />
-                  <span>Doorstep bedside medical attendants</span>
-                </li>
-              </ul>
+              <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed border-t border-slate-100 pt-4 m-0 font-sans">
+                Our Aarogyavardhan programme answers this with free healthcare for all the destitute.
+              </p>
             </div>
 
-            {/* Column 3: Why Vrindavan Refuge */}
-            <div className="group space-y-5 pt-2">
+            {/* Column 3: Why Vrindavan */}
+            <div className="group space-y-4 pt-2">
               <div className="space-y-2.5">
                 <span className="block text-xs font-bold uppercase tracking-[0.14em] text-[#e65100]">
-                  Emotional &amp; Spiritual Refuge
+                  Urgent Focus
                 </span>
                 <div className="h-[1.5px] w-16 rounded-full bg-gradient-to-r from-[#e65100] to-[#facc15] transition-all duration-300 group-hover:w-full" />
               </div>
@@ -552,36 +494,25 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
                     100%
                   </span>
                   <span className="text-sm font-medium text-[#64748b] font-sans">
-                    sacred dignity
+                    urgent need
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-[#0f172a] font-heading pt-1 m-0">
-                  Why Vrindavan Refuge
+                  Why Vrindavan
                 </h3>
               </div>
 
-              <ul className="space-y-3 m-0 p-0 list-none text-sm text-[#334155] border-t border-slate-100 pt-4">
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#e65100] shrink-0 mt-1" />
-                  <span>Safe spiritual refuge under Lord Krishna’s feet</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#e65100] shrink-0 mt-1" />
-                  <span>Devotional kirtan &amp; loving sisterhood</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#e65100] shrink-0 mt-1" />
-                  <span>Guaranteed sacred Vedic final rites</span>
-                </li>
-              </ul>
+              <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed border-t border-slate-100 pt-4 m-0 font-sans">
+                With so many widows and destitute people and so few services, the need here is urgent.
+              </p>
 
               <div className="pt-2">
                 <Link
                   to="/work/aarogyavardhan"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-[#e65100] hover:text-[#003896] transition-colors no-underline group/link"
+                  className="btn-wonder-primary text-sm"
                 >
-                  <span>Explore Aarogyavardhan</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover/link:translate-x-1" />
+                  <span>Read about Aarogyavardhan</span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
@@ -589,59 +520,8 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
         </div>
       </section>
 
-      {/* 6. Voices & Stories Marquee */}
-      <section className="py-10 sm:py-12 bg-[#f4f8fe] overflow-hidden">
-        <div className="site-container px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 mb-8 border-b border-slate-200/80">
-            <div className="lg:col-span-6">
-              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
-                Real lives transformed
-                <span className="block text-[#64748b] font-light">
-                  from loneliness to dignity
-                </span>
-              </h2>
-            </div>
-            <div className="lg:col-span-6 lg:flex lg:justify-end">
-              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
-                Every statistic represents a living mother whose tears were wiped away through unconditional love and direct Seva.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="w-full overflow-hidden hover-pause-wonder">
-          <div className="animate-wonder-testimonials gap-6 px-4">
-            {[...VOICES_MARQUEE, ...VOICES_MARQUEE].map((voice, idx) => (
-              <div
-                key={`${voice.name}-${idx}`}
-                className="w-[310px] sm:w-[370px] shrink-0 bg-white border border-[#e2e8f0] rounded-[30px] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_4px_20px_rgba(0,40,120,0.05)]"
-              >
-                <p className="text-sm sm:text-[15.5px] text-[#334155] leading-relaxed m-0 font-sans">
-                  &ldquo;{voice.quote}&rdquo;
-                </p>
-                <div className="flex items-center gap-3.5 pt-2 border-t border-slate-100">
-                  <img
-                    src={voice.avatar}
-                    alt={voice.name}
-                    className="w-11 h-11 rounded-full object-cover border border-[#bfdbfe]"
-                  />
-                  <div>
-                    <div className="text-sm font-bold text-[#0f172a] font-heading">
-                      {voice.name}
-                    </div>
-                    <div className="text-xs text-[#64748b] font-sans">
-                      {voice.role}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. FAQ Section — Anchored Arch Portrait + Expandable Accordion */}
-      <section className="py-10 sm:py-12 px-4 bg-white">
+      {/* 6. FAQ Section — Anchored Arch Portrait + Expandable Accordion */}
+      <section className="py-10 sm:py-12 px-4 bg-[#f4f8fe]">
         <div className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 mb-8 border-b border-slate-200/80">
             <div className="lg:col-span-6">
@@ -662,7 +542,7 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
               <div className="w-full max-w-[360px] aspect-[512/640] rounded-t-[34px] overflow-hidden shadow-[0_16px_28px_rgba(0,40,120,0.14)] bg-white">
                 <img
                   src="/images/need-faq-mata.jpg"
-                  alt="Elderly Mata in saffron saree cared for in Vrindavan"
+                  alt="Elderly Maa in saffron saree cared for in Vrindavan"
                   className="w-full h-full object-cover object-[center_18%]"
                 />
               </div>
@@ -699,12 +579,15 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
             </div>
           </div>
 
-          <div className="pt-6 lg:text-right">
+          <div className="pt-6 lg:text-right space-y-1">
+            <p className="text-sm text-[#475569] m-0 font-sans">
+              Have another question?
+            </p>
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#003896] hover:text-[#e65100] transition-colors no-underline"
             >
-              <span>Have another question? Contact our Vrindavan Sevaks</span>
+              <span>Contact our Vrindavan Sevaks.</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

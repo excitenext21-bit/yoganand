@@ -16,15 +16,16 @@
   --brand-cyan: #38bdf8;
 
   /* Devotional & Donation Accents */
-  --accent-saffron: #e65100;
-  --accent-saffron-hover: #cf4500;
-  --accent-saffron-light: #fff3ec;
-  --accent-gold: #c89317;
+  --accent-saffron: #003896;
+  --accent-saffron-hover: #002878;
+  --accent-saffron-light: #F4F6FA;
+  --accent-gold: #FACC15;
   --accent-gold-light: #fef9ed;
 
-  /* Clean Surfaces & Typography - Pure White Uplifting Background */
+  /* Clean Surfaces & Typography - Pure White & Light Grey (#F4F6FA) */
   --bg-page: #ffffff;
   --bg-surface: #ffffff;
+  --bg-light-grey: #F4F6FA;
   --border-light: #e2e8f0;
   --border-brand: #bfdbfe;
   --text-main: #0f172a;
@@ -37,9 +38,9 @@
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
-/* Base Styles - Larger 17px root font size for elderly-friendly readability */
+/* Base Styles - Standard 16px body & paragraph font size */
 html {
-  font-size: 17px;
+  font-size: 16px;
   scroll-behavior: smooth;
   background-color: #ffffff;
   color: var(--text-main);
@@ -53,8 +54,15 @@ body {
   background-color: #ffffff;
   color: var(--text-main);
   font-family: var(--font-sans);
+  font-size: 16px;
   line-height: 1.65;
   overflow-x: hidden;
+}
+
+@layer base {
+  p {
+    font-size: 16px;
+  }
 }
 
 /* Typography Defaults: Inter Tight font for all headings with larger elderly-friendly sizing */
@@ -95,12 +103,12 @@ body {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.98), 0 3px 10px rgba(0, 0, 0, 0.9), 0 6px 18px rgba(0, 0, 0, 0.8) !important;
 }
 
-/* Simple Clean Orange Typography for DESTITUTE, LIFE, HEALTHCARE, DIGNIFIED matching SACRED */
+/* Clean Yellow Typography */
 .font-destitute-stamp {
   font-family: var(--font-sans) !important;
   font-weight: 900 !important;
   letter-spacing: 0.22em !important;
-  color: #e65100 !important;
+  color: #FACC15 !important;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.98), 0 4px 14px rgba(0, 0, 0, 0.9), 0 8px 28px rgba(0, 0, 0, 0.8), 0 0 18px rgba(0, 0, 0, 0.75) !important;
   display: inline-block;
 }
@@ -149,17 +157,18 @@ body {
   box-shadow: 0 4px 20px -2px rgba(0, 40, 120, 0.05);
 }
 
-/* Brand Buttons - Homepage Yellow (#facc15) Pill Button Style */
+/* Brand Buttons - Sleek Homepage Yellow (#facc15) Pill Button Style */
 .btn-donate {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.55rem;
   background: #facc15;
   color: #18181b;
   font-weight: 600;
-  font-size: 0.88rem;
-  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1;
+  padding: 0.35rem 0.375rem 0.35rem 1rem;
   border-radius: 9999px;
   border: 1px solid #eab308;
   cursor: pointer;
@@ -181,12 +190,12 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: 9999px;
   background-color: #000000;
   color: #ffffff;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: center;
   transition: transform 0.2s ease;

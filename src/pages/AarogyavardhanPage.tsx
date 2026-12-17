@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { SevaPhotoShowcase } from '../components/SevaPhotoShowcase';
 import {
   Stethoscope,
   Ambulance,
@@ -13,6 +14,7 @@ import {
   TrendingUp,
   Activity,
   Scale,
+  RotateCw,
 } from 'lucide-react';
 
 interface AarogyavardhanPageProps {
@@ -21,120 +23,184 @@ interface AarogyavardhanPageProps {
 
 const HEALTHCARE_STATS = [
   {
-    number: '1 Lakh+',
-    label: 'Free Surgeries Funded',
-    desc: 'Safe, hygienic surgeries, implants, and critical hospitalizations at ₹0 cost.',
+    number: 'Lakhs+',
+    label: 'people helped to date',
     figureColor: 'text-[#003896]',
-    dotColor: 'bg-[#003896]',
+    barGradient: 'from-[#003896] to-[#38bdf8]',
   },
   {
-    number: '2 + 11',
-    label: 'Ambulances & OPD Sevaks',
-    desc: '2 Trust ambulances and 11 full-time OPD sevaks attending urgent cases.',
-    figureColor: 'text-[#047857]',
-    dotColor: 'bg-[#047857]',
+    number: '1.10L+',
+    label: 'surgeries, transplants and hospitalisations',
+    figureColor: 'text-[#002878]',
+    barGradient: 'from-[#002878] to-[#0d4cb5]',
   },
   {
-    number: '24x7',
-    label: 'Bedside Hospital Care',
-    desc: 'Dedicated attendants guiding admissions, pre-op & post-op recovery.',
+    number: '3.91L+',
+    label: 'OPD consultations',
     figureColor: 'text-[#e65100]',
-    dotColor: 'bg-[#e65100]',
+    barGradient: 'from-[#e65100] to-[#facc15]',
   },
   {
-    number: '₹0',
-    label: 'Cost to Destitute Patients',
-    desc: 'Free OPD consultations, diagnostics, medicines & home delivery for all.',
+    number: '₹[amount]',
+    label: 'spent on care to date',
     figureColor: 'text-[#c89317]',
-    dotColor: 'bg-[#c89317]',
+    barGradient: 'from-[#c89317] to-[#facc15]',
   },
 ];
 
-const SAVING_LIVES_PILLARS = [
+const PHOTO_SLIDES = [
+  {
+    image: '/images/need-healthcare.jpg',
+    caption: 'Loving bedside seva and round-the-clock care for hospitalized mothers',
+  },
+  {
+    image: '/images/dulal-baba.jpg',
+    caption: 'Attentive inpatient hospital care, fulfilling every personal wish like family',
+  },
+  {
+    image: '/images/aarogyavardhan-hero.jpg',
+    caption: 'Bringing comfort, wholesome meals and recovery support to Vrindavan mothers',
+  },
+  {
+    image: '/images/aalo-maa.jpg',
+    caption: 'Aalo Maa following life-saving surgical care and hospital recovery',
+  },
+  {
+    image: '/images/deepali-maa.jpg',
+    caption: 'Complete OPD guidance, hospital admission support and free daily medicines',
+  },
+  {
+    image: '/images/hero-aarogyavardhan-mothers.jpg',
+    caption: 'Supporting the health and independence of every mother across our Vrindavan ashrams',
+  },
+];
+
+const FLIP_MEDICAL_PILLARS = [
   {
     icon: Stethoscope,
-    color: 'text-[#003896]',
-    bgTint: 'bg-blue-50',
     title: 'Healthcare Services at No Cost',
-    desc: 'Free OPD consultations, diagnostic tests, medications, surgeries, transplants, and hospitalizations—plus 2 dedicated ambulances and E-rickshaws for safe transport.',
+    backText:
+      'Free consultations, tests, medicines and surgeries, with 2 fully equipped ambulances and e-rickshaws for safe travel to and from hospital.',
+    image: '/images/fb-medical-van.jpg',
+    imagePos: 'object-[center_18%]',
   },
   {
     icon: Users,
-    color: 'text-[#047857]',
-    bgTint: 'bg-emerald-50',
     title: 'Dedicated Bedside Attendants',
-    desc: 'Without bedside attendants, destitute hospital admission would be impossible. Our attendants guide OPD journeys and stay 24/7 through pre- and post-operative recovery.',
+    backText:
+      'Our attendants stay with patients before and after surgery, and guide them through the OPD.',
+    image: '/images/fb-hospital-attendant.jpg',
+    imagePos: 'object-[center_15%]',
   },
   {
     icon: Pill,
-    color: 'text-[#e65100]',
-    bgTint: 'bg-orange-50',
     title: 'Free Medicines & Home Delivery',
-    desc: 'For elderly patients unable to visit hospitals, we deliver prescribed medicines door-to-door and provide physiotherapy to restore strength and mobility.',
+    backText:
+      'Medicines reach the doorstep of those who cannot get to hospital, with physiotherapy to help them regain strength.',
+    image: '/images/fb-doorstep-medicine.jpg',
+    imagePos: 'object-[center_38%]',
   },
   {
     icon: HeartPulse,
-    color: 'text-[#c89317]',
-    bgTint: 'bg-amber-50',
     title: 'Preventive Care & Health Education',
-    desc: 'Beyond immediate treatment, we emphasize preventive care and health education so conditions are addressed early—promoting lasting wellness.',
+    backText:
+      'Check-ups and health education help people stay well and catch problems early.',
+    image: '/images/fb-preventive-checkup.jpg',
+    imagePos: 'object-[center_22%]',
   },
 ];
 
 const KEY_INITIATIVES = [
   {
     icon: Ambulance,
-    title: 'Emergency Services & Ambulances',
-    accentColor: 'text-[#003896]',
-    bgTint: 'bg-blue-50',
-    desc: 'The Yogananda Trust operates two dedicated ambulances and 11 full-time OPD sevaks attending to poor patients in need of urgent care. Beneficiaries are assisted from documentation to admission so no one is turned away.',
+    title: 'Emergency services & ambulances',
+    desc: '2 ambulances and 11 full-time OPD sevaks care for poor patients who need urgent help. We help with everything from paperwork to admission, so no one is sent back without care.',
   },
   {
     icon: HeartPulse,
-    title: '24x7 Bedside Care',
-    accentColor: 'text-[#047857]',
-    bgTint: 'bg-emerald-50',
-    desc: 'Pre- and post-operative care is provided to every patient admitted under the program so all physical and medical needs are met—nursed back to health by our sevaks and doctors.',
+    title: '24x7 bedside care',
+    desc: 'Everyone admitted under the programme gets care before and after surgery. Our sevaks and doctors nurse them back to health.',
   },
   {
     icon: Stethoscope,
-    title: 'Free Surgeries With Specialised Care',
-    accentColor: 'text-[#e65100]',
-    bgTint: 'bg-orange-50',
-    desc: 'We fund surgeries for those with no means under safe, hygienic conditions. Over 1 lakh free surgeries—including cataract, implants, and critical procedures—have been funded by the Trust to date.',
+    title: 'Free surgeries with specialised care',
+    desc: 'We fund surgeries for those with no means, done in safe, hygienic conditions: 1.10L+ free surgeries to date.',
   },
   {
     icon: Pill,
-    title: 'Free Medicines & Medical Supplies',
-    accentColor: 'text-[#c89317]',
-    bgTint: 'bg-amber-50',
-    desc: 'Patients requiring ongoing care post-consultation or surgery receive everything they need—personalized prescriptions, chronic medications, medical supplies, and doorstep delivery.',
+    title: 'Free medicines & medical supplies',
+    desc: 'After consultation or surgery, patients receive everything they need, from prescriptions to medicines and supplies. No one leaves without the care they deserve.',
+  },
+];
+
+const IMPACT_PILLARS = [
+  {
+    icon: Stethoscope,
+    title: 'Enhanced healthcare accessibility',
+    desc: 'Earlier diagnosis and treatment, and better health.',
+    color: 'text-[#003896]',
+    bar: 'from-[#003896] to-[#38bdf8]',
+  },
+  {
+    icon: HandHeart,
+    title: 'Zero financial constraints',
+    desc: 'Cost no longer stops anyone from seeing a doctor.',
+    color: 'text-[#002878]',
+    bar: 'from-[#002878] to-[#0d4cb5]',
+  },
+  {
+    icon: TrendingUp,
+    title: 'Increased health quotient',
+    desc: 'Of the destitute in and around Vrindavan.',
+    color: 'text-[#e65100]',
+    bar: 'from-[#e65100] to-[#facc15]',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Greater sense of security',
+    desc: 'People know their medical needs will be taken care of.',
+    color: 'text-[#002878]',
+    bar: 'from-[#002878] to-[#38bdf8]',
+  },
+  {
+    icon: Activity,
+    title: 'Preventive care & early detection',
+    desc: 'Regular check-ups, immunisations and screenings catch risks early.',
+    color: 'text-[#c89317]',
+    bar: 'from-[#c89317] to-[#facc15]',
+  },
+  {
+    icon: Scale,
+    title: 'Reduced health disparities',
+    desc: 'The destitute get the same quality of care as those who can pay.',
+    color: 'text-[#003896]',
+    bar: 'from-[#003896] to-[#38bdf8]',
   },
 ];
 
 const ADVANCED_TREATMENTS = [
-  'OPD Consultations, Medical Investigations & Home Medicine Delivery',
-  'IPD / Full Hospitalisation Support, Surgeries & Transplants',
-  'Critical Care for Cancer, Heart Ailments & Organ Failure',
-  'Physiotherapy, Mobility Rehabilitation & Community Health Camps',
+  'OPD consultations, medical tests and medicine delivery',
+  'Hospital stays, surgeries and transplants',
+  'Treatment for life-threatening illness such as cancer, heart disease and organ failure',
+  'Physiotherapy and health camps',
 ];
 
 const FAQS = [
   {
     q: 'Who can avail of the benefits of this free medical help?',
-    a: 'Free medical treatment is available to all destitute individuals in and around Vrindavan—including men, women, and children of all ages. It is an independent program that also covers all elderly mothers supported under the Matri Seva Program.',
+    a: 'Every destitute person in and around Vrindavan, of any age, including every mother in Matri Seva.',
   },
   {
     q: 'Is advanced medical care provided?',
-    a: 'Yes. Treatments include OPD consultations, medicine deliveries, diagnostic investigations, IPD/hospitalisation, surgeries and transplants, and treatment for life-threatening diseases like cancer, heart ailments, and organ failure, alongside physiotherapy and health camps.',
+    a: 'Yes, including surgeries, transplants and treatment for cancer, heart disease and organ failure.',
   },
   {
     q: 'How do bedside attendants help destitute patients?',
-    a: 'Hospitals often do not admit destitute patients without a family attendant. Our dedicated Bedside Care Attendants handle OPD registration, guide patients through tests, and stay with them 24/7 through pre-op, surgery, and recovery.',
+    a: 'Hospitals do not admit a patient without an attendant. Ours stay with patients day and night, before and after surgery, so that no one is refused care.',
   },
   {
     q: 'How can I contribute toward Aarogyavardhan?',
-    a: 'Your 80G tax-exempt donation directly funds free OPD consultations, chronic prescriptions, emergency ambulance transport, and life-saving surgeries for destitute patients in Vrindavan.',
+    a: 'Choose Aarogyavardhan on our Donate page to fund medicines, tests, hospital stays or surgeries. All donations are tax-exempt under Section 80G.',
   },
 ];
 
@@ -142,24 +208,27 @@ export const AarogyavardhanPage: React.FC<AarogyavardhanPageProps> = ({
   onOpenDonate,
 }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
 
   const toggleFaq = (idx: number) => {
     setOpenFaq((prev) => (prev === idx ? null : idx));
   };
 
+  const toggleFlip = (title: string) => {
+    setFlippedCards((prev) => ({ ...prev, [title]: !prev[title] }));
+  };
+
   return (
     <div className="bg-white min-h-screen text-[#18181b]">
-      {/* 1. Hero Section — Dual-Wave Healing Mint-Emerald Editorial Banner */}
-      <section className="relative w-full bg-[#d1fae5] text-[#0f172a] overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-14 min-h-[450px] lg:min-h-[500px] flex items-center">
-        {/* Desktop Right-Side Photo with Layered Dual-Wave Divider (starts from top) */}
+      {/* 1. Hero Section — Theme Golden Yellow Banner with Real Medical Checkup Photo */}
+      <section className="relative w-full bg-[#facc15] text-[#0f172a] overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-14 min-h-[450px] lg:min-h-[500px] flex items-center">
         <div className="hidden lg:block absolute inset-y-0 right-0 w-[52%] pointer-events-none bg-transparent overflow-hidden">
           <img
-            src="/images/aarogyavardhan-hero.jpg"
-            alt="Smiling elderly mothers healed and cared for under Aarogyavardhan"
-            className="w-full h-full object-cover object-[center_18%] pl-20 xl:pl-24"
+            src="/images/hero-aarogyavardhan-healed.jpg"
+            alt="Trust health worker checking an elderly mother's blood pressure under Aarogyavardhan"
+            className="w-full h-full object-cover object-[62%_22%] pl-20 xl:pl-24"
           />
 
-          {/* Layered Dual-Wave SVG Masking the Left Edge of the Photo */}
           <svg
             viewBox="0 0 320 600"
             preserveAspectRatio="none"
@@ -168,37 +237,31 @@ export const AarogyavardhanPage: React.FC<AarogyavardhanPageProps> = ({
           >
             <path
               d="M 0,0 L 175,0 C 235,95 95,180 120,285 C 145,390 215,495 145,600 L 0,600 Z"
-              fill="#a7f3d0"
+              fill="#eab308"
             />
             <path
               d="M 0,0 L 140,0 C 195,95 55,185 82,290 C 108,395 165,495 95,600 L 0,600 Z"
-              fill="#d1fae5"
+              fill="#facc15"
             />
           </svg>
         </div>
 
-        {/* Content Container Aligned to Navigation */}
         <div className="px-4 sm:px-6 lg:px-8 w-full relative z-10">
           <div className="site-container">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              {/* Left Column: Bold Headline, Copy & CTA Button */}
               <div className="lg:col-span-6 space-y-5 max-w-xl">
-                <h1 className="wonder-load-1 text-3xl sm:text-5xl lg:text-[46px] xl:text-[50px] font-black uppercase tracking-[-0.02em] text-[#0f172a] leading-[1.08] font-heading m-0">
-                  Ensuring Free
-                  <br />
-                  Healthcare For All
+                <h1 className="wonder-load-1 text-3xl sm:text-5xl lg:text-[44px] xl:text-[48px] font-black tracking-[-0.02em] text-[#0f172a] leading-[1.08] font-heading m-0">
+                  Ensuring free healthcare for all
                 </h1>
 
-                <p className="wonder-load-2 text-[#0f172a]/85 text-sm sm:text-[15.5px] leading-relaxed font-sans m-0">
-                  Aarogyavardhan is a Free Medical Care program making critical medical help available to lakhs of poor and destitute—saving lives and positively impacting community health across Vrindavan.
+                <p className="wonder-load-2 text-[#0f172a]/85 text-[16px] sm:text-[17px] leading-relaxed font-sans m-0">
+                  Aarogyavardhan makes critical medical care free for lakhs of poor and destitute people in and around Vrindavan, saving lives and improving health across the community.
                 </p>
 
                 <div className="wonder-load-3 pt-4">
                   <button
                     type="button"
-                    onClick={() =>
-                      onOpenDonate('indian', 'Aarogyavardhan (Free Eye & Hospital Surgeries)')
-                    }
+                    onClick={() => onOpenDonate('indian', 'Aarogyavardhan')}
                     className="btn-donate !bg-white hover:!bg-slate-50 !border-white !text-[#0f172a] text-sm sm:text-base font-semibold cursor-pointer shadow-md hover:scale-105 transition-all"
                   >
                     <span>Sponsor Medical Care (80G)</span>
@@ -206,12 +269,11 @@ export const AarogyavardhanPage: React.FC<AarogyavardhanPageProps> = ({
                 </div>
               </div>
 
-              {/* Mobile / Tablet Visual Fallback */}
-              <div className="lg:hidden relative rounded-2xl overflow-hidden shadow-xl h-[300px] sm:h-[360px] border-4 border-[#a7f3d0]">
+              <div className="lg:hidden relative rounded-2xl overflow-hidden shadow-xl h-[300px] sm:h-[360px] border-4 border-[#eab308]">
                 <img
-                  src="/images/aarogyavardhan-hero.jpg"
-                  alt="Smiling elderly mothers healed and cared for under Aarogyavardhan"
-                  className="w-full h-full object-cover object-[center_18%]"
+                  src="/images/hero-aarogyavardhan-healed.jpg"
+                  alt="Trust health worker checking an elderly mother's blood pressure under Aarogyavardhan"
+                  className="w-full h-full object-cover object-[68%_22%]"
                 />
               </div>
             </div>
@@ -219,123 +281,172 @@ export const AarogyavardhanPage: React.FC<AarogyavardhanPageProps> = ({
         </div>
       </section>
 
-      {/* 2. Architectural Joined Metric Strip */}
-      <section className="bg-white py-10 sm:py-12 px-4">
-        <div className="site-container">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#047857]/15 rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-[#047857]/15 bg-[#ecfdf5]/40">
+      {/* 2. Merged Stats + Real Photo Slider Section (Single Viewport Showcase) */}
+      <section className="py-8 sm:py-10 lg:min-h-[calc(100dvh-76px)] lg:flex lg:items-center px-4 bg-[#F4F6FA] border-b border-slate-200/70">
+        <div className="max-w-5xl mx-auto w-full space-y-7">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-8 text-center pb-6 border-b border-slate-200/80">
             {HEALTHCARE_STATS.map((stat) => (
-              <div
-                key={stat.label}
-                className="p-6 sm:p-7 space-y-2.5 hover:bg-white transition-colors duration-200"
-              >
-                <div className="flex items-center gap-2">
-                  <span className={`w-2 h-2 rounded-full ${stat.dotColor}`} />
-                  <span className="text-sm font-bold text-[#0f172a] font-heading">
-                    {stat.label}
-                  </span>
-                </div>
+              <div key={stat.label} className="group flex flex-col items-center space-y-2 pt-1">
+                <div
+                  className={`h-[2px] w-14 rounded-full bg-gradient-to-r ${stat.barGradient} transition-all duration-300 group-hover:w-20`}
+                />
                 <div
                   className={`main-heading !font-normal tracking-[-0.02em] leading-[1.15] font-heading ${stat.figureColor}`}
                 >
                   {stat.number}
                 </div>
-                <p className="text-sm text-[#475569] leading-relaxed font-sans m-0">
-                  {stat.desc}
+                <p className="text-[14px] sm:text-[15px] font-medium text-[#0f172a] leading-snug font-sans m-0 max-w-[210px]">
+                  {stat.label}
                 </p>
               </div>
             ))}
           </div>
+
+          <SevaPhotoShowcase slides={PHOTO_SLIDES} label="Aarogyavardhan photo" />
         </div>
       </section>
 
-      {/* 3. Aarogyavardhan — Saving Lives (4-Card Editorial Grid) */}
-      <section className="py-10 sm:py-14 px-4 bg-[#fbfaf8] border-y border-slate-200/70">
+      {/* 3. 4 Gapless Flip Cards — Aarogyavardhan: saving lives with free medical care */}
+      <section className="py-12 sm:py-16 px-4 bg-white">
         <div className="site-container space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 border-b border-slate-200/80">
-            <div className="lg:col-span-6">
-              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
-                Aarogyavardhan
-                <span className="block text-[#64748b] font-light">
-                  saving lives with free medical care
-                </span>
-              </h2>
-            </div>
-            <div className="lg:col-span-6 lg:flex lg:justify-end">
-              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
-                Ensuring mothers and every destitute person in and around Vrindavan receives consultations, diagnostic tests, medications, and surgeries without financial burden.
-              </p>
-            </div>
+          <div className="text-center max-w-2xl mx-auto">
+            <h2
+              style={{ fontSize: '24px', color: '#18181b' }}
+              className="!text-[24px] sm:!text-[26px] font-normal tracking-[-0.02em] !text-[#18181b] font-heading leading-snug m-0"
+            >
+              Aarogyavardhan: saving lives with free medical care
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {SAVING_LIVES_PILLARS.map((pillar) => {
-              const Icon = pillar.icon;
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-l border-slate-200/80 rounded-2xl overflow-hidden shadow-xs">
+            {FLIP_MEDICAL_PILLARS.map((card) => {
+              const Icon = card.icon;
+              const isFlipped = Boolean(flippedCards[card.title]);
               return (
                 <div
-                  key={pillar.title}
-                  className="bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-[#047857]/35 transition-colors space-y-3"
+                  key={card.title}
+                  onClick={() => toggleFlip(card.title)}
+                  onMouseEnter={() => setFlippedCards((prev) => ({ ...prev, [card.title]: true }))}
+                  onMouseLeave={() => setFlippedCards((prev) => ({ ...prev, [card.title]: false }))}
+                  className="group h-[310px] sm:h-[325px] cursor-pointer select-none border-r border-b border-slate-200/80 bg-[#F4F6FA]"
+                  style={{ perspective: '1400px' }}
                 >
                   <div
-                    className={`w-10 h-10 rounded-xl ${pillar.bgTint} flex items-center justify-center`}
+                    className="relative w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    style={{
+                      transformStyle: 'preserve-3d',
+                      transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+                    }}
                   >
-                    <Icon className={`w-5 h-5 ${pillar.color}`} strokeWidth={1.6} />
+                    {/* FRONT */}
+                    <div
+                      className="absolute inset-0 bg-[#F4F6FA] flex flex-col justify-between"
+                      style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+                    >
+                      <div className="relative flex-1 w-full overflow-hidden bg-white">
+                        <img
+                          src={card.image}
+                          alt={card.title}
+                          className={`w-full h-full object-cover ${card.imagePos ?? 'object-[center_20%]'} transition-transform duration-700 group-hover:scale-105`}
+                        />
+                      </div>
+
+                      <div className="px-4 py-3.5 flex items-center justify-between gap-3 bg-[#F4F6FA]">
+                        <h3
+                          style={{ fontWeight: 400 }}
+                          className="text-[16px] font-normal text-[#18181b] font-heading m-0 leading-snug"
+                        >
+                          {card.title}
+                        </h3>
+                        <span className="w-8 h-8 rounded-full bg-white border border-slate-200 text-[#003896] flex items-center justify-center shrink-0 shadow-2xs transition-colors group-hover:bg-[#FACC15] group-hover:border-[#FACC15] group-hover:text-[#18181b]">
+                          <RotateCw className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* BACK */}
+                    <div
+                      className="absolute inset-0 bg-[#F4F6FA] p-6 flex flex-col justify-between"
+                      style={{
+                        backfaceVisibility: 'hidden',
+                        WebkitBackfaceVisibility: 'hidden',
+                        transform: 'rotateY(180deg)',
+                      }}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="w-8 h-1 rounded-full bg-[#FACC15]" />
+                        <RotateCw className="w-4 h-4 text-[#003896]/70" />
+                      </div>
+
+                      <div className="flex flex-col items-center text-center space-y-3 my-auto py-1">
+                        <Icon className="w-9 h-9 text-[#003896]" strokeWidth={1.5} />
+                        <h3
+                          style={{ fontWeight: 400 }}
+                          className="text-[17px] font-normal text-[#003896] font-heading m-0 leading-snug"
+                        >
+                          {card.title}
+                        </h3>
+                        <p className="text-[15.5px] text-slate-600 font-sans leading-relaxed m-0">
+                          {card.backText}
+                        </p>
+                      </div>
+
+                      <div className="h-2" />
+                    </div>
                   </div>
-                  <h3 className="text-sm font-bold text-[#0f172a] font-heading leading-snug m-0">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm text-[#475569] leading-relaxed m-0 font-sans">
-                    {pillar.desc}
-                  </p>
                 </div>
               );
             })}
           </div>
+
+          <p className="text-center text-[17px] text-[#334155] font-sans max-w-3xl mx-auto leading-relaxed m-0">
+            With our team of medical professionals and volunteers, we make sure no one is denied good healthcare because they cannot pay.
+          </p>
         </div>
       </section>
 
-      {/* 4. Key Initiatives Under the Program — Split Editorial Intro + 2x2 Boxless Icon Grid */}
-      <section className="py-12 sm:py-16 px-4 bg-white">
+      {/* 4. Key Initiatives Under the Medical Program (Theme Navy, Asymmetric Open Split) */}
+      <section className="py-14 sm:py-16 px-4 bg-[#003896] text-white">
         <div className="site-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left 5 Cols: Editorial Heading, Quote & CTA */}
-            <div className="lg:col-span-5 space-y-5">
-              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.15] m-0">
-                Key Initiatives
-                <span className="block text-[#64748b] font-light">
-                  under the medical program
-                </span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
+              <h2
+                style={{ color: '#ffffff' }}
+                className="main-heading !font-normal tracking-[-0.02em] !text-white font-heading leading-[1.18] m-0"
+              >
+                Key initiatives under the medical program
               </h2>
-              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed m-0 font-sans">
-                “Our goal is to brighten the lives of all, offering them the lifeline they truly deserve.”
-              </p>
+              <div className="w-14 h-0.5 bg-[#FACC15] rounded-full" />
               <div className="pt-2">
                 <button
                   type="button"
-                  onClick={() =>
-                    onOpenDonate('indian', 'Aarogyavardhan (Free Eye & Hospital Surgeries)')
-                  }
-                  className="btn-donate text-sm font-semibold cursor-pointer shadow-md"
+                  onClick={() => onOpenDonate('indian', 'Aarogyavardhan')}
+                  className="btn-donate !bg-[#FACC15] hover:!bg-[#eab308] !border-[#FACC15] !text-[#003896] text-sm sm:text-base font-semibold cursor-pointer shadow-md"
                 >
                   <span>Sponsor Medical Care (80G)</span>
                 </button>
               </div>
             </div>
 
-            {/* Right 7 Cols: 2x2 Boxless Grid Using Existing Icon Style */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10">
+            <div className="lg:col-span-8 divide-y divide-white/20">
               {KEY_INITIATIVES.map((init) => {
                 const Icon = init.icon;
                 return (
-                  <div key={init.title} className="space-y-3">
-                    <div
-                      className={`w-11 h-11 rounded-xl ${init.bgTint} flex items-center justify-center`}
-                    >
-                      <Icon className={`w-5 h-5 ${init.accentColor}`} strokeWidth={1.6} />
+                  <div
+                    key={init.title}
+                    className="py-7 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-7"
+                  >
+                    <div className="sm:w-60 shrink-0 flex items-start gap-3">
+                      <Icon className="w-6 h-6 text-[#FACC15] shrink-0 mt-0.5" strokeWidth={1.65} />
+                      <h3
+                        style={{ fontWeight: 400, color: '#ffffff' }}
+                        className="text-[19px] font-normal !text-white font-heading m-0 leading-snug"
+                      >
+                        {init.title}
+                      </h3>
                     </div>
-                    <h3 className="text-base font-bold text-[#0f172a] font-heading leading-snug m-0">
-                      {init.title}
-                    </h3>
-                    <p className="text-sm text-[#475569] leading-relaxed m-0 font-sans">
+
+                    <p className="flex-1 text-[16px] text-blue-50/90 leading-relaxed font-sans m-0">
                       {init.desc}
                     </p>
                   </div>
@@ -346,104 +457,39 @@ export const AarogyavardhanPage: React.FC<AarogyavardhanPageProps> = ({
         </div>
       </section>
 
-      {/* 5. Impact Section — Full-Bleed Left Image + Right 6 Impact Pillars */}
+      {/* 5. Impact Section — Full-Bleed Real Photo + Right 6 Impact Pillars */}
       <section className="bg-[#f4f8fe] overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          {/* Left 5 Cols: Full-Bleed Image Flush to Left Edge */}
           <div className="lg:col-span-5 relative min-h-[380px] lg:min-h-0 overflow-hidden">
             <img
-              src="/images/aarogyavardhan-impact.jpg"
-              alt="Aarogyavardhan doctor and nurse examining an elderly mother in Vrindavan"
+              src="/images/need-healthcare.jpg"
+              alt="Vrindavan mother receiving loving bedside healthcare"
               className="lg:absolute lg:inset-0 w-full h-full object-cover object-[center_20%]"
             />
-            <div className="absolute top-5 left-5">
-              <span className="inline-flex items-center gap-1.5 bg-white/95 text-[#0f172a] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm font-sans">
-                1 Lakh+ Free Surgeries Funded
-              </span>
-            </div>
           </div>
 
-          {/* Right 7 Cols: Impact Heading + Quote Highlight + 6 Impact Pillars */}
           <div className="lg:col-span-7 py-12 sm:py-14 px-4 sm:px-8 lg:px-12 xl:px-14 flex flex-col justify-center space-y-8">
-            <div className="space-y-3 pb-5 border-b border-slate-200/80">
+            <div className="pb-4 border-b border-slate-200/80">
               <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
-                Impact
-                <span className="block text-[#64748b] font-light">
-                  of Aarogyavardhan
-                </span>
+                Impact of Aarogyavardhan
               </h2>
-              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-xl m-0 font-sans">
-                Breaking down financial and social barriers so every destitute person in Vrindavan receives dignified, life-saving healthcare.
-              </p>
             </div>
 
-            {/* Flagship Testimonial Quote */}
-            <div className="pl-5 border-l-4 border-[#047857] space-y-1.5 py-1">
-              <blockquote
-                style={{ fontFamily: "'Fraunces', Georgia, serif" }}
-                className="text-sm sm:text-base text-[#0f172a] italic leading-relaxed m-0"
-              >
-                &ldquo;When people say it’s free, I feel they treat only the mild conditions. But be a big problem or small, the Trust has never turned me away.&rdquo;
-              </blockquote>
-            </div>
-
-            {/* 6 Boxless Impact Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 pt-2">
-              {[
-                {
-                  icon: Stethoscope,
-                  title: 'Enhanced Healthcare Accessibility',
-                  desc: 'Breaking down barriers that previously prevented the destitute from receiving care—leading to earlier diagnosis and better health outcomes.',
-                  color: 'text-[#003896]',
-                  bar: 'from-[#003896] to-[#38bdf8]',
-                },
-                {
-                  icon: HandHeart,
-                  title: 'Zero Financial Constraints',
-                  desc: 'By offering completely free healthcare services, financial constraints no longer hinder needy individuals from seeking medical attention.',
-                  color: 'text-[#047857]',
-                  bar: 'from-[#047857] to-[#34d399]',
-                },
-                {
-                  icon: TrendingUp,
-                  title: 'Increased Health Quotient',
-                  desc: 'Measurable rise in the overall physical health and well-being of all destitute elderly and poor residents in and around Vrindavan.',
-                  color: 'text-[#e65100]',
-                  bar: 'from-[#e65100] to-[#facc15]',
-                },
-                {
-                  icon: ShieldCheck,
-                  title: 'Greater Sense of Security',
-                  desc: 'Underprivileged mothers and elders live with peace of mind knowing their medical, surgical, and hospital needs will always be cared for.',
-                  color: 'text-[#002878]',
-                  bar: 'from-[#002878] to-[#0d4cb5]',
-                },
-                {
-                  icon: Activity,
-                  title: 'Preventive Care & Early Detection',
-                  desc: 'Regular health check-ups, immunizations, and screenings detect risks early—reducing preventable diseases and saving lives.',
-                  color: 'text-[#c89317]',
-                  bar: 'from-[#c89317] to-[#facc15]',
-                },
-                {
-                  icon: Scale,
-                  title: 'Reduced Health Disparities',
-                  desc: 'Destitute individuals receive the same quality healthcare as privileged counterparts, building a fairer, healthier society.',
-                  color: 'text-[#047857]',
-                  bar: 'from-[#047857] to-[#34d399]',
-                },
-              ].map((item) => {
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+              {IMPACT_PILLARS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div key={item.title} className="group space-y-2.5 pt-1">
-                    <div className={`h-[1.5px] w-14 rounded-full bg-gradient-to-r ${item.bar} transition-all duration-300 group-hover:w-full`} />
+                    <div
+                      className={`h-[1.5px] w-14 rounded-full bg-gradient-to-r ${item.bar} transition-all duration-300 group-hover:w-full`}
+                    />
                     <div className="flex items-center gap-2.5">
-                      <Icon className={`w-4 h-4 shrink-0 ${item.color}`} />
-                      <h3 className="text-base font-bold text-[#0f172a] font-heading m-0">
+                      <Icon className={`w-5 h-5 shrink-0 ${item.color}`} />
+                      <h3 className="text-[17px] font-semibold text-[#0f172a] font-heading m-0">
                         {item.title}
                       </h3>
                     </div>
-                    <p className="text-xs sm:text-[13.5px] text-[#475569] leading-relaxed m-0 font-sans">
+                    <p className="text-[15.5px] text-[#475569] leading-relaxed m-0 font-sans">
                       {item.desc}
                     </p>
                   </div>
@@ -454,120 +500,104 @@ export const AarogyavardhanPage: React.FC<AarogyavardhanPageProps> = ({
         </div>
       </section>
 
-      {/* 6. Eligibility & Advanced Treatments */}
-      <section className="py-12 sm:py-16 px-4 bg-[#fbfaf8] border-y border-slate-200/70">
-        <div className="site-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#003896] font-sans">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Open to All Destitute</span>
-              </div>
-              <h3 className="text-lg font-bold text-[#0f172a] font-heading m-0">
+      {/* 6. Who can avail & Advanced Treatments (Yellow #FACC15 Box-Free Editorial Split) */}
+      <section className="py-12 sm:py-16 px-4 bg-[#FACC15] text-[#18181b]">
+        <div className="site-container space-y-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-5 space-y-4">
+              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
                 Who can avail of this free medical help?
-              </h3>
-              <p className="text-sm text-[#475569] leading-relaxed m-0 font-sans">
-                Free medical treatment is provided to all destitute individuals in and around Vrindavan—including men, women, and children of all ages. It operates as an independent program that also includes all mothers supported under the Matri Seva Program.
+              </h2>
+              <p className="text-[16px] sm:text-[17px] text-[#18181b]/90 leading-relaxed m-0 font-sans">
+                Every destitute person in and around Vrindavan: men, women and children of all ages. It is a programme in its own right, and also covers every mother in Matri Seva.
               </p>
             </div>
 
-            <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 space-y-5">
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#003896] font-sans">
-                  <Stethoscope className="w-4 h-4" />
-                  <span>Is advanced medical care provided?</span>
-                </div>
-                <h3 className="text-lg font-bold text-[#0f172a] font-heading m-0">
-                  Yes! Treatments include:
-                </h3>
-              </div>
-              <div className="space-y-3.5 pt-1">
+            <div className="lg:col-span-7 pt-6 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[#18181b]/20 lg:pl-12 space-y-4">
+              <h3
+                style={{ fontWeight: 400 }}
+                className="text-[22px] font-normal text-[#003896] font-heading m-0"
+              >
+                Yes! Treatments include:
+              </h3>
+              <ul className="space-y-3 m-0 p-0 list-none">
                 {ADVANCED_TREATMENTS.map((item) => (
-                  <div key={item} className="flex items-start gap-2.5 text-sm text-[#334155] font-sans">
-                    <CheckCircle2 className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" />
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-[16px] text-[#18181b] leading-relaxed font-sans"
+                  >
+                    <CheckCircle2 className="w-5 h-5 text-[#003896] shrink-0 mt-0.5" />
                     <span>{item}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
+          </div>
+
+          <div className="pt-8 border-t border-[#18181b]/20 max-w-4xl">
+            <blockquote
+              style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+              className="text-[18px] sm:text-[20px] text-[#0f172a] italic leading-relaxed m-0"
+            >
+              &ldquo;When people say it&rsquo;s free, I feel they treat only the severe conditions. But be it a big problem or small, they have never turned me away.&rdquo;
+            </blockquote>
           </div>
         </div>
       </section>
 
-      {/* 6. Story of Change — Dulal Baba's Last Wish */}
+      {/* 7. Story of Change — Dulal Baba's Last Wish */}
       <section className="py-12 sm:py-16 px-4 bg-white">
-        <div className="site-container space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 border-b border-slate-200/80">
-            <div className="lg:col-span-6">
-              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
-                Stories of Change
-                <span className="block text-[#64748b] font-light">
-                  The story of Dulal Baba — his last wish
-                </span>
-              </h2>
-            </div>
-            <div className="lg:col-span-6 lg:flex lg:justify-end">
-              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
-                Whenever a mother or baba shares a wish, we fulfill it like family—with love and personal attention beyond clinical care.
-              </p>
-            </div>
+        <div className="site-container space-y-8">
+          <div className="pb-4 border-b border-slate-200">
+            <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
+              Stories of change: Dulal Baba&rsquo;s last wish
+            </h2>
           </div>
 
-          <div className="bg-[#fbfaf8] rounded-3xl overflow-hidden border border-slate-200/80 grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-4 relative min-h-[300px] lg:min-h-0 bg-slate-100">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-4 rounded-3xl overflow-hidden shadow-md bg-slate-100 aspect-[4/3] lg:aspect-square">
               <img
                 src="/images/dulal-baba.jpg"
                 alt="Dulal Baba cared for by Aarogyavardhan bedside attendants"
-                className="lg:absolute lg:inset-0 w-full h-full object-cover object-[center_20%]"
+                className="w-full h-full object-cover object-[center_20%]"
               />
             </div>
-            <div className="lg:col-span-8 p-7 sm:p-10 space-y-4">
-              <div className="flex items-center gap-2 text-[#003896]">
-                <BookOpen className="w-4 h-4 shrink-0" />
-                <h3 className="text-xl font-bold text-[#0f172a] font-heading m-0">
-                  “The Story of Dulal Baba — His Last Wish”
-                </h3>
+
+            <div className="lg:col-span-8 space-y-4">
+              <div className="flex items-center gap-2.5 text-[#003896]">
+                <BookOpen className="w-5 h-5 shrink-0" />
+                <span className="text-xs font-bold uppercase tracking-[0.16em] font-sans">
+                  Personal Care Beyond Clinical Treatment
+                </span>
               </div>
-              <p className="text-sm text-[#475569] leading-relaxed m-0 font-sans">
-                Dulal Baba of Gauranagar Baba’s ashram was admitted to the hospital with low blood sugar. When the nurses asked him to take sugar, Baba gently refused like a child and insisted on eating only Rajbhog. Hospital rules did not allow outside sweets, so the nurses informed our Bedside Care Attendant, who immediately called our office.
-              </p>
-              <p className="text-sm text-[#475569] leading-relaxed m-0 font-sans">
-                Within half an hour, Rajbhog was arranged and brought to Baba’s bedside. Seeing Dulal Baba smile and eat with such joy touched even the hospital staff—who remarked that while hospitals can only give medicines and injections, the Yogananda Trust gives complete personal, family-like care. Dulal Baba passed away two weeks later, and we remain forever grateful that we could fulfill his last wish.
+              <p className="text-[17px] sm:text-[18px] text-[#334155] leading-relaxed m-0 font-sans">
+                Dulal Baba of our Gauranagar ashram was in hospital with low blood sugar. When the nurses asked him to take some sugar, he insisted, like a child, on Rajbhog, his favourite sweet. Within half an hour our team had Rajbhog at his bedside. Whenever a mother or baba shares a wish, we fulfil it as though it could be their last.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 7. FAQ Section — Matching Matri Seva Ashram Editorial Arch + Border-Only Accordion */}
-      <section className="py-10 sm:py-12 px-4 bg-white border-t border-slate-200/70">
+      {/* 8. FAQ Section — Arch Portrait with Verified Real Photo + Border-Only Accordion */}
+      <section className="py-10 sm:py-12 px-4 bg-[#F4F6FA] border-t border-slate-200/70">
         <div className="site-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-5 sm:pb-6 mb-8 border-b border-slate-200/80">
-            <div className="lg:col-span-6">
-              <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
-                FAQs
-              </h2>
-            </div>
-            <div className="lg:col-span-6 lg:flex lg:justify-end">
-              <p className="text-[#475569] text-sm sm:text-[15px] leading-relaxed max-w-md m-0 font-sans">
-                Everything you need to know about our free healthcare &amp; surgical care program.
-              </p>
-            </div>
+          <div className="pb-5 mb-8 border-b border-slate-200/80">
+            <h2 className="main-heading !font-normal tracking-[-0.02em] text-[#0f172a] font-heading leading-[1.2] m-0">
+              FAQs
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left Column: Anchored Portrait */}
-            <div className="lg:col-span-5 bg-[#047857] border border-[#065f46]/80 rounded-[30px] pt-6 sm:pt-8 px-6 sm:px-8 overflow-hidden flex items-end justify-center min-h-[320px] sm:min-h-[380px]">
-              <div className="w-full max-w-[360px] aspect-[512/640] rounded-t-[34px] overflow-hidden shadow-[0_16px_28px_rgba(0,40,120,0.14)] bg-white">
+            <div className="lg:col-span-5 bg-[#003896] rounded-[30px] pt-6 sm:pt-8 px-6 sm:px-8 overflow-hidden flex items-end justify-center min-h-[300px] sm:min-h-[360px]">
+              <div className="w-full max-w-[340px] aspect-[512/640] rounded-t-[34px] overflow-hidden shadow-[0_16px_28px_rgba(0,40,120,0.14)] bg-white">
                 <img
-                  src="/images/aarogyavardhan.jpg"
-                  alt="Aarogyavardhan free medical care in Vrindavan"
-                  className="w-full h-full object-cover object-center"
+                  src="/images/in-person-seva-hero.jpg"
+                  alt="Smiling Vrindavan mother cared for under Aarogyavardhan"
+                  className="w-full h-full object-cover object-[90%_15%]"
                 />
               </div>
             </div>
 
-            {/* Right Column: Interactive Accordion (Bottom Borders Only) */}
             <div className="lg:col-span-7 divide-y divide-slate-200/80 border-b border-slate-200/80">
               {FAQS.map((faq, idx) => {
                 const isOpen = openFaq === idx;
@@ -579,7 +609,7 @@ export const AarogyavardhanPage: React.FC<AarogyavardhanPageProps> = ({
                       aria-expanded={isOpen}
                       className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                     >
-                      <span className="text-base sm:text-lg font-semibold text-[#0f172a] font-heading">
+                      <span className="text-[17px] sm:text-[18px] font-semibold text-[#0f172a] font-heading">
                         {faq.q}
                       </span>
                       <ChevronDown
@@ -589,7 +619,7 @@ export const AarogyavardhanPage: React.FC<AarogyavardhanPageProps> = ({
                       />
                     </button>
                     {isOpen && (
-                      <div className="pb-5 pr-8 text-sm sm:text-[15px] text-[#334155] leading-relaxed font-sans">
+                      <div className="pb-5 pr-8 text-[16px] text-[#334155] leading-relaxed font-sans">
                         {faq.a}
                       </div>
                     )}

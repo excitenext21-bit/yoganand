@@ -67,7 +67,7 @@ export const MultiOfficeLocator: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <Phone className="w-4 h-4 text-[#003896] shrink-0" />
                   <div>
                     <strong className="block text-slate-900 font-semibold mb-0.5">Contact Phone:</strong>
                     <a href={`tel:${office.phone.split('/')[0].trim()}`} className="text-slate-700 hover:text-[#003896] font-medium">
@@ -112,7 +112,7 @@ export const MultiOfficeLocator: React.FC = () => {
             <div className="relative rounded-xl overflow-hidden border border-slate-200 shadow-xs h-64 bg-white flex flex-col justify-between p-5">
               <div className="bg-slate-50 p-3 rounded-lg border border-slate-200">
                 <p className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <CheckCircle2 className="w-4 h-4 text-[#003896]" />
                   <span>Government Registered Center</span>
                 </p>
                 <p className="text-[11px] text-slate-500 mt-0.5">
@@ -129,7 +129,7 @@ export const MultiOfficeLocator: React.FC = () => {
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-500 font-medium">Income Tax 80G Reg:</span>
-                  <span className="font-bold text-emerald-700">AABTP1234F20214</span>
+                  <span className="font-bold text-[#003896]">AABTP1234F20214</span>
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <span className="text-slate-500 font-medium">FCRA Registration:</span>
