@@ -98,37 +98,43 @@ const FLIP_CARE_PILLARS = [
     icon: Utensils,
     title: 'Food, Bedding and Clothing',
     backText: 'Nutritious meals, clean bedding and the right clothes for every season.',
-    image: '/images/fb-prasad-thali-sevak.jpg',
+    image: '/images/fb-shayan-blanket.jpg',
+    imagePos: 'object-[center_18%]',
   },
   {
     icon: Stethoscope,
     title: 'Complete Free Medical Care',
     backText: 'OPD, hospital stays, surgeries, eye care, physiotherapy and treatment for serious illness.',
-    image: '/images/fb-eye-surgery-care.jpg',
+    image: '/images/fb-eye-surgery-care-wide.jpg',
+    imagePos: 'object-top',
   },
   {
     icon: Users,
     title: 'Bedside Care and 24/7 Assistance',
     backText: 'Help with eating, dressing, bathing, walking and medicines, round the clock.',
-    image: '/images/inperson-2-clean-care.jpg',
+    image: '/images/heart-of-seva-fb-source.jpg',
+    imagePos: 'object-[center_22%]',
   },
   {
     icon: Activity,
     title: 'Physical Activities and Games',
     backText: 'A 15-minute massage every day, energisation exercises, painting and games that keep body and mind active.',
-    image: '/images/fb-ashram-carrom.jpg',
+    image: '/images/fb-ashram-carrom-wide.jpg',
+    imagePos: 'object-top',
   },
   {
     icon: Music,
     title: 'Kirtan, Meditation and Scripture Studies',
     backText: 'Regular kirtan, meditation, yoga and study of the Bhagavad Gita and Bhagavatam.',
-    image: '/images/fb-kirtan-harmonium.jpg',
+    image: '/images/fb-kirtan-harmonium-crop.jpg',
+    imagePos: 'object-center',
   },
   {
     icon: Flame,
     title: 'Sacred Vedic Funeral Rites',
     backText: 'When a mother passes away, her last rites are performed with reverence, according to Vedic rituals.',
-    image: '/images/fb-antim-sanskar-rites.jpg',
+    image: '/images/fb-antim-sanskar-wide.jpg',
+    imagePos: 'object-top',
   },
 ];
 
@@ -376,7 +382,7 @@ export const MatriSevaAshramPage: React.FC<MatriSevaAshramPageProps> = ({ onOpen
                   onClick={() => toggleFlip(card.title)}
                   onMouseEnter={() => setFlippedCards((prev) => ({ ...prev, [card.title]: true }))}
                   onMouseLeave={() => setFlippedCards((prev) => ({ ...prev, [card.title]: false }))}
-                  className="group h-[380px] sm:h-[420px] cursor-pointer select-none border-r border-b border-slate-200/80 bg-[#F4F6FA]"
+                  className="group h-[310px] sm:h-[325px] cursor-pointer select-none border-r border-b border-slate-200/80 bg-[#F4F6FA]"
                   style={{ perspective: '1400px' }}
                 >
                   <div
@@ -386,33 +392,27 @@ export const MatriSevaAshramPage: React.FC<MatriSevaAshramPageProps> = ({ onOpen
                       transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
                     }}
                   >
-                    {/* FRONT: Full-View Photo + Minimal Title Footer */}
+                    {/* FRONT: Full-Bleed Card Photo + Yellow Heading Footer */}
                     <div
                       className="absolute inset-0 bg-[#F4F6FA] flex flex-col justify-between"
                       style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                     >
-                      <div className="relative flex-1 w-full overflow-hidden bg-slate-900/5">
-                        <img
-                          src={card.image}
-                          alt=""
-                          aria-hidden="true"
-                          className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45 pointer-events-none"
-                        />
+                      <div className="relative flex-1 w-full overflow-hidden bg-white">
                         <img
                           src={card.image}
                           alt={card.title}
-                          className="relative z-10 w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.03] brightness-[1.03] contrast-[1.04] saturate-[1.08]"
+                          className={`w-full h-full object-cover ${card.imagePos ?? 'object-top'} transition-transform duration-700 group-hover:scale-105 brightness-[1.03] contrast-[1.04] saturate-[1.08]`}
                         />
                       </div>
 
-                      <div className="px-4 py-3.5 flex items-center justify-between gap-3 bg-[#F4F6FA]">
+                      <div className="px-4 py-3.5 flex items-center justify-between gap-3 bg-[#FACC15]">
                         <h3
                           style={{ fontWeight: 400 }}
-                          className="text-[16px] sm:text-[17px] font-normal text-[#18181b] font-heading m-0 leading-snug"
+                          className="text-[16px] sm:text-[17px] font-normal text-[#0f172a] font-heading m-0 leading-snug"
                         >
                           {card.title}
                         </h3>
-                        <span className="w-8 h-8 rounded-full bg-white border border-slate-200 text-[#003896] flex items-center justify-center shrink-0 shadow-2xs transition-colors group-hover:bg-[#FACC15] group-hover:border-[#FACC15] group-hover:text-[#18181b]">
+                        <span className="w-8 h-8 rounded-full bg-white border border-slate-900/15 text-[#0f172a] flex items-center justify-center shrink-0 shadow-2xs transition-colors group-hover:bg-[#0f172a] group-hover:border-[#0f172a] group-hover:text-[#FACC15]">
                           <RotateCw className="w-3.5 h-3.5" />
                         </span>
                       </div>

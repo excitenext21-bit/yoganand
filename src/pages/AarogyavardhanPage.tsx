@@ -329,7 +329,7 @@ export const AarogyavardhanPage: React.FC<AarogyavardhanPageProps> = ({
                   onClick={() => toggleFlip(card.title)}
                   onMouseEnter={() => setFlippedCards((prev) => ({ ...prev, [card.title]: true }))}
                   onMouseLeave={() => setFlippedCards((prev) => ({ ...prev, [card.title]: false }))}
-                  className="group h-[350px] sm:h-[380px] cursor-pointer select-none border-r border-b border-slate-200/80 bg-[#F4F6FA]"
+                  className="group h-[320px] sm:h-[340px] cursor-pointer select-none border-r border-b border-slate-200/80 bg-[#F4F6FA]"
                   style={{ perspective: '1400px' }}
                 >
                   <div
@@ -344,28 +344,22 @@ export const AarogyavardhanPage: React.FC<AarogyavardhanPageProps> = ({
                       className="absolute inset-0 bg-[#F4F6FA] flex flex-col justify-between"
                       style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                     >
-                      <div className="relative flex-1 w-full overflow-hidden bg-slate-900/5">
-                        <img
-                          src={card.image}
-                          alt=""
-                          aria-hidden="true"
-                          className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45 pointer-events-none"
-                        />
+                      <div className="relative flex-1 w-full overflow-hidden bg-white">
                         <img
                           src={card.image}
                           alt={card.title}
-                          className="relative z-10 w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.03] brightness-[1.03] contrast-[1.04] saturate-[1.08]"
+                          className={`w-full h-full object-cover ${card.imagePos ?? 'object-[center_8%]'} transition-transform duration-700 group-hover:scale-105 brightness-[1.03] contrast-[1.04] saturate-[1.08]`}
                         />
                       </div>
 
-                      <div className="px-4 py-3.5 flex items-center justify-between gap-3 bg-[#F4F6FA]">
+                      <div className="px-4 py-3.5 flex items-center justify-between gap-3 bg-[#FACC15]">
                         <h3
                           style={{ fontWeight: 400 }}
-                          className="text-[16px] font-normal text-[#18181b] font-heading m-0 leading-snug"
+                          className="text-[16px] font-normal text-[#0f172a] font-heading m-0 leading-snug"
                         >
                           {card.title}
                         </h3>
-                        <span className="w-8 h-8 rounded-full bg-white border border-slate-200 text-[#003896] flex items-center justify-center shrink-0 shadow-2xs transition-colors group-hover:bg-[#FACC15] group-hover:border-[#FACC15] group-hover:text-[#18181b]">
+                        <span className="w-8 h-8 rounded-full bg-white border border-slate-900/15 text-[#0f172a] flex items-center justify-center shrink-0 shadow-2xs transition-colors group-hover:bg-[#0f172a] group-hover:border-[#0f172a] group-hover:text-[#FACC15]">
                           <RotateCw className="w-3.5 h-3.5" />
                         </span>
                       </div>
