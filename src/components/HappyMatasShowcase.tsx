@@ -1,569 +1,221 @@
-import React, { useState, useRef, useEffect } from 'react';
-import {
-  MousePointer2,
-  Play,
-  Pause,
-  X,
-  Volume2,
-  VolumeX,
-  Maximize2,
-  Minimize2
-} from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ArrowRight, Heart, Quote, X } from 'lucide-react';
 
 interface HappyMatasShowcaseProps {
   onOpenDonate?: (portalType: 'indian' | 'foreign') => void;
   onExploreStories?: () => void;
 }
 
-interface MataPhotoItem {
+interface RealMotherStory {
   id: string;
   name: string;
   image: string;
-  tag?: string;
-  isVideo?: boolean;
-  videoSrc?: string;
+  imagePos: string;
+  oneLine: string;
+  fullStory: string;
 }
 
-// 4 Distinct authentic videos from yoganandatrust.org gallery
-const video1: MataPhotoItem = {
-  id: 'v1',
-  name: 'Sacred Ashram Life & Devotion',
-  image: '/images/trust_matas/mata_b5.jpg',
-  tag: 'Ashram Life',
-  isVideo: true,
-  videoSrc: '/videos/gallery-video-1.mp4',
-};
-
-const video2: MataPhotoItem = {
-  id: 'v2',
-  name: 'Devotional Kirtan by Revered Mothers',
-  image: '/images/trust_matas/bhakti_manaa_maa.jpg',
-  tag: 'Daily Kirtan',
-  isVideo: true,
-  videoSrc: '/videos/gallery-video-2.mp4',
-};
-
-const video3: MataPhotoItem = {
-  id: 'v3',
-  name: 'Matri Seva Daily Food Distribution',
-  image: '/images/trust_matas/mata_ration_seva.jpg',
-  tag: 'Annapurna Seva',
-  isVideo: true,
-  videoSrc: '/videos/gallery-video-3.mp4',
-};
-
-const video4: MataPhotoItem = {
-  id: 'v4',
-  name: 'Warm Smiles & Restored Dignity',
-  image: '/images/trust_matas/aalo_maa.jpg',
-  tag: 'Restored Dignity',
-  isVideo: true,
-  videoSrc: '/videos/gallery-video-4.mp4',
-};
-
-// 14 Authentic Photos of Mothers directly from yoganandatrust.org
-const photoPool: MataPhotoItem[] = [
-  { id: 'p1', name: 'Aalo Maa', image: '/images/trust_matas/aalo_maa.jpg', tag: 'Vrindavan' },
-  { id: 'p2', name: 'Anupama Maa', image: '/images/trust_matas/anupama_maa.jpg', tag: 'Aarogyavardhan' },
-  { id: 'p3', name: 'Bhakti Manaa Maa', image: '/images/trust_matas/bhakti_manaa_maa.jpg', tag: 'Matri Seva' },
-  { id: 'p4', name: 'Deepa Maa', image: '/images/trust_matas/deepa_maa.jpg', tag: 'Sanctuary' },
-  { id: 'p5', name: 'Maa Radha Rani', image: '/images/trust_matas/mata_b1.jpg', tag: 'Active Aging' },
-  { id: 'p6', name: 'Maa Yashoda Dasi', image: '/images/trust_matas/mata_b2.jpg', tag: 'Devotion' },
-  { id: 'p7', name: 'Maa Kamla Devi', image: '/images/trust_matas/mata_b3.jpg', tag: 'Ashram Life' },
-  { id: 'p8', name: 'Maa Malati Dasi', image: '/images/trust_matas/mata_b4.jpg', tag: 'Daily Care' },
-  { id: 'p9', name: 'Maa Savitri', image: '/images/trust_matas/mata_b5.jpg', tag: 'Sisterhood' },
-  { id: 'p10', name: 'Maa Parvati', image: '/images/trust_matas/mata_b6.jpg', tag: 'Peace & Dignity' },
-  { id: 'p11', name: 'Maa Annapurna', image: '/images/trust_matas/mata_b7.jpg', tag: 'Morning Prayers' },
-  { id: 'p12', name: 'Maa Subhadra', image: '/images/trust_matas/mata_ration_seva.jpg', tag: 'Ration Seva' },
-  { id: 'p13', name: 'Maa Jamuna', image: '/images/trust_matas/mata_feeding_seva.jpg', tag: 'Annapurna Seva' },
-  { id: 'p14', name: 'Maa Devaki', image: '/images/matriseva-ashram-hero-new.jpg', tag: 'Monthly Stipend' },
-];
-
-const MOTIVATIONAL_SEVA_QUOTES: string[] = [
-  'The highest duty of man is to serve others and thus see God in every living being. — Paramhansa Yogananda',
-  'Kindness is the light that dissolves all walls between souls and families. — Paramhansa Yogananda',
-  'Forget yourself in serving others, and you will find true joy and divine peace. — Paramhansa Yogananda',
-  'Love is the greatest power in the universe; expressed through selfless seva, it heals every sorrow. — Paramhansa Yogananda',
-  'Give freely from the heart, for what we share in love with others returns multiplied in grace. — Paramhansa Yogananda',
-  'See the Divine Mother in every soul you meet, and serve Her with humility and joy. — Paramhansa Yogananda',
-  'True happiness comes not from what we keep, but from the comfort we bring to those in need. — Paramhansa Yogananda',
+const REAL_MOTHER_STORIES: RealMotherStory[] = [
+  {
+    id: 'bhakti-manaa-maa',
+    name: 'Bhakti Manaa Maa',
+    image: '/images/trust_matas/story-bhakti-manaa-maa.jpg?v=4',
+    imagePos: 'object-center',
+    oneLine: '“I am very happy here, and I am going to be here till I die.”',
+    fullStory:
+      "After my husband threw me out, my own community told me, 'This is not your home.' With the blessings of Guruji and Radha Rani, I came straight to the Yogananda Trust. I am very happy here, and I am going to be here till I die.",
+  },
+  {
+    id: 'deepali-maa',
+    name: 'Deepali Maa',
+    image: '/images/trust_matas/story-deepali-maa.jpg?v=3',
+    imagePos: 'object-center',
+    oneLine: '“An ashram without walls is what I feel the Yogananda Trust is.”',
+    fullStory:
+      'An ashram without walls is what I feel the Yogananda Trust is. It feels like one big family. I am assured of my daily milk, vegetables and monthly ration, and they take me to the hospital and bring me medicines.',
+  },
+  {
+    id: 'aalo-maa',
+    name: 'Aalo Maa',
+    image: '/images/trust_matas/story-aalo-maa.jpg?v=4',
+    imagePos: 'object-center',
+    oneLine: '“They are my mother, my father, my everything.”',
+    fullStory:
+      'I came to Vrindavan and lived under a neem tree. A sevak took me to the ashram, and they took me to a hospital in Gurgaon for treatment. I have no one else in the world except the staff of the Yogananda Trust. They are my mother, my father, my everything.',
+  },
+  {
+    id: 'annapurna-maa',
+    name: 'Annapurna Maa',
+    image: '/images/trust_matas/story-annapurna-maa.jpg?v=4',
+    imagePos: 'object-center',
+    oneLine: '“I have found peace and happiness I never thought possible.”',
+    fullStory:
+      'My husband died early and I raised two children alone. When they grew up, they abused me. When I met the sevaks of the Yogananda Trust, I begged them to take me with them. I have found peace and happiness I never thought I could have in this lifetime.',
+  },
 ];
 
 export const HappyMatasShowcase: React.FC<HappyMatasShowcaseProps> = ({
   onOpenDonate,
-  onExploreStories,
 }) => {
-  // Random Motivational Quote Rotator State (coming & going fade effect)
-  const [quoteIndex, setQuoteIndex] = useState<number>(() =>
-    Math.floor(Math.random() * MOTIVATIONAL_SEVA_QUOTES.length)
-  );
-  const [isQuoteVisible, setIsQuoteVisible] = useState<boolean>(true);
+  const [selectedMother, setSelectedMother] = useState<RealMotherStory | null>(null);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      // Fade out current quote
-      setIsQuoteVisible(false);
-
-      // Swap to a new random quote after fade-out completes, then fade back in
-      setTimeout(() => {
-        setQuoteIndex((prev) => {
-          let next = Math.floor(Math.random() * MOTIVATIONAL_SEVA_QUOTES.length);
-          if (next === prev) {
-            next = (prev + 1) % MOTIVATIONAL_SEVA_QUOTES.length;
-          }
-          return next;
-        });
-        setIsQuoteVisible(true);
-      }, 450);
-    }, 3800);
-
-    return () => clearInterval(interval);
-  }, []);
-  // Modal State for Video Playback
-  const [activeVideo, setActiveVideo] = useState<MataPhotoItem | null>(null);
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
-  const [currentTime, setCurrentTime] = useState<number>(0);
-  const [duration, setDuration] = useState<number>(0);
-  const [isMuted, setIsMuted] = useState<boolean>(false);
-  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
-
-  const modalVideoRef = useRef<HTMLVideoElement | null>(null);
-  const modalContainerRef = useRef<HTMLDivElement | null>(null);
-
-  const handleScrollToStories = () => {
-    if (onExploreStories) {
-      onExploreStories();
-      return;
-    }
-    const elem = document.getElementById('stories');
-    if (elem) {
-      elem.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  // Helper to triple items for infinite seamless vertical loop (no blank frames)
-  const makeLoop = (items: MataPhotoItem[]) => [...items, ...items, ...items];
-
-  // Video playback controls
-  const handleOpenVideo = (item: MataPhotoItem) => {
-    if (item.isVideo && item.videoSrc) {
-      setActiveVideo(item);
-      setIsPlaying(true);
-      setCurrentTime(0);
-    }
-  };
-
-  const handleCloseModal = () => {
-    if (modalVideoRef.current) {
-      modalVideoRef.current.pause();
-    }
-    setActiveVideo(null);
-    setIsPlaying(false);
-    setCurrentTime(0);
-    if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => { });
-    }
-  };
-
-  const togglePlay = () => {
-    if (!modalVideoRef.current) return;
-    if (isPlaying) {
-      modalVideoRef.current.pause();
-      setIsPlaying(false);
-    } else {
-      modalVideoRef.current.play();
-      setIsPlaying(true);
-    }
-  };
-
-  const toggleMute = () => {
-    if (!modalVideoRef.current) return;
-    modalVideoRef.current.muted = !isMuted;
-    setIsMuted(!isMuted);
-  };
-
-  const toggleFullscreen = () => {
-    if (!modalContainerRef.current) return;
-    if (!document.fullscreenElement) {
-      modalContainerRef.current.requestFullscreen().catch(() => { });
-      setIsFullscreen(true);
-    } else {
-      document.exitFullscreen().catch(() => { });
-      setIsFullscreen(false);
-    }
-  };
-
-  const handleTimeUpdate = () => {
-    if (modalVideoRef.current) {
-      setCurrentTime(modalVideoRef.current.currentTime);
-    }
-  };
-
-  const handleLoadedMetadata = () => {
-    if (modalVideoRef.current) {
-      setDuration(modalVideoRef.current.duration);
-      modalVideoRef.current.play().catch(() => { });
-      setIsPlaying(true);
-    }
-  };
-
-  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const time = parseFloat(e.target.value);
-    setCurrentTime(time);
-    if (modalVideoRef.current) {
-      modalVideoRef.current.currentTime = time;
-    }
-  };
-
-  const formatTime = (seconds: number) => {
-    if (isNaN(seconds)) return '0:00';
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-  };
-
-  // Close modal on ESC key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && activeVideo) {
-        handleCloseModal();
-      }
-      if (e.key === ' ' && activeVideo) {
-        e.preventDefault();
-        togglePlay();
+      if (e.key === 'Escape' && selectedMother) {
+        setSelectedMother(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeVideo, isPlaying]);
-
-  // Column definitions: Each of the 4 videos is completely unique and strictly alternates with photos!
-  const columns = [
-    {
-      colIndex: 1,
-      heightClass: 'h-[540px] sm:h-[580px]',
-      animClass: 'animate-marquee-col-1',
-      items: [photoPool[0], video1, photoPool[1], photoPool[2]], // Photo, Video 1, Photo, Photo
-      hasBottomFade: true,
-      isOuter: true,
-    },
-    {
-      colIndex: 2,
-      heightClass: 'h-[460px] sm:h-[500px]',
-      animClass: 'animate-marquee-col-2',
-      items: [photoPool[3], photoPool[4], photoPool[5], photoPool[6]], // All Photos
-      hasBottomFade: true,
-      isOuter: true,
-    },
-    {
-      colIndex: 3,
-      heightClass: 'h-[230px] sm:h-[260px]',
-      animClass: 'animate-marquee-col-3',
-      items: [photoPool[7], video2, photoPool[8], photoPool[9]], // Photo, Video 2, Photo, Photo
-      hasBottomFade: true,
-      isArch: true,
-    },
-    {
-      colIndex: 4,
-      heightClass: 'h-[170px] sm:h-[190px]',
-      animClass: 'animate-marquee-col-4',
-      items: [photoPool[10], photoPool[11], photoPool[12], photoPool[13]], // All Photos
-      hasBottomFade: true,
-      isArch: true,
-    },
-    {
-      colIndex: 5,
-      heightClass: 'h-[170px] sm:h-[190px]',
-      animClass: 'animate-marquee-col-5',
-      items: [photoPool[1], photoPool[3], photoPool[5], photoPool[7]], // All Photos
-      hasBottomFade: true,
-      isArch: true,
-    },
-    {
-      colIndex: 6,
-      heightClass: 'h-[260px] sm:h-[300px]',
-      animClass: 'animate-marquee-col-6',
-      items: [photoPool[8], video3, photoPool[10], photoPool[12]], // Photo, Video 3, Photo, Photo
-      hasBottomFade: true,
-      isArch: true,
-    },
-    {
-      colIndex: 7,
-      heightClass: 'h-[470px] sm:h-[520px]',
-      animClass: 'animate-marquee-col-7',
-      items: [photoPool[2], photoPool[4], photoPool[6], photoPool[9]], // All Photos
-      hasBottomFade: true,
-      isOuter: true,
-      has3DTilt: true, // 3D perspective rotated card with cursor
-    },
-    {
-      colIndex: 8,
-      heightClass: 'h-[540px] sm:h-[580px]',
-      animClass: 'animate-marquee-col-8',
-      items: [photoPool[11], video4, photoPool[13], photoPool[0]], // Photo, Video 4, Photo, Photo
-      hasBottomFade: true,
-      isOuter: true,
-    },
-  ];
+  }, [selectedMother]);
 
   return (
-    <section className="relative w-full bg-white pt-0 pb-16 sm:pb-20 overflow-hidden selection:bg-slate-900 selection:text-white">
-      <div className="relative max-w-[1440px] mx-auto px-3 sm:px-6 z-10 hover-pause-marquee">
+    <section className="relative py-14 sm:py-18 bg-[#facc15] text-[#0f172a] overflow-hidden border-y border-[#eab308]/60">
+      <div className="site-container max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        {/* Heading */}
+        <div className="text-center max-w-2xl mx-auto space-y-2.5">
+          <h2
+            style={{ fontSize: '28px' }}
+            className="!text-[24px] sm:!text-[28px] font-medium tracking-[-0.015em] text-[#0f172a] leading-snug m-0 font-heading"
+          >
+            Trusted by mothers from across the nation
+          </h2>
+          <p className="text-[#1e293b]/85 text-sm sm:text-[15.5px] leading-relaxed m-0 font-sans">
+            Real stories of dignity, shelter, and loving family care in Vrindavan.
+          </p>
+        </div>
 
-        {/* Canopy Columns Layout (Inverted Arch wrapping the center text) */}
-        <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-3 sm:gap-4 md:gap-5 items-start">
-          {columns.map((col) => {
-            const loopItems = makeLoop(col.items);
+        {/* Single Row of 4 Real Mothers */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {REAL_MOTHER_STORIES.map((mother) => (
+            <article
+              key={mother.id}
+              onClick={() => setSelectedMother(mother)}
+              className="group bg-white rounded-2xl border border-[#eab308]/40 overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+            >
+              <div>
+                <div className="aspect-square w-full overflow-hidden bg-slate-100">
+                  <img
+                    src={mother.image}
+                    alt={mother.name}
+                    className={`w-full h-full object-cover ${mother.imagePos} transition-transform duration-500 group-hover:scale-105`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
 
-            return (
-              <div
-                key={col.colIndex}
-                className={`relative flex flex-col overflow-hidden ${col.heightClass} ${col.colIndex === 3 || col.colIndex === 6 ? 'hidden sm:flex' : ''
-                  } ${col.colIndex === 4 || col.colIndex === 5 ? 'hidden lg:flex' : ''
-                  }`}
-              >
-                {/* Bottom fade gradient for column */}
-                <div className="absolute bottom-0 left-0 right-0 h-16 sm:h-20 bg-gradient-to-t from-white via-white/95 to-transparent z-20 pointer-events-none" />
-
-                {/* Upward scrolling image track */}
-                <div className={`flex flex-col gap-3 sm:gap-4.5 ${col.animClass}`}>
-                  {loopItems.map((item, itemIdx) => {
-                    const isSpecial3D = col.has3DTilt && itemIdx === 1;
-
-                    return (
-                      <div
-                        key={`${col.colIndex}-${itemIdx}`}
-                        onClick={() => item.isVideo && handleOpenVideo(item)}
-                        className={`group relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 shadow-sm transition-all duration-300 hover:scale-[1.03] cursor-pointer ${isSpecial3D
-                          ? 'transform-gpu -rotate-2 sm:rotate-[-4deg] sm:scale-105 shadow-xl z-30'
-                          : 'hover:shadow-md'
-                          }`}
-                      >
-                        {/* Video thumbnail: Auto-loops cleanly, NO slidebars, NO youtube elements, NO timer, with poster */}
-                        {item.isVideo && item.videoSrc ? (
-                          <div className="relative w-full h-full overflow-hidden bg-black">
-                            <video
-                              src={item.videoSrc}
-                              poster={item.image}
-                              autoPlay
-                              loop
-                              muted
-                              playsInline
-                              preload="auto"
-                              className="w-full h-full object-cover select-none pointer-events-none group-hover:scale-105 transition-transform duration-500 ease-out"
-                            />
-
-                            {/* Minimalist Glassy Video Play Badge Indicator (NO timer badge) */}
-                            <div className="absolute top-2.5 right-2.5 z-10 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white shadow-md border border-white/20 group-hover:scale-110 group-hover:bg-amber-400 group-hover:text-slate-950 transition-all duration-300">
-                              <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-                            </div>
-                          </div>
-                        ) : (
-                          <img
-                            src={item.image}
-                            alt={item.name}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                            loading="eager"
-                            decoding="async"
-                          />
-                        )}
-
-                        {/* Interactive cursor indicator for the 3D card */}
-                        {isSpecial3D && (
-                          <div className="absolute -right-1 -bottom-1 p-1 pointer-events-none animate-pulse z-20">
-                            <MousePointer2 className="w-5 h-5 text-slate-900 fill-slate-900 drop-shadow-md transform -rotate-12" />
-                          </div>
-                        )}
-
-                        {/* Gentle hover tag */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-end p-2 sm:p-2.5 z-15">
-                          <span className="text-[10px] sm:text-[11px] font-semibold text-white drop-shadow-xs line-clamp-1">
-                            {item.name}
-                          </span>
-                        </div>
-                      </div>
-                    );
-                  })}
+                <div className="p-5 pb-3 space-y-2">
+                  <h3 className="!text-[18px] font-semibold text-[#003896] group-hover:text-[#002878] transition-colors font-heading m-0 leading-snug">
+                    {mother.name}
+                  </h3>
+                  <p className="text-sm text-[#475569] leading-relaxed font-sans m-0 line-clamp-2">
+                    {mother.oneLine}
+                  </p>
                 </div>
               </div>
-            );
-          })}
+
+              <div className="px-5 pb-5 pt-2">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedMother(mother);
+                  }}
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#003896] hover:text-[#e65100] transition-colors cursor-pointer bg-transparent border-0 p-0 font-sans"
+                >
+                  <span>Read her story</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
 
-        {/* Center Text Block - Pushed down by 20% into the comfortable arch bay */}
-        <div className="relative z-30 max-w-xl mx-auto text-center px-4 -mt-[270px] sm:-mt-[310px] md:-mt-[345px] lg:-mt-[370px] pb-8 sm:pb-12 pointer-events-auto">
-
-          {/* Heading (Standardized 24px font size and properties matching all sections) */}
-          <h2
-            style={{ fontSize: '24px' }}
-            className="!text-[24px] font-normal tracking-[-0.015em] text-[#18181b] leading-snug m-0 font-heading"
+        {/* Paramhansa Yogananda Quote */}
+        <div className="max-w-3xl mx-auto text-center pt-2 px-2">
+          <p
+            style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+            className="text-[16px] sm:text-[18px] italic text-[#0f172a] leading-relaxed m-0"
           >
-            Trusted by Mothers
-            <br />
-            <span className="text-[#71717a] font-normal">from across the nation</span>
-          </h2>
-
-          {/* Subtitle */}
-          <p className="mt-3 text-[#71717a] text-xs sm:text-sm leading-relaxed max-w-md mx-auto">
-            Learn why vulnerable Mothers trust our sacred seva to complete their journeys with health, dignity, and peace.
+            <span className="text-[#003896] font-bold not-italic mr-1">&ldquo;</span>
+            This day I will establish goodness on the altar of my every activity. I will behold goodness enthroned on the altar of each soul.
+            <span className="text-[#003896] font-bold not-italic ml-1">&rdquo;</span>
+            <span className="block sm:inline sm:ml-2 not-italic text-sm sm:text-[15px] font-bold text-[#003896] font-sans mt-1.5 sm:mt-0">
+              — Paramhansa Yogananda
+            </span>
           </p>
-
-          {/* Pill CTA Button matching About Us style */}
-          <div className="mt-6 sm:mt-7 flex justify-center">
-            <button
-              onClick={handleScrollToStories}
-              className="btn-donate text-sm font-semibold cursor-pointer"
-            >
-              <span>Read Donor Testimonials</span>
-            </button>
-          </div>
-
-          {/* Random Motivational Italic Helping Quotes (Coming & Going below button) */}
-          <div className="mt-5 sm:mt-6 min-h-[54px] flex items-center justify-center px-2">
-            <p
-              onClick={() => onOpenDonate?.('indian')}
-              title="Click to support a Mother today"
-              style={{ fontFamily: "'Fraunces', Georgia, serif" }}
-              className={`max-w-lg mx-auto text-[15px] sm:text-[17px] italic text-[#52525b] hover:text-[#e65100] leading-relaxed cursor-pointer select-none transition-all duration-500 ease-in-out ${isQuoteVisible
-                ? 'opacity-100 translate-y-0 scale-100'
-                : 'opacity-0 translate-y-1.5 scale-[0.98]'
-                }`}
-            >
-              <span className="text-[#e65100] font-semibold not-italic mr-1">&ldquo;</span>
-              {MOTIVATIONAL_SEVA_QUOTES[quoteIndex]}
-              <span className="text-[#e65100] font-semibold not-italic ml-1">&rdquo;</span>
-            </p>
-          </div>
-
         </div>
-
       </div>
 
-      {/* Video Modal Popup with Sleek Progress Slider Only */}
-      {activeVideo && activeVideo.videoSrc && (
+      {/* Full Story Modal */}
+      {selectedMother && (
         <div
-          onClick={handleCloseModal}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200"
+          onClick={() => setSelectedMother(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#001a4d]/75 backdrop-blur-xs animate-in fade-in duration-200"
         >
           <div
-            ref={modalContainerRef}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl sm:max-w-4xl bg-black rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-white/10 flex flex-col"
+            className="relative bg-white w-full max-w-xl rounded-3xl overflow-hidden shadow-2xl border border-blue-200 animate-in zoom-in-95 duration-200"
           >
-            {/* Top Modal Bar: Title, Tag & Close Button */}
-            <div className="flex items-center justify-between px-4 sm:px-6 py-3 bg-gradient-to-b from-black/90 via-black/60 to-transparent z-20">
-              <div className="flex items-center gap-2.5 min-w-0 pr-4">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400 text-slate-950 shrink-0">
-                  {activeVideo.tag || 'Video'}
-                </span>
-                <h3 className="text-white text-sm sm:text-base font-semibold truncate m-0 font-sans">
-                  {activeVideo.name}
-                </h3>
-              </div>
+            <button
+              type="button"
+              onClick={() => setSelectedMother(null)}
+              aria-label="Close story"
+              className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[#003896] hover:bg-[#e65100] text-white flex items-center justify-center transition-colors cursor-pointer border-0 shadow-md"
+            >
+              <X className="w-5 h-5" />
+            </button>
 
-              {/* Close Button */}
-              <button
-                onClick={handleCloseModal}
-                className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer border border-white/20"
-                aria-label="Close video modal"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Video Player Display Area */}
-            <div className="relative w-full aspect-video bg-black flex items-center justify-center group/video">
-              <video
-                ref={modalVideoRef}
-                src={activeVideo.videoSrc}
-                autoPlay
-                playsInline
-                onTimeUpdate={handleTimeUpdate}
-                onLoadedMetadata={handleLoadedMetadata}
-                onEnded={() => setIsPlaying(false)}
-                onClick={togglePlay}
-                className="w-full h-full object-contain cursor-pointer"
-              />
-
-              {/* Big Center Play Indicator when paused */}
-              {!isPlaying && (
-                <button
-                  onClick={togglePlay}
-                  className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-amber-400/90 text-slate-950 flex items-center justify-center shadow-2xl hover:scale-110 transition-transform cursor-pointer border-2 border-white/40"
-                  aria-label="Play video"
-                >
-                  <Play className="w-8 h-8 fill-current ml-1" />
-                </button>
-              )}
-            </div>
-
-            {/* Sleek Custom Video Control Bar: ONLY sleek progress slider + essentials */}
-            <div className="px-4 sm:px-6 py-3.5 bg-slate-950/95 border-t border-white/10 flex flex-col gap-2.5">
-
-              {/* Sleek Video Progress Slider Bar */}
-              <div className="flex items-center gap-3 w-full">
-                <input
-                  type="range"
-                  min="0"
-                  max={duration || 100}
-                  step="0.05"
-                  value={currentTime}
-                  onChange={handleSeek}
-                  className="w-full h-1.5 sm:h-2 bg-white/20 rounded-full appearance-none cursor-pointer focus:outline-none transition-all hover:h-2.5 accent-amber-400"
-                  style={{
-                    background: `linear-gradient(to right, #facc15 0%, #facc15 ${duration > 0 ? (currentTime / duration) * 100 : 0
-                      }%, rgba(255,255,255,0.2) ${duration > 0 ? (currentTime / duration) * 100 : 0
-                      }%, rgba(255,255,255,0.2) 100%)`
-                  }}
-                  aria-label="Video seek progress slider"
-                />
-              </div>
-
-              {/* Bottom Row: Play/Pause, Time Tracker, Mute & Fullscreen */}
-              <div className="flex items-center justify-between text-white/90 text-xs sm:text-[13px] font-sans">
-                <div className="flex items-center gap-3">
-                  {/* Play/Pause Button */}
-                  <button
-                    onClick={togglePlay}
-                    className="p-1.5 rounded-lg hover:bg-white/15 text-white transition-colors cursor-pointer flex items-center justify-center"
-                    aria-label={isPlaying ? 'Pause' : 'Play'}
-                  >
-                    {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current" />}
-                  </button>
-
-                  {/* Sleek Time Display */}
-                  <span className="font-mono text-slate-300 select-none">
-                    {formatTime(currentTime)} <span className="text-slate-500">/</span> {formatTime(duration)}
+            <div className="p-6 sm:p-8 space-y-5">
+              <div className="flex items-center gap-4">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 border-2 border-[#facc15] shadow-sm bg-slate-100">
+                  <img
+                    src={selectedMother.image}
+                    alt={selectedMother.name}
+                    className={`w-full h-full object-cover ${selectedMother.imagePos}`}
+                  />
+                </div>
+                <div className="space-y-1 pr-8">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#e65100] font-sans block">
+                    In Her Own Words
                   </span>
-                </div>
-
-                <div className="flex items-center gap-2 sm:gap-3">
-                  {/* Mute/Unmute Button */}
-                  <button
-                    onClick={toggleMute}
-                    className="p-1.5 rounded-lg hover:bg-white/15 text-white transition-colors cursor-pointer flex items-center justify-center"
-                    aria-label={isMuted ? 'Unmute' : 'Mute'}
-                  >
-                    {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-                  </button>
-
-                  {/* Fullscreen Button */}
-                  <button
-                    onClick={toggleFullscreen}
-                    className="p-1.5 rounded-lg hover:bg-white/15 text-white transition-colors cursor-pointer flex items-center justify-center"
-                    aria-label="Toggle Fullscreen"
-                  >
-                    {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-                  </button>
+                  <h3 className="!text-xl sm:!text-2xl font-bold text-[#003896] font-heading m-0">
+                    {selectedMother.name}
+                  </h3>
                 </div>
               </div>
 
-            </div>
+              <div className="bg-[#f4f8fe] rounded-2xl p-5 sm:p-6 border border-blue-100 relative space-y-3">
+                <Quote className="w-6 h-6 text-[#facc15] fill-[#facc15]/30" />
+                <p className="text-[#1e293b] text-base sm:text-[17px] leading-relaxed font-sans m-0">
+                  &ldquo;{selectedMother.fullStory}&rdquo;
+                </p>
+              </div>
 
+              <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setSelectedMother(null)}
+                  className="px-4 py-2.5 rounded-full text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer bg-transparent border border-slate-200"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedMother(null);
+                    onOpenDonate?.('indian');
+                  }}
+                  className="btn-donate text-sm font-semibold cursor-pointer inline-flex items-center gap-2"
+                >
+                  <Heart className="w-4 h-4 fill-current" />
+                  <span>Support Our Mothers (80G)</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}
-
     </section>
   );
 };
