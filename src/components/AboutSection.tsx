@@ -7,19 +7,19 @@ interface AboutSectionProps {
 
 const SLIDING_MATA_IMAGES = [
   {
-    src: '/images/matriseva-ashram-hero-new.jpg',
+    src: '/images/fb-ashram-smiling.jpg',
     alt: 'Smiling mother cared for at Matri Seva Ashram in Vrindavan',
     caption: 'Matri Seva Ashram — Holy Vrindavan',
-    objectPosition: '90% 18%',
+    objectPosition: 'center 20%',
   },
   {
-    src: '/images/matriseva-community-hero.jpg',
+    src: '/images/fb-cabbage-milk.jpg',
     alt: 'Matri Seva Community doorstep care and monthly ration support',
     caption: 'Matri Seva Community Care',
-    objectPosition: '25% 15%',
+    objectPosition: 'center 10%',
   },
   {
-    src: '/images/aarogyavardhan-hero.jpg',
+    src: '/images/fb-clinic-opd-aid.jpg',
     alt: 'Smiling elderly mothers healed and cared for under Aarogyavardhan',
     caption: 'Aarogyavardhan Free Healthcare & Eye Care',
     objectPosition: 'center 18%',
@@ -31,28 +31,28 @@ const SLIDING_MATA_IMAGES = [
     objectPosition: 'center 20%',
   },
   {
-    src: '/images/circle-of-love-hero.jpg',
+    src: '/images/heart-of-seva-fb-source.jpg',
     alt: 'Circle of Love compassionate fellowship with Vrindavan Mothers',
     caption: 'Circle of Love & Spiritual Fellowship',
-    objectPosition: '62% 18%',
+    objectPosition: 'center 18%',
   },
   {
-    src: '/images/in-person-seva-hero.jpg',
+    src: '/images/in-person-seva-card.jpg',
     alt: 'In-Person Seva pilgrimage and devotional service in Vrindavan',
     caption: 'In-Person Seva Pilgrimage',
-    objectPosition: '90% 15%',
+    objectPosition: 'center 25%',
   },
   {
-    src: '/images/healing-prayer-hero.jpg',
-    alt: 'Joyful mother blessed through Healing Prayer Circle',
+    src: '/images/fb-mothers-prayer-circle.jpg',
+    alt: 'Mothers gathered in daily healing prayer circle in Vrindavan',
     caption: 'Healing Prayer Circle',
-    objectPosition: '92% 18%',
+    objectPosition: 'center 20%',
   },
   {
-    src: '/images/impact-calculator-hero.jpg',
+    src: '/images/impact-calculator-card.jpg',
     alt: 'Smiling mother supported by Yogananda Trust seva initiatives',
     caption: '100% Direct & Transparent Seva',
-    objectPosition: '98% 18%',
+    objectPosition: 'center 25%',
   },
 ];
 

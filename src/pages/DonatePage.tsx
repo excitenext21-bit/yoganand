@@ -99,7 +99,7 @@ const ALL_DONATION_PROGRAMS: ProgramDirectoryCard[] = [
     amount: 5000,
     usdAmount: 65,
     priceLabel: '₹5,000',
-    image: '/images/portfolio-community.jpg',
+    image: '/images/fb-pumpkin-milk.jpg',
   },
   {
     title: 'Anna Seva',
@@ -117,7 +117,7 @@ const ALL_DONATION_PROGRAMS: ProgramDirectoryCard[] = [
     amount: 5000,
     usdAmount: 65,
     priceLabel: '₹5,000',
-    image: '/images/fb-bedding-clothing-seva.jpg',
+    image: '/images/fb-vastra-shawl.jpg',
   },
   {
     title: 'Shayan Seva',
@@ -126,7 +126,7 @@ const ALL_DONATION_PROGRAMS: ProgramDirectoryCard[] = [
     amount: 2000,
     usdAmount: 25,
     priceLabel: '₹2,000',
-    image: '/images/fb-bedside-care.jpg',
+    image: '/images/fb-shayan-blanket.jpg',
   },
   {
     title: 'Paduka Seva',
@@ -135,7 +135,7 @@ const ALL_DONATION_PROGRAMS: ProgramDirectoryCard[] = [
     amount: 1500,
     usdAmount: 20,
     priceLabel: '₹1,500',
-    image: '/images/fb-vrindavan-lane.jpg',
+    image: '/images/fb-paduka-seva.jpg',
   },
   {
     title: 'Vrat Seva',
@@ -153,7 +153,7 @@ const ALL_DONATION_PROGRAMS: ProgramDirectoryCard[] = [
     amount: 12000,
     usdAmount: 150,
     priceLabel: '₹12,000',
-    image: '/images/need-healthcare.jpg',
+    image: '/images/fb-hospital-ward-care.jpg',
   },
   {
     title: 'Pashu Seva',
@@ -162,7 +162,7 @@ const ALL_DONATION_PROGRAMS: ProgramDirectoryCard[] = [
     amount: null,
     usdAmount: null,
     priceLabel: 'Any amount',
-    image: '/images/pashu-real-hero.png',
+    image: '/images/pashu-cows-eating-grass.jpg',
   },
   {
     title: 'Meal Heals',
@@ -180,7 +180,7 @@ const ALL_DONATION_PROGRAMS: ProgramDirectoryCard[] = [
     amount: null,
     usdAmount: null,
     priceLabel: 'Any amount',
-    image: '/images/circle-of-love-hero.jpg',
+    image: '/images/heart-of-seva-fb-source.jpg',
   },
 ];
 
@@ -943,7 +943,7 @@ export const DonatePage: React.FC<DonatePageProps> = ({ onAddDonorRecord }) => {
                       src={card.image}
                       alt={card.title}
                       draggable={false}
-                      className="w-full h-full object-cover object-[center_20%] pointer-events-none"
+                      className="w-full h-full object-cover object-[center_10%] pointer-events-none brightness-[1.03] contrast-[1.04] saturate-[1.08]"
                     />
                   </div>
                   <div className="px-2 space-y-1">

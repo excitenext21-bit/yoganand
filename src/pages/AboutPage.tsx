@@ -22,7 +22,7 @@ const STORYLINE_MILESTONES = [
     title: 'Expanding Reach & Ambulances',
     description:
       'Opened 4 more distribution centres. Bought 2 ambulances. Started scholarships for underprivileged students.',
-    image: '/images/aarogyavardhan-impact.jpg',
+    image: '/images/fb-medical-van.jpg',
     alt: 'Ambulance and healthcare expansion (2016)',
     position: 'bottom' as const,
     aspect: 'xMidYMin slice',
@@ -34,7 +34,7 @@ const STORYLINE_MILESTONES = [
     title: 'Physiotherapy Unit',
     description:
       'Set up a physiotherapy unit for community and ashram mothers.',
-    image: '/images/impact-calculator-hero.jpg',
+    image: '/images/fb-opd-eye-exam.jpg',
     alt: 'Physiotherapy unit for community and ashram mothers (2017)',
     position: 'top' as const,
     aspect: 'xMaxYMin slice',
@@ -58,7 +58,7 @@ const STORYLINE_MILESTONES = [
     title: 'Circle of Love & Home Visits',
     description:
       'Launched Circle of Love, our online volunteering programme. The community team grew from 6 to 28 members, visiting mothers twice a week. Started Hindi and English classes for all staff.',
-    image: '/images/circle-of-love-hero.jpg',
+    image: '/images/fb-bedside-care.jpg',
     alt: 'Circle of Love community and volunteering (2021)',
     position: 'top' as const,
     aspect: 'xMidYMin slice',

@@ -71,7 +71,7 @@ export const initialPrograms: ProgramItem[] = [
     category: 'Matri Seva',
     tagline: 'A family away from home',
     description: 'A family away from home. Infirm mothers live in our 4 ashrams with food, clothing, free medical care, kirtan, meditation and round-the-clock care.',
-    image: '/images/portfolio-ashram.jpg',
+    image: '/images/fb-ashram-smiling.jpg',
     impactMetric: '280+ Mothers',
     beneficiariesCount: '280 Residents',
     monthlyGoal: 450000,
@@ -97,7 +97,7 @@ export const initialPrograms: ProgramItem[] = [
     category: 'Matri Seva',
     tagline: 'Our ashram without walls',
     description: 'Our ashram without walls. Mothers in their own rooms receive daily milk and vegetables, monthly rations, home visits, help with rent and free medical care.',
-    image: '/images/portfolio-community.jpg',
+    image: '/images/fb-spinach-greens.jpg',
     impactMetric: '1,200+ Mothers',
     beneficiariesCount: '1,200+ Registered',
     monthlyGoal: 850000,
@@ -185,7 +185,7 @@ export const initialPrograms: ProgramItem[] = [
     mediaGallery: [
       { type: 'image', src: '/images/meal-heals-real-queue.png', caption: 'Serving Patients & Caregivers Outside AIIMS, New Delhi' },
       { type: 'image', src: '/images/meal-heals-real-prayer.png', caption: 'Daily Healing Prayers Outside AIIMS' },
-      { type: 'image', src: '/images/meal-heals-real-care.png', caption: 'Listening & Emotional Friendship for Visiting Families' }
+      { type: 'image', src: '/images/fb-meal-heals-van-serving.jpg', caption: 'Listening & Emotional Friendship for Visiting Families' }
     ]
   }
 ];

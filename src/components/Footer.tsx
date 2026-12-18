@@ -195,19 +195,19 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDonate }) => {
             <div className="pt-2 text-xs text-blue-100/85 space-y-1.5">
               <div className="flex items-start gap-1.5">
                 <Phone className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
-                <div className="flex flex-col space-y-0.5">
+                <div className="flex flex-col space-y-0.5 text-xs">
                   <a href="tel:+918433147393" className="hover:text-amber-300 transition-colors whitespace-nowrap">+91 84331 47393</a>
                   <a href="tel:+918650911000" className="hover:text-amber-300 transition-colors whitespace-nowrap">+91 86509 11000</a>
                 </div>
               </div>
-              <p className="flex items-center gap-1.5 whitespace-nowrap">
+              <div className="flex items-center gap-1.5 whitespace-nowrap text-xs">
                 <Mail className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                <a href="mailto:communication@yoganandatrust.org" className="hover:text-amber-300 transition-colors whitespace-nowrap">communication@yoganandatrust.org</a>
-              </p>
-              <p className="flex items-start gap-1.5 leading-snug">
+                <a href="mailto:communication@yoganandatrust.org" className="hover:text-amber-300 transition-colors whitespace-nowrap text-xs">communication@yoganandatrust.org</a>
+              </div>
+              <div className="flex items-start gap-1.5 leading-snug text-xs">
                 <MapPin className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
                 <span>235 Radha Niwas, Near Old Bus Stand, Vrindavan – 281121</span>
-              </p>
+              </div>
             </div>
           </div>
 
@@ -215,7 +215,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDonate }) => {
 
         {/* Bottom Legal & Compliance Strip */}
         <div className="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200/80">
-          <p>© {new Date().getFullYear()} Paramhansa Yogananda Public Charitable Trust. All rights reserved.</p>
+          <div className="text-xs">© {new Date().getFullYear()} Paramhansa Yogananda Public Charitable Trust. All rights reserved.</div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs">
             <Link to="/privacy-policy" className="hover:text-white">Privacy Policy</Link>

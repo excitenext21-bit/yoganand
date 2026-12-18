@@ -53,24 +53,27 @@ const COMMUNITY_STATS = [
 
 const PHOTO_SLIDES = [
   {
-    image: '/images/portfolio-community.jpg',
+    image: '/images/fb-nitya-okra-milk.jpg',
     caption: 'Daily milk, fresh vegetables and monthly rations for over 3,100 elderly mothers',
+    pos: 'object-[center_8%]',
   },
   {
     image: '/images/fb-bedside-care.jpg',
     caption: 'Twice-weekly home visits bringing warmth, chores help and companionship',
   },
   {
-    image: '/images/circle-of-love-hero.jpg',
+    image: '/images/fb-mother-yoga.jpg',
     caption: 'Morning yoga, energisation exercises and joyful community gatherings',
   },
   {
-    image: '/images/aalo-maa.jpg',
+    image: '/images/fb-hospital-ward-care.jpg',
     caption: 'Complete free medical, surgical and hospital bedside care whenever needed',
+    pos: 'object-[center_8%]',
   },
   {
-    image: '/images/deepali-maa.jpg',
+    image: '/images/heart-of-seva-fb-source.jpg',
     caption: 'An ashram without walls where every mother belongs to one loving family',
+    pos: 'object-[center_8%]',
   },
   {
     image: '/images/fb-shelter-steps.jpg',
@@ -83,7 +86,7 @@ const FLIP_COMMUNITY_SERVICES = [
     icon: Utensils,
     title: 'Daily Distribution of Milk and Vegetables',
     backText: 'Given out every day at our 6 distribution centres across Vrindavan.',
-    image: '/images/portfolio-community.jpg',
+    image: '/images/fb-milk-cauliflower.jpg',
   },
   {
     icon: Heart,
@@ -96,7 +99,7 @@ const FLIP_COMMUNITY_SERVICES = [
     icon: Users,
     title: 'Home Visits, Active Ageing & Need-Based Care',
     backText: 'A visit twice a week, active ageing and care for whatever each mother needs.',
-    image: '/images/fb-bedding-clothing-seva.jpg',
+    image: '/images/fb-shayan-blanket.jpg',
   },
   {
     icon: Home,
@@ -108,13 +111,15 @@ const FLIP_COMMUNITY_SERVICES = [
     icon: Stethoscope,
     title: 'Free Medical Assistance',
     backText: 'OPD, medicines, surgeries and hospital care at no cost.',
-    image: '/images/aarogyavardhan-hero.jpg',
+    image: '/images/fb-eye-surgery-care.jpg',
+    imagePos: 'object-[center_22%]',
   },
   {
     icon: Flame,
     title: 'Sacred Vedic Funeral Rites',
     backText: 'Prayers and Vedic rituals on the bank of the Yamuna.',
-    image: '/images/healing-prayer-hero.jpg',
+    image: '/images/fb-antim-sanskar-rites.jpg',
+    imagePos: 'object-[center_72%]',
   },
 ];
 
@@ -163,7 +168,7 @@ const KEY_INITIATIVES = [
   {
     icon: Utensils,
     metric: '38,15,610+ Units',
-    image: '/images/portfolio-community.jpg',
+    image: '/images/fb-lauki-milk.jpg',
     title: 'Nitya Aahar Seva (daily milk and vegetables)',
     points: [
       '38,15,610+ units given out to date (1 unit = 1–2 days of vegetables for one person).',
@@ -183,7 +188,7 @@ const KEY_INITIATIVES = [
   {
     icon: Stethoscope,
     metric: '24x7 Care & Ambulances',
-    image: '/images/aarogyavardhan-hero.jpg',
+    image: '/images/fb-opd-eye-exam.jpg',
     title: 'Free medical care',
     points: [
       'OPD, hospital stays, surgeries, transplants, eye care, physiotherapy, and treatment for cancer, heart conditions and organ failure.',
@@ -203,7 +208,7 @@ const KEY_INITIATIVES = [
   {
     icon: Sun,
     metric: 'Daily Active Ageing',
-    image: '/images/circle-of-love-hero.jpg',
+    image: '/images/fb-active-ageing-exercises.jpg',
     title: 'Active ageing initiative',
     points: [
       'Yoga and energisation, brain games, daily prayers and satsangs, breathing exercises, scripture reading, chanting, meditation, painting, antakshari and group tea.',
@@ -212,7 +217,7 @@ const KEY_INITIATIVES = [
   {
     icon: Flame,
     metric: 'Sacred Yamuna Rites',
-    image: '/images/healing-prayer-hero.jpg',
+    image: '/images/fb-yamuna-offerings.jpg',
     title: 'Conducting last rites & rituals',
     points: [
       'Family is contacted where possible. Prayers, Hari kirtan, Mahamantra jaap and Gita paath are offered, and a priest performs the Vedic rituals on the bank of the Yamuna.',
@@ -269,13 +274,13 @@ const IMPACT_POINTS = [
 const COMMUNITY_STORIES = [
   {
     name: 'Aalo Maa',
-    image: '/images/aalo-maa.jpg',
+    image: '/images/trust_matas/story-aalo-maa.jpg?v=4',
     quote:
       'I came to Vrindavan and lived under a neem tree. One day, a sevak took me to the ashram. After hearing my story, they took me to a hospital in Gurgaon for treatment. I have no one else in the world except the staff of the Yogananda Trust. They are my mother, my father, my everything.',
   },
   {
     name: 'Deepali Maa',
-    image: '/images/deepali-maa.jpg',
+    image: '/images/trust_matas/story-deepali-maa.jpg?v=4',
     quote:
       "An ashram without walls is what I feel the Yogananda Trust is. It feels like one big family. They treat me like their own. I am assured of my daily milk, vegetables and monthly ration. They take me to the hospital, get my OPD card made and bring me medicines. I wouldn't get admitted to the hospital if it weren't for them.",
   },
@@ -429,7 +434,7 @@ export const MatriSevaCommunityPage: React.FC<MatriSevaCommunityPageProps> = ({
                   onClick={() => toggleFlip(card.title)}
                   onMouseEnter={() => setFlippedCards((prev) => ({ ...prev, [card.title]: true }))}
                   onMouseLeave={() => setFlippedCards((prev) => ({ ...prev, [card.title]: false }))}
-                  className="group h-[310px] sm:h-[325px] cursor-pointer select-none border-r border-b border-slate-200/80 bg-[#F4F6FA]"
+                  className="group h-[380px] sm:h-[420px] cursor-pointer select-none border-r border-b border-slate-200/80 bg-[#F4F6FA]"
                   style={{ perspective: '1400px' }}
                 >
                   <div
@@ -444,11 +449,17 @@ export const MatriSevaCommunityPage: React.FC<MatriSevaCommunityPageProps> = ({
                       className="absolute inset-0 bg-[#F4F6FA] flex flex-col justify-between"
                       style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                     >
-                      <div className="relative flex-1 w-full overflow-hidden bg-white">
+                      <div className="relative flex-1 w-full overflow-hidden bg-slate-900/5">
+                        <img
+                          src={card.image}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45 pointer-events-none"
+                        />
                         <img
                           src={card.image}
                           alt={card.title}
-                          className="w-full h-full object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
+                          className="relative z-10 w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.03] brightness-[1.03] contrast-[1.04] saturate-[1.08]"
                         />
                       </div>
 
@@ -645,7 +656,7 @@ export const MatriSevaCommunityPage: React.FC<MatriSevaCommunityPageProps> = ({
                   key={activeInit.image}
                   src={activeInit.image}
                   alt={activeInit.title}
-                  className="w-full h-full object-cover object-[center_20%] transition-all duration-700"
+                  className="w-full h-full object-cover object-[center_8%] transition-all duration-700 brightness-[1.03] contrast-[1.04] saturate-[1.08]"
                 />
               </div>
             </div>
@@ -699,9 +710,9 @@ export const MatriSevaCommunityPage: React.FC<MatriSevaCommunityPageProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-5 relative min-h-[360px] lg:min-h-0 overflow-hidden">
             <img
-              src="/images/fb-veg-milk-seva.jpg"
+              src="/images/hero-community-sacred.jpg"
               alt="Smiling elderly community mother cared for by Yogananda Trust"
-              className="lg:absolute lg:inset-0 w-full h-full object-cover object-[center_20%]"
+              className="lg:absolute lg:inset-0 w-full h-full object-cover object-[28%_22%]"
             />
           </div>
 

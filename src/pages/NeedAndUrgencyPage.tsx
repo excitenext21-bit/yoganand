@@ -63,7 +63,7 @@ const GROUND_RESPONSE_STEPS = [
     title: 'Migration & ostracisation',
     description:
       'Vrindavan has a high concentration of widows, who come mostly from Bengal, Bangladesh and Nepal. Many have been robbed of their homes and inheritance by family members.',
-    image: '/images/migration-ostracization.jpg',
+    image: '/images/fb-vrindavan-lane.jpg',
     alt: 'Elderly mothers arriving in Vrindavan seeking shelter and refuge',
   },
   {
@@ -541,8 +541,8 @@ export const NeedAndUrgencyPage: React.FC<NeedAndUrgencyPageProps> = ({ onOpenDo
             <div className="lg:col-span-5 bg-[#e65100] border border-[#cf4500]/80 rounded-[30px] pt-6 sm:pt-8 px-6 sm:px-8 overflow-hidden flex items-end justify-center min-h-[320px] sm:min-h-[380px]">
               <div className="w-full max-w-[360px] aspect-[512/640] rounded-t-[34px] overflow-hidden shadow-[0_16px_28px_rgba(0,40,120,0.14)] bg-white">
                 <img
-                  src="/images/need-faq-mata.jpg"
-                  alt="Elderly Maa in saffron saree cared for in Vrindavan"
+                  src="/images/fb-shelter-steps.jpg"
+                  alt="Elderly Maa in Vrindavan supported by the Trust"
                   className="w-full h-full object-cover object-[center_18%]"
                 />
               </div>

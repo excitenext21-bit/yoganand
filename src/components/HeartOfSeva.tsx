@@ -140,27 +140,27 @@ export const HeartOfSeva: React.FC<HeartOfSevaProps> = ({ onOpenDonate }) => {
                 {/* Bento Card 1: Top-Left (Pastel Sky Blue Background) */}
                 <div className="absolute top-2 left-0 w-[52%] aspect-4/5 rounded-[28px] overflow-hidden bg-[#89d0ec] shadow-md border-2 border-white z-10 group">
                   <img 
-                    src="/images/in-person-seva-hero.jpg" 
+                    src="/images/in-person-seva-card.jpg" 
                     alt="Mother in Vrindavan" 
-                    className="w-full h-full object-cover object-[85%_20%] group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
 
                 {/* Bento Card 2: Top-Right (Pastel Lilac Background, Shifted Lower) */}
                 <div className="absolute top-14 right-0 w-[47%] aspect-4/5 rounded-[28px] overflow-hidden bg-[#b8a5ea] shadow-md border-2 border-white z-10 group">
                   <img 
-                    src="/images/healing-prayer-hero.jpg" 
-                    alt="Mother with peaceful smile" 
-                    className="w-full h-full object-cover object-right group-hover:scale-105 transition-transform duration-500"
+                    src="/images/fb-mothers-prayer-circle.jpg" 
+                    alt="Mothers gathered in daily prayer" 
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
 
                 {/* Bento Card 3: Bottom-Left (Pastel Sage Green Background) */}
                 <div className="absolute bottom-0 left-6 w-[52%] aspect-4/3 rounded-[28px] overflow-hidden bg-[#77a884] shadow-md border-2 border-white z-10 group">
                   <img 
-                    src="/images/matriseva-community-hero.jpg" 
-                    alt="Mother with warm meal and tea" 
-                    className="w-full h-full object-cover object-[0%_20%] group-hover:scale-105 transition-transform duration-500"
+                    src="/images/heart-of-seva-fb-source.jpg" 
+                    alt="Mother smiling with loving volunteers" 
+                    className="w-full h-full object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
 

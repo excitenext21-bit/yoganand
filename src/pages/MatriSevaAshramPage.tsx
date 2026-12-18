@@ -68,7 +68,7 @@ const PHOTO_SLIDES = [
     caption: 'A warm, peaceful home and round-the-clock care in our 4 Vrindavan ashrams',
   },
   {
-    image: '/images/portfolio-ashram.jpg',
+    image: '/images/heart-of-seva-fb-source.jpg',
     caption: 'Personal care and loving fellowship like one family every day',
   },
   {
@@ -76,19 +76,19 @@ const PHOTO_SLIDES = [
     caption: 'Evening kirtan, mantra chanting and joyful sisterhood',
   },
   {
-    image: '/images/in-person-seva-hero.jpg',
+    image: '/images/inperson-2-clean-care.jpg',
     caption: 'Dedicated seva workers and bedside assistance round the clock',
   },
   {
-    image: '/images/ashram-impact-mothers.jpg',
+    image: '/images/about-hero-fb.jpg',
     caption: 'Mothers living with dignity, peace and companionship',
   },
   {
-    image: '/images/healing-prayer-hero.jpg',
+    image: '/images/fb-prasad-thali-ladle.jpg',
     caption: 'Wholesome nutritious meals and daily healing prayers',
   },
   {
-    image: '/images/circle-of-love-hero.jpg',
+    image: '/images/fb-holi-mothers.jpg',
     caption: 'Active ageing, celebrations and shared joy in Vrindavan',
   },
 ];
@@ -98,25 +98,25 @@ const FLIP_CARE_PILLARS = [
     icon: Utensils,
     title: 'Food, Bedding and Clothing',
     backText: 'Nutritious meals, clean bedding and the right clothes for every season.',
-    image: '/images/healing-prayer-hero.jpg',
+    image: '/images/fb-prasad-thali-sevak.jpg',
   },
   {
     icon: Stethoscope,
     title: 'Complete Free Medical Care',
     backText: 'OPD, hospital stays, surgeries, eye care, physiotherapy and treatment for serious illness.',
-    image: '/images/aarogyavardhan-hero.jpg',
+    image: '/images/fb-eye-surgery-care.jpg',
   },
   {
     icon: Users,
     title: 'Bedside Care and 24/7 Assistance',
     backText: 'Help with eating, dressing, bathing, walking and medicines, round the clock.',
-    image: '/images/in-person-seva-hero.jpg',
+    image: '/images/inperson-2-clean-care.jpg',
   },
   {
     icon: Activity,
     title: 'Physical Activities and Games',
     backText: 'A 15-minute massage every day, energisation exercises, painting and games that keep body and mind active.',
-    image: '/images/portfolio-ashram.jpg',
+    image: '/images/fb-ashram-carrom.jpg',
   },
   {
     icon: Music,
@@ -128,7 +128,7 @@ const FLIP_CARE_PILLARS = [
     icon: Flame,
     title: 'Sacred Vedic Funeral Rites',
     backText: 'When a mother passes away, her last rites are performed with reverence, according to Vedic rituals.',
-    image: '/images/fb-aarti-prasad.jpg',
+    image: '/images/fb-antim-sanskar-rites.jpg',
   },
 ];
 
@@ -146,11 +146,11 @@ const DAILY_SCHEDULE = [
 ];
 
 const WEEKLY_ACTIVITIES = [
-  { day: 'Monday', activity: 'Antakshari', photo: '/images/circle-of-love-hero.jpg' },
+  { day: 'Monday', activity: 'Antakshari', photo: '/images/fb-bhajan-hall.jpg' },
   { day: 'Tuesday', activity: 'Energisation, meditation and board games', photo: '/images/fb-mother-yoga.jpg' },
-  { day: 'Wednesday', activity: 'Drama', photo: '/images/fb-holi-mothers.jpg' },
-  { day: 'Thursday', activity: 'Pass the parcel', photo: '/images/ashram-impact-mothers.jpg' },
-  { day: 'Friday', activity: 'Painting and rangoli', photo: '/images/about-hero-diya.jpg' },
+  { day: 'Wednesday', activity: 'Drama', photo: '/images/fb-ashram-holi-thali.jpg' },
+  { day: 'Thursday', activity: 'Pass the parcel', photo: '/images/fb-ashram-pass-ball.jpg' },
+  { day: 'Friday', activity: 'Painting and rangoli', photo: '/images/fb-ashram-painting.jpg' },
   { day: 'Saturday', activity: 'Book reading', photo: '/images/fb-kirtan-harmonium.jpg' },
 ];
 
@@ -376,7 +376,7 @@ export const MatriSevaAshramPage: React.FC<MatriSevaAshramPageProps> = ({ onOpen
                   onClick={() => toggleFlip(card.title)}
                   onMouseEnter={() => setFlippedCards((prev) => ({ ...prev, [card.title]: true }))}
                   onMouseLeave={() => setFlippedCards((prev) => ({ ...prev, [card.title]: false }))}
-                  className="group h-[310px] sm:h-[325px] cursor-pointer select-none border-r border-b border-slate-200/80 bg-[#F4F6FA]"
+                  className="group h-[380px] sm:h-[420px] cursor-pointer select-none border-r border-b border-slate-200/80 bg-[#F4F6FA]"
                   style={{ perspective: '1400px' }}
                 >
                   <div
@@ -386,16 +386,22 @@ export const MatriSevaAshramPage: React.FC<MatriSevaAshramPageProps> = ({ onOpen
                       transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
                     }}
                   >
-                    {/* FRONT: Flush Edge-to-Edge Photo + Minimal Title Footer */}
+                    {/* FRONT: Full-View Photo + Minimal Title Footer */}
                     <div
                       className="absolute inset-0 bg-[#F4F6FA] flex flex-col justify-between"
                       style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                     >
-                      <div className="relative flex-1 w-full overflow-hidden bg-white">
+                      <div className="relative flex-1 w-full overflow-hidden bg-slate-900/5">
+                        <img
+                          src={card.image}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45 pointer-events-none"
+                        />
                         <img
                           src={card.image}
                           alt={card.title}
-                          className="w-full h-full object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-105"
+                          className="relative z-10 w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.03] brightness-[1.03] contrast-[1.04] saturate-[1.08]"
                         />
                       </div>
 
@@ -614,7 +620,7 @@ export const MatriSevaAshramPage: React.FC<MatriSevaAshramPageProps> = ({ onOpen
                     <img
                       src={act.photo}
                       alt={act.activity}
-                      className={`w-full h-full object-cover object-[center_20%] transition-transform duration-700 ${
+                      className={`w-full h-full object-cover object-[center_8%] transition-transform duration-700 brightness-[1.03] contrast-[1.04] saturate-[1.08] ${
                         isActive ? 'scale-100' : 'scale-105 brightness-75 hover:brightness-90'
                       }`}
                     />
@@ -752,9 +758,9 @@ export const MatriSevaAshramPage: React.FC<MatriSevaAshramPageProps> = ({ onOpen
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-5 relative min-h-[360px] lg:min-h-0 overflow-hidden">
             <img
-              src="/images/ashram-impact-mothers.jpg?v=2"
+              src="/images/fb-ashram-smiling.jpg"
               alt="Smiling elderly mothers at Paramhansa Yogananda Matri Seva Ashram"
-              className="lg:absolute lg:inset-0 w-full h-full object-cover object-[center_20%]"
+              className="lg:absolute lg:inset-0 w-full h-full object-cover object-[center_8%]"
             />
           </div>
 
@@ -798,7 +804,7 @@ export const MatriSevaAshramPage: React.FC<MatriSevaAshramPageProps> = ({ onOpen
             <div className="lg:col-span-5 bg-[#e65100] border border-[#cf4500]/80 rounded-[30px] pt-6 sm:pt-8 px-6 sm:px-8 overflow-hidden flex items-end justify-center min-h-[300px] sm:min-h-[360px]">
               <div className="w-full max-w-[360px] aspect-[512/640] rounded-t-[34px] overflow-hidden shadow-[0_16px_28px_rgba(0,40,120,0.14)] bg-white">
                 <img
-                  src="/images/ashram-faq-mata.jpg"
+                  src="/images/fb-mother-blessing.jpg"
                   alt="Elderly mother in Vrindavan supported by Paramhansa Yogananda Matri Seva Ashram"
                   className="w-full h-full object-cover object-[center_18%]"
                 />

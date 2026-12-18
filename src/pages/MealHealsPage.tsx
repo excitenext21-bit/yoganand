@@ -18,32 +18,32 @@ interface MealHealsPageProps {
 const PHOTO_SLIDES = [
   {
     image: '/images/meal-heals-real-queue.png',
-    pos: 'object-[center_20%]',
+    pos: 'object-[center_8%]',
     caption: 'Serving hot, nourishing meals outside AIIMS, New Delhi every day',
   },
   {
     image: '/images/meal-heals-real-prayer.png',
-    pos: 'object-[center_20%]',
+    pos: 'object-[center_8%]',
     caption: 'Paramhansa Yogananda’s healing prayers shared alongside daily meals',
   },
   {
-    image: '/images/meal-heals-real-care.png',
-    pos: 'object-[center_20%]',
+    image: '/images/fb-meal-heals-van-serving.jpg',
+    pos: 'object-[center_8%]',
     caption: 'Sevaks offering emotional support, friendship and a listening ear to families',
   },
   {
     image: '/images/meal-heals-real-launch.png',
-    pos: 'object-[center_20%]',
+    pos: 'object-[center_8%]',
     caption: 'Inaugurated on Akshay Tritiya, 30 April 2025 with Dr. D.R. Kaarthikeyan & guests',
   },
   {
     image: '/images/meal-heals-real-team.png',
-    pos: 'object-[center_20%]',
+    pos: 'object-[center_8%]',
     caption: 'Our dedicated Meal Heals volunteers and ONGC-supported service outside AIIMS',
   },
   {
-    image: '/images/meal-heals-real-hero.png',
-    pos: 'object-[center_20%]',
+    image: '/images/meal-heals-real-serving.png',
+    pos: 'object-[center_8%]',
     caption: 'Bringing nourishment, dignity and hope to patients and caregivers every day',
   },
 ];
@@ -289,7 +289,7 @@ export const MealHealsPage: React.FC<MealHealsPageProps> = ({ onOpenDonate }) =>
                 <img
                   src="/images/meal-heals-real-launch.png"
                   alt="Inauguration of Meal Heals outside AIIMS New Delhi on 30 April 2025"
-                  className="w-full h-[380px] sm:h-[420px] object-cover object-[center_20%]"
+                  className="w-full h-[380px] sm:h-[420px] object-cover object-[center_8%]"
                 />
               </div>
             </div>

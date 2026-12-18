@@ -125,7 +125,7 @@ export const SevaPhotoShowcase: React.FC<SevaPhotoShowcaseProps> = ({
                 src={slide.image}
                 alt={slide.caption}
                 draggable={false}
-                className={`w-full h-full object-cover ${slide.pos || 'object-[center_20%]'} rounded-[6px] block pointer-events-none`}
+                className={`w-full h-full object-cover ${slide.pos || 'object-[center_8%]'} rounded-[6px] block pointer-events-none brightness-[1.03] contrast-[1.04] saturate-[1.08]`}
               />
             </button>
           );

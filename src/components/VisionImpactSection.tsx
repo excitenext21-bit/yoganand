@@ -56,7 +56,7 @@ export const VisionImpactSection: React.FC<VisionImpactSectionProps> = ({ onOpen
             {/* Right Column: High-Impact Authentic Seva Photo */}
             <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] lg:min-h-full bg-slate-900 overflow-hidden">
               <img
-                src="/images/vision-impact-mata.jpg"
+                src="/images/fb-mother-blessing.jpg"
                 alt="Loving seva and care for destitute Mothers in Vrindavan"
                 className="w-full h-full object-cover object-[center_18%] absolute inset-0"
               />

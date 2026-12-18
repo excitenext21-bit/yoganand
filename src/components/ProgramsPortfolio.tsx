@@ -187,12 +187,12 @@ export const ProgramsPortfolio: React.FC<ProgramsPortfolioProps> = ({
               <img
                 src={activeProgram.image}
                 alt={activeProgram.title}
-                className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
+                className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] brightness-[1.03] contrast-[1.04] saturate-[1.08] ${
                   activeProgram.slug === 'aarogyavardhan'
-                    ? 'object-[center_56%]'
+                    ? 'object-[center_35%]'
                     : activeProgram.slug === 'pashu-seva'
                     ? 'object-[center_12%]'
-                    : 'object-[center_20%]'
+                    : 'object-[center_10%]'
                 }`}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent pointer-events-none" />

@@ -71,7 +71,7 @@ const PHOTO_SLIDES = [
     caption: 'Nourishing stray cows along Vrindavan’s lanes twice every day',
   },
   {
-    image: '/images/pashu-real-hero.png',
+    image: '/images/fb-pashu-puppies.jpg',
     pos: 'object-center',
     caption: 'A daily bond of friendship that began during the lockdown',
   },

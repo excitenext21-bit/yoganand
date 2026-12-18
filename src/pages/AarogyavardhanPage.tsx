@@ -50,7 +50,7 @@ const HEALTHCARE_STATS = [
 
 const PHOTO_SLIDES = [
   {
-    image: '/images/need-healthcare.jpg',
+    image: '/images/fb-hospital-ward-care.jpg',
     caption: 'Loving bedside seva and round-the-clock care for hospitalized mothers',
   },
   {
@@ -58,19 +58,20 @@ const PHOTO_SLIDES = [
     caption: 'Attentive inpatient hospital care, fulfilling every personal wish like family',
   },
   {
-    image: '/images/aarogyavardhan-hero.jpg',
+    image: '/images/fb-prasad-thali-sevak.jpg',
+    pos: 'object-top',
     caption: 'Bringing comfort, wholesome meals and recovery support to Vrindavan mothers',
   },
   {
-    image: '/images/aalo-maa.jpg',
+    image: '/images/trust_matas/aalo_maa.jpg',
     caption: 'Aalo Maa following life-saving surgical care and hospital recovery',
   },
   {
-    image: '/images/deepali-maa.jpg',
+    image: '/images/fb-opd-eye-exam.jpg',
     caption: 'Complete OPD guidance, hospital admission support and free daily medicines',
   },
   {
-    image: '/images/hero-aarogyavardhan-mothers.jpg',
+    image: '/images/fb-clinic-opd-aid.jpg',
     caption: 'Supporting the health and independence of every mother across our Vrindavan ashrams',
   },
 ];
@@ -82,7 +83,7 @@ const FLIP_MEDICAL_PILLARS = [
     backText:
       'Free consultations, tests, medicines and surgeries, with 2 fully equipped ambulances and e-rickshaws for safe travel to and from hospital.',
     image: '/images/fb-medical-van.jpg',
-    imagePos: 'object-[center_18%]',
+    imagePos: 'object-[center_6%]',
   },
   {
     icon: Users,
@@ -90,7 +91,7 @@ const FLIP_MEDICAL_PILLARS = [
     backText:
       'Our attendants stay with patients before and after surgery, and guide them through the OPD.',
     image: '/images/fb-hospital-attendant.jpg',
-    imagePos: 'object-[center_15%]',
+    imagePos: 'object-[center_6%]',
   },
   {
     icon: Pill,
@@ -98,7 +99,7 @@ const FLIP_MEDICAL_PILLARS = [
     backText:
       'Medicines reach the doorstep of those who cannot get to hospital, with physiotherapy to help them regain strength.',
     image: '/images/fb-doorstep-medicine.jpg',
-    imagePos: 'object-[center_38%]',
+    imagePos: 'object-[center_25%]',
   },
   {
     icon: HeartPulse,
@@ -106,7 +107,7 @@ const FLIP_MEDICAL_PILLARS = [
     backText:
       'Check-ups and health education help people stay well and catch problems early.',
     image: '/images/fb-preventive-checkup.jpg',
-    imagePos: 'object-[center_22%]',
+    imagePos: 'object-[center_8%]',
   },
 ];
 
@@ -328,7 +329,7 @@ export const AarogyavardhanPage: React.FC<AarogyavardhanPageProps> = ({
                   onClick={() => toggleFlip(card.title)}
                   onMouseEnter={() => setFlippedCards((prev) => ({ ...prev, [card.title]: true }))}
                   onMouseLeave={() => setFlippedCards((prev) => ({ ...prev, [card.title]: false }))}
-                  className="group h-[310px] sm:h-[325px] cursor-pointer select-none border-r border-b border-slate-200/80 bg-[#F4F6FA]"
+                  className="group h-[350px] sm:h-[380px] cursor-pointer select-none border-r border-b border-slate-200/80 bg-[#F4F6FA]"
                   style={{ perspective: '1400px' }}
                 >
                   <div
@@ -343,11 +344,17 @@ export const AarogyavardhanPage: React.FC<AarogyavardhanPageProps> = ({
                       className="absolute inset-0 bg-[#F4F6FA] flex flex-col justify-between"
                       style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                     >
-                      <div className="relative flex-1 w-full overflow-hidden bg-white">
+                      <div className="relative flex-1 w-full overflow-hidden bg-slate-900/5">
+                        <img
+                          src={card.image}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45 pointer-events-none"
+                        />
                         <img
                           src={card.image}
                           alt={card.title}
-                          className={`w-full h-full object-cover ${card.imagePos ?? 'object-[center_20%]'} transition-transform duration-700 group-hover:scale-105`}
+                          className="relative z-10 w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.03] brightness-[1.03] contrast-[1.04] saturate-[1.08]"
                         />
                       </div>
 
@@ -591,9 +598,9 @@ export const AarogyavardhanPage: React.FC<AarogyavardhanPageProps> = ({
             <div className="lg:col-span-5 bg-[#003896] rounded-[30px] pt-6 sm:pt-8 px-6 sm:px-8 overflow-hidden flex items-end justify-center min-h-[300px] sm:min-h-[360px]">
               <div className="w-full max-w-[340px] aspect-[512/640] rounded-t-[34px] overflow-hidden shadow-[0_16px_28px_rgba(0,40,120,0.14)] bg-white">
                 <img
-                  src="/images/in-person-seva-hero.jpg"
+                  src="/images/fb-eye-surgery-care.jpg"
                   alt="Smiling Vrindavan mother cared for under Aarogyavardhan"
-                  className="w-full h-full object-cover object-[90%_15%]"
+                  className="w-full h-full object-cover object-[center_18%]"
                 />
               </div>
             </div>

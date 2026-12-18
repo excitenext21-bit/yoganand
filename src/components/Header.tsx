@@ -274,12 +274,14 @@ export const Header: React.FC<HeaderProps> = () => {
                         src={
                           workHoverItem === 'ashram' ? '/images/matriseva-ashram-hero-new.jpg?v=2' :
                           workHoverItem === 'community' ? '/images/matriseva-community-hero.jpg' :
-                          workHoverItem === 'health' ? '/images/aarogyavardhan-hero.jpg' :
-                          workHoverItem === 'pashu' ? '/images/pashu-real-cows-2.jpg' :
+                          workHoverItem === 'health' ? '/images/fb-clinic-opd-aid.jpg' :
+                          workHoverItem === 'pashu' ? '/images/pashu-cows-eating-grass.jpg' :
                           '/images/meal-heals-real-launch.png'
                         } 
                         alt="Our Work Seva in Vrindavan"
-                        className="absolute inset-0 w-full h-full object-cover transition-all duration-500 transform group-hover/img:scale-105"
+                        className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 transform group-hover/img:scale-105 ${
+                          workHoverItem === 'pashu' ? 'object-[center_62%]' : 'object-center'
+                        }`}
                       />
                       
                       <div className="relative z-10 space-y-1">
@@ -475,13 +477,13 @@ export const Header: React.FC<HeaderProps> = () => {
                     <div className="col-span-5 relative rounded-xl overflow-hidden min-h-[250px] h-full flex flex-col justify-end p-3.5 group/img select-none bg-slate-100">
                       <img 
                         src={
-                          heartHoverItem === 'circle' ? '/images/circle-of-love-hero.jpg' :
-                          heartHoverItem === 'pilgrimage' ? '/images/in-person-seva-hero.jpg' :
-                          heartHoverItem === 'prayer' ? '/images/healing-prayer-hero.jpg' :
-                          '/images/impact-calculator-hero.jpg'
+                          heartHoverItem === 'circle' ? '/images/heart-of-seva-fb-source.jpg' :
+                          heartHoverItem === 'pilgrimage' ? '/images/in-person-seva-card.jpg' :
+                          heartHoverItem === 'prayer' ? '/images/fb-mothers-prayer-circle.jpg' :
+                          '/images/impact-calculator-card.jpg'
                         } 
                         alt="Heart of Seva in Vrindavan"
-                        className="absolute inset-0 w-full h-full object-cover transition-all duration-500 transform group-hover/img:scale-105"
+                        className="absolute inset-0 w-full h-full object-cover object-[center_28%] transition-all duration-500 transform group-hover/img:scale-105"
                       />
                       
                       <div className="relative z-10 space-y-1">
